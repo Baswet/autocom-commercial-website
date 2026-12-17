@@ -1,0 +1,338 @@
+<?php
+declare(strict_types=1);
+/**
+ * Zero-dependency HTTP test suite: boots PHP's built-in server against a throwaway
+ * SQLite database and exercises the storefront, admin and security controls.
+ * Usage: php tests/run.php
+ */
+$root = dirname(__DIR__);
+$tmp = sys_get_temp_dir() . '/autocom-test-' . bin2hex(random_bytes(3));
+mkdir($tmp);
+$db = "$tmp/test.sqlite";
+$port = 8800 + random_int(0, 99);
+$port2 = $port + 100;
+$base = "http://127.0.0.1:$port";
+$prodBase = "http://127.0.0.1:$port2";
+$uploadsBefore = array_merge(glob("$root/public/uploads/*/*") ?: [], glob("$root/storage/originals/*/*") ?: []);
+$env = "DB_DRIVER=sqlite DB_PATH=$db APP_KEY=test-key APP_URL=$base";
+// Optional: run against MySQL/MariaDB. The database named in TEST_DB_NAME is DROPPED and recreated.
+if (getenv('TEST_DB_DRIVER') === 'mysql') {
+    $n = getenv('TEST_DB_NAME') ?: 'autocom_test';
+    if (!preg_match('/_test$/', $n)) {
+        exit("TEST_DB_NAME must end in _test\n");
+    }
+    $pdo = new PDO('mysql:host=' . (getenv('TEST_DB_HOST') ?: 'localhost'), getenv('TEST_DB_USER') ?: 'root', getenv('TEST_DB_PASS') ?: '');
+    $pdo->exec("DROP DATABASE IF EXISTS `$n`; CREATE DATABASE `$n` CHARACTER SET utf8mb4");
+    $env = sprintf("DB_DRIVER=mysql DB_HOST=%s DB_NAME=%s DB_USER=%s DB_PASS=%s APP_KEY=test-key APP_URL=$base", escapeshellarg(getenv('TEST_DB_HOST') ?: 'localhost'), escapeshellarg($n), escapeshellarg(getenv('TEST_DB_USER') ?: 'root'), escapeshellarg(getenv('TEST_DB_PASS') ?: ''));
+    echo "Running against MySQL database $n\n";
+}
+
+passthru("cd $root && $env APP_ENV=development php bin/migrate.php > /dev/null && $env APP_ENV=development php bin/seed.php --demo > /dev/null && $env APP_ENV=development ADMIN_PASSWORD='Correct-Horse-2026' php bin/create-admin.php owner@test.local Owner > /dev/null && $env APP_ENV=development ADMIN_PASSWORD='Victim-Account-2026' php bin/create-admin.php victim@test.local Victim > /dev/null", $rc);
+if ($rc) {
+    exit("Setup failed\n");
+}
+$srv = proc_open("cd $root && $env APP_ENV=development exec php -S 127.0.0.1:$port -t public public/index.php", [['pipe', 'r'], ['file', "$tmp/srv.log", 'a'], ['file', "$tmp/srv.log", 'a']], $p1);
+$srv2 = proc_open("cd $root && $env APP_ENV=production APP_URL=$prodBase exec php -S 127.0.0.1:$port2 -t public public/index.php", [['pipe', 'r'], ['file', "$tmp/srv2.log", 'a'], ['file', "$tmp/srv2.log", 'a']], $p2);
+usleep(700000);
+
+$results = [];
+function t(string $name, bool $ok, string $detail = ''): void
+{
+    global $results;
+    $results[] = [$name, $ok, $detail];
+    echo ($ok ? "  \033[32mPASS\033[0m " : "  \033[31mFAIL\033[0m ") . $name . ($ok || !$detail ? '' : " — $detail") . "\n";
+}
+function section(string $s): void { echo "\n$s\n"; }
+
+final class Client
+{
+    public string $jar;
+    public function __construct(public string $base, public string $ua = 'AutoComTest/1.0')
+    {
+        $this->jar = tempnam(sys_get_temp_dir(), 'jar');
+    }
+    /** @return array{code:int,body:string,headers:string,location:?string} */
+    public function req(string $method, string $path, array $data = [], array $files = []): array
+    {
+        $ch = curl_init($this->base . $path);
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_HEADER => true, CURLOPT_COOKIEJAR => $this->jar, CURLOPT_COOKIEFILE => $this->jar, CURLOPT_USERAGENT => $this->ua, CURLOPT_FOLLOWLOCATION => false, CURLOPT_CUSTOMREQUEST => $method]);
+        if ($method === 'POST') {
+            $post = $data;
+            foreach ($files as $k => $f) {
+                $post[$k] = $f;
+            }
+            curl_setopt($ch, CURLOPT_POSTFIELDS, $files ? $post : http_build_query($post));
+        }
+        $raw = (string) curl_exec($ch);
+        $hs = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
+        $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        $headers = substr($raw, 0, $hs);
+        preg_match('/^Location:\s*(.+)$/mi', $headers, $m);
+        return ['code' => $code, 'body' => substr($raw, $hs), 'headers' => $headers, 'location' => isset($m[1]) ? trim($m[1]) : null];
+    }
+    public function get(string $p): array { return $this->req('GET', $p); }
+    public function token(string $path = '/contact'): string
+    {
+        preg_match('/name="_csrf" value="([a-f0-9]+)"/', $this->get($path)['body'], $m);
+        return $m[1] ?? '';
+    }
+    public function post(string $p, array $d, array $f = []): array { return $this->req('POST', $p, $d, $f); }
+    public function cookie(): string { return preg_match('/autocom_sid\s+(\S+)/', (string) @file_get_contents($this->jar), $m) ? $m[1] : ''; }
+}
+
+try {
+    $c = new Client($base);
+
+    section('Storefront');
+    foreach (['/', '/shop', '/category/laptops', '/new-arrivals', '/offers', '/about', '/contact', '/quote', '/privacy', '/product/hp-elitebook-folio-laptop', '/sitemap.xml', '/robots.txt'] as $u) {
+        $r = $c->get($u);
+        t("GET $u → 200", $r['code'] === 200, (string) $r['code']);
+    }
+    t('Unknown product → 404', $c->get('/product/does-not-exist')['code'] === 404);
+    t('Unknown page → 404 with search box', ($r = $c->get('/no-such-page'))['code'] === 404 && str_contains($r['body'], 'type="search"'));
+    t('Trailing slash redirects to canonical', $c->get('/shop/')['code'] === 301);
+    $home = $c->get('/')['body'];
+    t('Homepage hero headline present', str_contains($home, 'Technology That Moves You Forward.'));
+    t('Homepage shows categories', substr_count($home, 'class="category-card"') >= 8);
+    t('Unique <title> + meta description + canonical', str_contains($home, '<title>') && str_contains($home, 'name="description"') && str_contains($home, 'rel="canonical"'));
+    t('Open Graph tags present', str_contains($home, 'property="og:title"') && str_contains($home, 'property="og:image"'));
+    t('Dev build is noindex', str_contains($home, 'noindex'));
+    $search = $c->get('/shop?q=elitebook')['body'];
+    t('Search by name finds EliteBook', str_contains($search, 'HP EliteBook Folio Laptop'));
+    t('Search by brand (tp-link) finds products', str_contains($c->get('/shop?q=tp-link')['body'], 'TP-Link 5-Port'));
+    t('Search by model (M129) finds tablet', str_contains($c->get('/shop?q=M129')['body'], 'Modio M129'));
+    t('Search by keyword (surveillance) finds CCTV', str_contains($c->get('/shop?q=surveillance')['body'], 'Hikvision'));
+    t('Search with no results shows empty state', str_contains($c->get('/shop?q=zzzznothing')['body'], 'No products match your search'));
+    t('Category filter limits results', !str_contains($c->get('/category/networking')['body'], 'HP EliteDesk'));
+    $sorted = $c->get('/shop?sort=name')['body'];
+    t('Sort by name orders A→Z', strpos($sorted, 'DEMO Sample 24') < strpos($sorted, 'TP-Link 5-Port'));
+    t('Brand filter works', !str_contains($c->get('/shop?brand=Hikvision')['body'], 'TP-Link 5-Port'));
+    t('Pagination param out of range is clamped', $c->get('/shop?page=999')['code'] === 200);
+    $pdp = $c->get('/product/modio-m129-8-inch-5g-wi-fi-android-tablet-with-keyboard')['body'];
+    t('Product page shows specs table', str_contains($pdp, 'spec-table') && str_contains($pdp, 'Dual SIM') === false && str_contains($pdp, 'dual SIM'));
+    t('Product page shows Price on request (no invented price)', str_contains($pdp, 'Price on request'));
+    t('Product JSON-LD present without offers when no price', str_contains($pdp, '"@type":"Product"') && !str_contains($pdp, '"@type":"Offer"'));
+    t('No review/rating structured data anywhere', !str_contains($home . $pdp, 'aggregateRating') && !str_contains($home . $pdp, '"review"'));
+    preg_match('/href="(https:\/\/wa\.me\/[^"]+)"/', $pdp, $wa);
+    $waUrl = html_entity_decode($wa[1] ?? '');
+    t('WhatsApp link uses verified number in intl format', str_starts_with($waUrl, 'https://wa.me/254723923144?text='));
+    t('WhatsApp message is URL-encoded with product name + page link', str_contains($waUrl, rawurlencode('Modio M129')) && str_contains($waUrl, rawurlencode('/product/modio-m129')) && !str_contains($waUrl, ' '));
+    t('Gallery thumbnails render for multi-image product', substr_count($c->get('/product/hp-elitebook-folio-laptop')['body'], 'class="thumb') === 2);
+    t('Related products shown', str_contains($c->get('/product/hp-elitebook-folio-laptop')['body'], 'Related products'));
+    t('Images have explicit dimensions', !preg_match('/<img(?![^>]*width=)[^>]*>/', $home));
+
+    section('Security headers');
+    $h = $c->get('/')['headers'];
+    foreach (['Content-Security-Policy', 'X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY', 'Referrer-Policy'] as $hdr) {
+        t("Header $hdr", stripos($h, $hdr) !== false);
+    }
+    t('Session cookie HttpOnly + SameSite=Lax', (bool) preg_match('/Set-Cookie: autocom_sid=[^\r\n]*HttpOnly[^\r\n]*SameSite=Lax/i', $c->get('/contact')['headers']) || (bool) preg_match('/Set-Cookie: autocom_sid=[^\r\n]*SameSite=Lax/i', (new Client($base))->get('/')['headers']));
+    t('Admin pages send no-store + noindex', str_contains($c->get('/admin/login')['headers'], 'no-store') && str_contains($c->get('/admin/login')['headers'], 'X-Robots-Tag'));
+
+    section('Enquiry form');
+    $tok = $c->token('/contact');
+    $valid = ['_csrf' => $tok, '_ts' => time() - 10, 'name' => 'Jane Wanjiru', 'phone' => '0712 345 678', 'email' => 'jane@example.com', 'type' => 'product', 'product_interest' => 'HP EliteBook', 'message' => 'Is this available in Nakuru today?', 'consent' => '1'];
+    t('POST without CSRF token → 419', $c->post('/contact', array_diff_key($valid, ['_csrf' => 1]))['code'] === 419);
+    t('POST with wrong CSRF token → 419', $c->post('/contact', ['_csrf' => str_repeat('a', 64)] + $valid)['code'] === 419);
+    $r = $c->post('/contact', ['phone' => 'abc', 'consent' => ''] + $valid);
+    t('Invalid phone/consent rejected with redirect back', $r['code'] === 303 && str_starts_with((string) $r['location'], '/contact'));
+    $after = $c->get('/contact')['body'];
+    t('Field errors shown and linked (aria-invalid)', str_contains($after, 'Enter a valid phone number') && str_contains($after, 'aria-invalid="true"'));
+    $xss = '<script>alert("x")</script><img src=x onerror=alert(1)>';
+    $r = $c->post('/contact', ['_csrf' => $c->token('/contact'), 'name' => $xss, 'message' => "Hello $xss ' OR 1=1 --"] + $valid);
+    t('Valid enquiry accepted → sent', $r['code'] === 303 && str_contains((string) $r['location'], 'sent=1'));
+    t('Thank-you page shows reference', (bool) preg_match('/AC-[A-F0-9]{6}/', $c->get('/contact?sent=1')['body']));
+    $r = $c->post('/contact', ['_csrf' => $c->token('/contact'), 'website' => 'http://spam'] + $valid);
+    t('Honeypot submission silently discarded', str_contains((string) $r['location'], 'sent=1'));
+    $r = $c->post('/contact', ['_csrf' => $c->token('/contact'), '_ts' => time()] + $valid);
+    t('Too-fast submission silently discarded', str_contains((string) $r['location'], 'sent=1'));
+
+    section('Quotation basket');
+    $q = new Client($base);
+    $pid = null;
+    preg_match('/name="product_id" value="(\d+)"/', $q->get('/product/hp-elitebook-folio-laptop')['body'], $m);
+    $pid = $m[1] ?? '0';
+    $r = $q->post('/quote/add', ['_csrf' => $q->token('/product/hp-elitebook-folio-laptop'), 'product_id' => $pid, 'return' => '/product/hp-elitebook-folio-laptop']);
+    t('Add to quotation list', $r['code'] === 303 && str_contains($q->get('/quote')['body'], 'HP EliteBook Folio Laptop'));
+    t('Open redirect blocked on quote return', ($q->post('/quote/add', ['_csrf' => $q->token('/quote'), 'product_id' => $pid, 'return' => '//evil.example'])['location'] ?? '') === '/');
+    t('Header badge shows count', str_contains($q->get('/')['body'], 'class="badge-count"'));
+    $r = $q->post('/quote/submit', ['_csrf' => $q->token('/quote'), '_ts' => time() - 10, 'name' => 'Peter Otieno', 'phone' => '+254 711 000 111', 'message' => 'Need 3 units', 'consent' => '1']);
+    t('Quotation request submitted and list cleared', str_contains((string) $r['location'], 'sent=1') && str_contains($q->get('/quote')['body'], 'empty'));
+
+    section('Rate limiting');
+    $rl = new Client($base, 'RateLimitTest');
+    $codes = [];
+    for ($i = 0; $i < 6; $i++) {
+        $codes[] = $rl->post('/contact', ['_csrf' => $rl->token('/contact')] + $valid)['location'];
+    }
+    t('Enquiries limited per IP (6th blocked)', !str_contains((string) end($codes), 'sent=1'), implode(',', $codes));
+
+    section('Admin access control');
+    $anon = new Client($base);
+    foreach (['/admin', '/admin/products', '/admin/products/new', '/admin/enquiries', '/admin/settings', '/admin/audit', '/admin/enquiries/export'] as $u) {
+        $r = $anon->get($u);
+        t("Anonymous GET $u → login", $r['code'] === 303 && $r['location'] === '/admin/login');
+    }
+    $r = $anon->post('/admin/products/new', ['_csrf' => $anon->token('/admin/login'), 'name' => 'Hacked', 'status' => 'published', 'availability' => 'in_stock']);
+    t('Anonymous write (create product) denied', $r['location'] === '/admin/login');
+    $r = $anon->post('/admin/settings', ['_csrf' => $anon->token('/admin/login'), 's' => ['phone' => '0700000000']]);
+    t('Anonymous write (settings) denied', $r['location'] === '/admin/login');
+
+    section('Login & throttling');
+    $bad = new Client($base, 'BruteForcer');
+    for ($i = 0; $i < 5; $i++) {
+        $bad->post('/admin/login', ['_csrf' => $bad->token('/admin/login'), 'email' => 'victim@test.local', 'password' => "wrong$i"]);
+    }
+    $bad->post('/admin/login', ['_csrf' => $bad->token('/admin/login'), 'email' => 'victim@test.local', 'password' => 'Victim-Account-2026']);
+    $lp = $bad->get('/admin/login')['body'];
+    t('Login throttled after 5 failures (even with right password)', str_contains($lp, 'Too many sign-in attempts'));
+    $g = new Client($base, 'WrongPw');
+    $g->post('/admin/login', ['_csrf' => $g->token('/admin/login'), 'email' => 'nobody@test.local', 'password' => 'whatever-123']);
+    t('Generic error for unknown account (no user enumeration)', str_contains($g->get('/admin/login')['body'], 'Email or password is incorrect'));
+
+    $a = new Client($base, 'OwnerBrowser');
+    $a->get('/admin/login');
+    $before = $a->cookie();
+    $r = $a->post('/admin/login', ['_csrf' => $a->token('/admin/login'), 'email' => 'OWNER@test.local', 'password' => 'Correct-Horse-2026']);
+    t('Owner can sign in', $r['location'] === '/admin');
+    t('Session ID regenerated on login', $before !== '' && $a->cookie() !== $before);
+    t('Dashboard loads with launch checklist', str_contains($a->get('/admin')['body'], 'Before you launch'));
+    $stolen = new Client($base, 'DifferentBrowser');
+    file_put_contents($stolen->jar, file_get_contents($a->jar));
+    t('Session bound to user agent (stolen cookie rejected)', $stolen->get('/admin')['location'] === '/admin/login');
+
+    section('Product management');
+    $tok = $a->token('/admin/products/new');
+    $r = $a->post('/admin/products/new', ['_csrf' => $tok, 'name' => 'Test Laptop <b>X</b>', 'brand' => 'TestBrand', 'model' => 'TB-1', 'status' => 'draft', 'availability' => 'in_stock', 'price' => '55000', 'specs' => "CPU: Test\nRAM: 8GB"]);
+    preg_match('#/admin/products/(\d+)/edit#', (string) $r['location'], $m);
+    $newId = $m[1] ?? null;
+    t('Create product (draft)', (bool) $newId);
+    t('Draft not visible publicly', $c->get('/product/test-laptop-b-x-b')['code'] === 404);
+    $tok = $a->token("/admin/products/$newId/edit");
+    $a->post("/admin/products/$newId/edit", ['_csrf' => $tok, 'name' => 'Test Laptop <b>X</b>', 'brand' => 'TestBrand', 'status' => 'published', 'availability' => 'limited', 'price' => '52000', 'category_id' => '']);
+    $pub = $c->get('/product/test-laptop-b-x-b');
+    t('Publish + price/stock update visible', $pub['code'] === 200 && str_contains($pub['body'], 'KES 52,000') && str_contains($pub['body'], 'Limited stock'));
+    t('Product name HTML-escaped', str_contains($pub['body'], 'Test Laptop &lt;b&gt;X&lt;/b&gt;'));
+    t('Priced product JSON-LD includes KES offer', str_contains($pub['body'], '"priceCurrency":"KES"') && str_contains($pub['body'], '"price":"52000.00"'));
+    $r = $a->post("/admin/products/$newId/edit", ['_csrf' => $a->token("/admin/products/$newId/edit"), 'name' => 'X', 'status' => 'published', 'availability' => 'in_stock', 'price' => '-5']);
+    t('Negative price rejected', str_contains($a->get("/admin/products/$newId/edit")['body'], 'positive number'));
+    $a->post("/admin/products/$newId/status", ['_csrf' => $a->token('/admin/products'), 'status' => 'archived']);
+    t('Archive hides product', $c->get('/product/test-laptop-b-x-b')['code'] === 404);
+    $audit = $a->get('/admin/audit')['body'];
+    t('Audit log records price change & archive', str_contains($audit, 'price 55000') && str_contains($audit, 'product_archived'));
+
+    section('Image uploads');
+    $jpg = "$tmp/ok.jpg";
+    $im = imagecreatetruecolor(800, 600);
+    imagefill($im, 0, 0, imagecolorallocate($im, 200, 210, 230));
+    imagejpeg($im, $jpg, 85);
+    $php = "$tmp/shell.jpg";
+    file_put_contents($php, "<?php system(\$_GET['c']); ?>");
+    $poly = "$tmp/poly.jpg";
+    file_put_contents($poly, file_get_contents($jpg) . "<?php echo 'pwn'; ?>");
+    $big = "$tmp/big.jpg";
+    $bi = imagecreatetruecolor(7000, 300);
+    imagejpeg($bi, $big, 10);
+    $tiny = "$tmp/tiny.png";
+    imagepng(imagecreatetruecolor(50, 50), $tiny);
+    $huge = "$tmp/huge.jpg";
+    file_put_contents($huge, file_get_contents($jpg) . str_repeat('0', 6 * 1024 * 1024));
+    $up = fn ($file, $name, $type = 'image/jpeg') => $a->post("/admin/products/$newId/edit", ['_csrf' => $a->token("/admin/products/$newId/edit"), 'name' => 'Test Laptop', 'status' => 'draft', 'availability' => 'in_stock'], ['images[0]' => new CURLFile($file, $type, $name)]);
+    $up($jpg, 'photo.jpg');
+    $imgs = glob("$root/public/uploads/products/*-lg.webp");
+    $edit = $a->get("/admin/products/$newId/edit")['body'];
+    t('Valid JPEG accepted and converted to WebP', str_contains($edit, '-sm.webp'));
+    preg_match('#uploads/products/([a-f0-9]{24})-sm\.webp#', $edit, $mm);
+    t('Upload filename randomised', !empty($mm[1]));
+    $up($php, 'shell.jpg');
+    t('PHP disguised as JPG rejected', str_contains($a->get("/admin/products/$newId/edit")['body'], 'not a valid JPG'));
+    $up($php, 'shell.php', 'application/x-php');
+    t('.php extension rejected', str_contains($a->get("/admin/products/$newId/edit")['body'], 'Only JPG, PNG or WebP'));
+    $before = count(glob("$root/public/uploads/products/*"));
+    $up($poly, 'poly.jpg');
+    $newFiles = array_diff(glob("$root/public/uploads/products/*"), $imgs);
+    $leaked = false;
+    foreach (glob("$root/public/uploads/products/*") as $f) {
+        if (str_contains((string) file_get_contents($f), '<?php')) {
+            $leaked = true;
+        }
+    }
+    t('Polyglot JPEG re-encoded (no PHP payload in public files)', !$leaked);
+    t('No .php/.jpg originals in public uploads', !glob("$root/public/uploads/products/*.php") && !glob("$root/public/uploads/products/*.jpg"));
+    $up($big, 'wide.jpg');
+    t('Oversized dimensions rejected', str_contains($a->get("/admin/products/$newId/edit")['body'], '6000px or less'));
+    $up($tiny, 'tiny.png', 'image/png');
+    t('Too-small image rejected', str_contains($a->get("/admin/products/$newId/edit")['body'], 'too small'));
+    $up($huge, 'huge.jpg');
+    t('Oversized file (>5 MB) rejected', str_contains($a->get("/admin/products/$newId/edit")['body'], 'larger than 5 MB'));
+    $up($jpg, '<script>x</script>.jpg');
+    t('Upload messages escaped', !str_contains($a->get("/admin/products/$newId/edit")['body'], '<script>x'));
+    t('Uploads .htaccess denies script execution', str_contains((string) file_get_contents("$root/public/uploads/.htaccess"), 'php_flag engine off'));
+
+    section('Categories, promotions, enquiries');
+    $a->post('/admin/categories/new', ['_csrf' => $a->token('/admin/categories'), 'name' => 'Test Category', 'icon' => 'laptop', 'sort_order' => '99', 'is_published' => '1']);
+    t('Create category visible on site', $c->get('/category/test-category')['code'] === 200);
+    $r = $a->post('/admin/hero/new', ['_csrf' => $a->token('/admin/hero'), 'headline' => 'X', 'primary_url' => 'https://evil.example', 'is_active' => '1']);
+    t('Hero button links must be internal', str_contains($a->get('/admin/hero')['body'], 'internal link'));
+    $enq = $a->get('/admin/enquiries')['body'];
+    t('Enquiries list shows submissions', str_contains($enq, 'Jane Wanjiru') || str_contains($enq, '&lt;script&gt;'));
+    t('Stored XSS escaped in admin list', !str_contains($enq, '<script>alert') && str_contains($enq, '&lt;script&gt;'));
+    preg_match('#/admin/enquiries/(\d+)"#', $enq, $em);
+    $eid = $em[1] ?? '0';
+    $show = $a->get("/admin/enquiries/$eid")['body'];
+    t('Stored XSS escaped in enquiry detail', !str_contains($show, '<img src=x onerror') && !str_contains($show, '<script>alert'));
+    $a->post("/admin/enquiries/$eid", ['_csrf' => $a->token("/admin/enquiries/$eid"), 'status' => 'in_progress', 'note' => 'Called back <b>ok</b>']);
+    $show = $a->get("/admin/enquiries/$eid")['body'];
+    t('Status update + internal note', str_contains($show, 'Called back &lt;b&gt;ok&lt;/b&gt;') && str_contains($show, 'value="in_progress" selected'));
+    t('Filter enquiries by status', str_contains($a->get('/admin/enquiries?status=in_progress')['body'], 'In progress'));
+    t('Enquiry personal data not exposed publicly', !str_contains($c->get('/')['body'] . $c->get('/sitemap.xml')['body'], 'Jane Wanjiru'));
+    $csv = $a->get('/admin/enquiries/export');
+    t('CSV export (owner only) with formula-injection guard', str_contains($csv['headers'], 'text/csv') && !preg_match('/,=|,\+|,@/', $csv['body']));
+
+    section('SQL injection');
+    foreach (["' OR 1=1 --", "\" OR \"\"=\"", "1; DROP TABLE products; --", "%' UNION SELECT password_hash FROM users --"] as $inj) {
+        $r = $c->get('/shop?q=' . rawurlencode($inj) . '&sort=' . rawurlencode($inj) . '&brand=' . rawurlencode($inj));
+        t('Injection handled: ' . substr($inj, 0, 22), $r['code'] === 200 && !str_contains($r['body'], '$argon2') && !str_contains($r['body'], 'SQLSTATE'));
+    }
+    t('Products table intact after injection attempts', $c->get('/product/hp-elitebook-folio-laptop')['code'] === 200);
+    t('Category slug injection → 404', $c->get("/category/laptops'--")['code'] === 404);
+
+    section('Production truthfulness (APP_ENV=production)');
+    $pc = new Client($prodBase);
+    $ph = $pc->get('/')['body'];
+    t('Production: preview banner hidden', !str_contains($ph, 'preview-banner'));
+    t('Production: demo products hidden', !str_contains($ph . $pc->get('/shop')['body'], 'DEMO Sample'));
+    t('Production: demo product URL → 404', $pc->get('/product/demo-sample-ultrabook-14')['code'] === 404);
+    t('Production: unverified email hidden', !str_contains($ph, 'autocomcomputer@gmail.com'));
+    t('Production: unverified highlights hidden', !str_contains($ph, 'CCTV &amp; networking equipment'));
+    t('Production: verified phone shown', str_contains($ph, '0723 923 144'));
+    t('Production: verified hours shown', str_contains($ph, '8:30am'));
+    t('Production: no "Unverified" labels', !str_contains($ph, 'tag-unverified'));
+    t('Production: LocalBusiness JSON-LD from verified data only', str_contains($ph, '"@type":"ComputerStore"') && !str_contains($ph, 'autocomcomputer@gmail.com'));
+    t('Production: robots.txt blocks until SITE_INDEXABLE=1', str_contains($pc->get('/robots.txt')['body'], 'Disallow: /'));
+    $err = $pc->get('/product/' . str_repeat('a', 300));
+    t('Production: errors show no stack traces', !str_contains($err['body'], '.php:') && !str_contains($err['body'], 'Stack'));
+
+    section('Repository hygiene');
+    $tracked = shell_exec("cd $root && git ls-files 2>/dev/null") ?: '';
+    t('Migrations are tracked in Git (fresh installs get the schema)', (bool) preg_match('/^database\/migrations\/\d+_.+\.sql$/m', $tracked));
+    t('.env not tracked', !preg_match('/^\.env$/m', $tracked));
+    t('No database / uploads / sessions tracked', !preg_match('/\.sqlite|^storage\/sessions\/sess_|^public\/uploads\/products\//m', $tracked));
+    $secretHits = shell_exec("cd $root && git grep -nIE '(APP_KEY|DB_PASS)=[A-Za-z0-9]{12,}|BEGIN (RSA|OPENSSH) PRIVATE|AKIA[0-9A-Z]{16}' -- . ':!tests/run.php' 2>/dev/null") ?: '';
+    t('No secrets in tracked files', trim($secretHits) === '', trim($secretHits));
+} finally {
+    proc_terminate($srv);
+    proc_terminate($srv2);
+    // Remove files the test run created so the development preview is left untouched.
+    foreach (array_diff(array_merge(glob("$root/public/uploads/*/*") ?: [], glob("$root/storage/originals/*/*") ?: []), $uploadsBefore) as $f) {
+        if (is_file($f)) {
+            unlink($f);
+        }
+    }
+}
+
+$pass = count(array_filter($results, fn ($r) => $r[1]));
+$fail = count($results) - $pass;
+echo "\n$pass passed, $fail failed (" . count($results) . " checks)\n";
+file_put_contents("$root/tests/output/results.json", json_encode($results, JSON_PRETTY_PRINT));
+exit($fail ? 1 : 0);

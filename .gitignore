@@ -1,0 +1,35 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Runtime data (never commit customer data, DBs, sessions, logs, backups)
+storage/db/*
+storage/sessions/*
+storage/logs/*
+storage/originals/*
+storage/backups/*
+!storage/**/.gitkeep
+public/uploads/*
+!public/uploads/.htaccess
+!public/uploads/.gitkeep
+# database dumps (migrations in database/migrations are tracked)
+*.sql
+*.sql.gz
+!database/migrations/*.sql
+*.sqlite
+*.sqlite-*
+exports/
+*.csv.export
+
+# Tooling
+/vendor/
+/node_modules/
+.DS_Store
+Thumbs.db
+*.log
+/tests/output/
+.idea/
+.vscode/

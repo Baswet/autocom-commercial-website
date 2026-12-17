@@ -1,0 +1,21 @@
+content,value_or_location,source,verification,published_in_production
+Business name,AutoCom,Owner chat 25 Nov 2026; promo artwork,Owner-confirmed,Yes
+Legal/trading name,Autocom Systems & Solutions,Promo artwork,Unverified,No (until confirmed)
+Phone,0723 923 144,Promo artwork; Facebook; owner,Owner-confirmed,Yes
+Phone 2,0707 310 311,Promo artwork; owner,Owner-confirmed,Yes
+WhatsApp,0723 923 144,Owner,Owner-confirmed,Yes
+Email,autocomcomputer@gmail.com,Facebook (Autocom System Solution),Unverified,No
+Address,"Highway Towers, 1st Floor, Rooms 110, 115 & 116, Nakuru",Owner; directory,Owner-confirmed,Yes
+Landmark,"Kenyatta Avenue, opposite Odeon Cinema",Facebook details; directory,Unverified,No
+Opening hours,Mon–Sat 8:30am–6:30pm; Sun closed,Owner,Owner-confirmed,Yes
+Facebook link,Autocom computers Nakuru,Owner,Owner-confirmed,Yes
+Hero copy,Technology That Moves You Forward. …,Client brief,Approved brief text,Yes
+Hero slides 2–3 copy,Shop/CCTV slides,Written by Claude from observed stock,Needs owner approval,Yes (editable in admin)
+Service highlights,4 lines (homepage),Derived from promo artwork,Unverified,No
+Why shop with AutoCom,4 points,Derived from promo artwork,Unverified,No
+About text,2 paragraphs,Derived from promo artwork,Unverified,No
+Categories (10),Laptops … Accessories,Own promo artwork and photos,Derived from first-party content,Yes
+8 real products,Names/specs printed on packaging only,Own Facebook photos,Price/stock to confirm; shown as “Price on request / Available on request”,Yes
+HP EliteBook 1030 G4 (draft),i7/16GB/512GB,Facebook post text,"Needs photo, price, stock",No (draft)
+Demo products (4) + demo promotion,DEMO …,Fictional,Demo,Never (code-enforced)
+Privacy notice,/privacy,Drafted by Claude,Needs owner/legal review,Yes (marked draft in preview)
