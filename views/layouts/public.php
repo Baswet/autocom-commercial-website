@@ -4,7 +4,7 @@ $title = $meta['title'] ?? brand_name();
 $desc = $meta['description'] ?? '';
 $canonical = isset($meta['canonical']) ? base_url($meta['canonical']) : null;
 $ogImage = !empty($meta['image']) ? base_url($meta['image']) : base_url('assets/img/og-default.jpg');
-$noindex = !empty($meta['noindex']) || !is_prod();
+$noindex = !empty($meta['noindex']) || !is_prod() || \App\Core\Env::get('SITE_INDEXABLE') !== '1';
 ?><!doctype html>
 <html lang="en-KE">
 <head>
@@ -21,25 +21,27 @@ $noindex = !empty($meta['noindex']) || !is_prod();
 <?php if ($canonical): ?><meta property="og:url" content="<?= e($canonical) ?>"><?php endif; ?>
 <meta property="og:image" content="<?= e($ogImage) ?>">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0b4ea2">
+<meta name="csrf-token" content="<?= e(\App\Core\Csrf::token()) ?>">
 <link rel="icon" href="<?= e(asset('img/favicon.svg')) ?>" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
-<script src="<?= e(asset('js/app.js')) ?>" defer></script>
+<link rel="stylesheet" href="<?= e(asset('css/store.css')) ?>">
+<script src="<?= e(asset('js/store.js')) ?>" defer></script>
 <?= \App\Core\View::partial('partials/structured-data', get_defined_vars()) ?>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <?php if (!is_prod()): ?>
-<div class="preview-banner" role="note"><?= icon('alert', 16) ?> Preview build — business details marked “Unverified” and items marked “Demo” are placeholders and will not appear on the live site.</div>
+<div class="preview-banner" role="note"><?= icon('alert', 14) ?> Preview build — items marked “Unverified” or “Demo” are placeholders and never appear on the live site.</div>
 <?php endif; ?>
 <?= \App\Core\View::partial('partials/header') ?>
 <main id="main" tabindex="-1">
 <?php foreach (take_flash() as $f): ?>
-  <div class="container"><div class="alert alert-<?= e($f['type']) ?>" role="<?= $f['type'] === 'error' ? 'alert' : 'status' ?>"><?= e($f['msg']) ?></div></div>
+  <div class="wrap"><div class="alert alert-<?= e($f['type']) ?>" role="<?= $f['type'] === 'error' ? 'alert' : 'status' ?>"><?= e($f['msg']) ?></div></div>
 <?php endforeach; ?>
 <?= $content ?>
 </main>
 <?= \App\Core\View::partial('partials/footer') ?>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

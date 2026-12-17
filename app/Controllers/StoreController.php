@@ -14,30 +14,67 @@ final class StoreController
 {
     public function home(): void
     {
-        $newArrivals = Products::search(['flag' => 'new'], 1, 8)['items'];
-        $featured = Products::search(['flag' => 'featured'], 1, 8)['items'];
+        $rail = function (string $slug, int $n = 14): array {
+            $c = Catalog::category($slug);
+            return $c ? Products::rail(['categories' => Catalog::idsWithChildren($c['id'])], $n) : [];
+        };
         $promotions = Catalog::activePromotions();
-        $offers = $promotions ? Products::search(['flag' => 'offers'], 1, 4)['items'] : [];
+        // [key, title, subtitle, link, colour theme, products]
+        $sections = [
+            ['gaming', 'Gaming Zone', 'Consoles, controllers, RTX laptops and gear', '/gaming', 'gaming', $rail('gaming')],
+            ['laptops', 'Laptops & Computers', 'Business, student and Apple laptops, desktops and mini PCs', '/category/computing', 'sky', $rail('computing')],
+            ['phones', 'Phones & Tablets', 'Samsung, iPhone, Tecno, Infinix, iPad and more', '/category/phones-tablets', 'peach', $rail('phones-tablets')],
+            ['components', 'PC Components & Storage', 'CPUs, graphics cards, SSDs and memory', '/category/components-storage', 'violet', $rail('components-storage')],
+            ['networking', 'Networking & Wi-Fi', 'Routers, mesh, switches and access points', '/category/networking', 'teal', $rail('networking')],
+            ['printers', 'Printers & Office', 'Ink tank and laser printers, scanners and POS', '/category/printers-office', 'sand', $rail('printers-office')],
+            ['displays', 'Monitors & TVs', 'Office and 4K monitors, smart TVs and projectors', '/category/monitors-displays', 'sky', $rail('monitors-displays')],
+            ['security', 'CCTV & Security', 'Cameras, DVRs, NVRs and Wi-Fi cameras', '/category/cctv-security', 'slate', $rail('cctv-security')],
+            ['audio', 'Audio & Video', 'Headphones, speakers, webcams and microphones', '/category/audio-entertainment', 'rose', $rail('audio-entertainment')],
+            ['power', 'Power & UPS', 'UPS units and portable power stations for outages', '/category/ups-power', 'lime', $rail('ups-power')],
+            ['smart', 'Smart Home', 'Smart speakers, plugs, bulbs and sensors', '/category/smart-home', 'mint', $rail('smart-home')],
+            ['cameras', 'Cameras & Drones', 'Mirrorless, action cameras, drones and gimbals', '/category/cameras-photography', 'peach', $rail('cameras-photography')],
+        ];
         View::render('pages/home', [
             'meta' => [
-                'title' => Settings::public('seo_home_title') ?: (brand_name() . ' — Computers, Electronics & Accessories in Nakuru'),
-                'description' => Settings::public('seo_home_description') ?: 'Explore computers, electronics and accessories for work, learning and everyday life. Ask for a quotation or enquire on WhatsApp.',
+                'title' => Settings::public('seo_home_title') ?: (brand_name() . ' Kenya — Laptops, Gaming, Phones, Networking & Electronics'),
+                'description' => Settings::public('seo_home_description') ?: 'Shop laptops, gaming consoles and accessories, phones, networking, printers, CCTV, monitors and more from AutoCom, Highway Towers, Nakuru.',
                 'canonical' => '/',
             ],
-            'slides' => Catalog::heroSlides(),
-            'categories' => Catalog::categories(true),
-            'newArrivals' => $newArrivals,
-            'featured' => $featured,
+            'tree' => Catalog::tree(),
+            'slides' => Catalog::heroSlides('hero'),
+            'sideTiles' => Catalog::heroSlides('side', 2),
+            'strips' => Catalog::heroSlides('strip', 4),
             'promotions' => $promotions,
-            'offers' => $offers,
-            'highlights' => array_slice(lines(Settings::public('trust_highlights')), 0, 4),
-            'whyShop' => array_map(fn ($l) => array_map('trim', array_pad(explode('|', $l, 2), 2, '')), lines(Settings::public('why_shop'))),
+            'deals' => $promotions ? Products::rail(['flag' => 'offers'], 12) : [],
+            'featured' => Products::rail(['flag' => 'featured'], 14),
+            'newArrivals' => Products::rail(['flag' => 'new', 'sort' => 'newest'], 14),
+            'inShop' => $this->inShop(),
+            'sections' => array_values(array_filter($sections, fn ($s) => count($s[5]) >= 4)),
+            'brands' => array_slice(Products::brands(), 0, 24),
+            'recent' => Products::byIdsOrdered(array_slice($_SESSION['recent'] ?? [], 0, 12)),
+        ]);
+    }
+
+    /** Products confirmed on AutoCom's own shelves (listing_type = stock). */
+    private function inShop(): array
+    {
+        $ids = array_column(DB::all("SELECT p.id FROM products p WHERE p.listing_type = 'stock' AND " . Products::visibleWhere() . ' ORDER BY p.is_featured DESC, p.created_at DESC LIMIT 12'), 'id');
+        return Products::byIdsOrdered($ids);
+    }
+
+    public function allCategories(): void
+    {
+        View::render('pages/categories', [
+            'meta' => ['title' => 'All categories | ' . brand_name(), 'description' => 'Browse every department in the ' . brand_name() . ' technology marketplace.', 'canonical' => '/categories'],
+            'tree' => Catalog::tree(),
+            'breadcrumbs' => [['Home', '/'], ['All categories', null]],
         ]);
     }
 
     public function shop(): void
     {
-        $this->listing(null, 'Shop all products', 'Browse our range of computers, electronics and accessories.', '/shop');
+        $q = mb_substr(trim((string) ($_GET['q'] ?? '')), 0, 80);
+        $this->listing(null, $q !== '' ? 'Search results' : 'All products', $q !== '' ? '' : 'Every product in the AutoCom marketplace.', '/shop');
     }
 
     public function category(string $slug): void
@@ -46,54 +83,124 @@ final class StoreController
         if (!$cat) {
             Router::notFound();
         }
-        $this->listing($cat, $cat['name'], $cat['description'] ?: ('Browse ' . $cat['name'] . ' available from ' . brand_name() . '.'), '/category/' . $cat['slug']);
+        $this->listing($cat, $cat['name'], $cat['description'] ?: ('Shop ' . $cat['name'] . ' at ' . brand_name() . '.'), '/category/' . $cat['slug']);
     }
 
     public function newArrivals(): void
     {
-        $this->listing(null, 'New arrivals', 'Recently added products.', '/new-arrivals', 'new');
+        $this->listing(null, 'New arrivals', 'The latest additions to the catalogue.', '/new-arrivals', 'new');
+    }
+
+    public function deals(): void
+    {
+        $promos = Catalog::activePromotions();
+        if ($promos) {
+            $this->listing(null, 'Deals & offers', 'Current approved promotions.', '/deals', 'offers', $promos);
+            return;
+        }
+        $this->listing(null, 'Featured picks', 'No time-limited offers are running right now. These are our featured picks — ask us for today’s best price.', '/deals', 'featured');
     }
 
     public function offers(): void
     {
-        $promos = Catalog::activePromotions();
-        $this->listing(null, 'Offers', $promos ? 'Current approved promotions.' : 'There are no active offers right now.', '/offers', 'offers', $promos);
+        redirect('/deals', 301);
+    }
+
+    public function gaming(): void
+    {
+        $g = Catalog::category('gaming');
+        if (!$g) {
+            Router::notFound();
+        }
+        $children = Catalog::children($g['id']);
+        $rails = [];
+        foreach ($children as $c) {
+            $items = Products::rail(['categories' => [$c['id']]], 12);
+            if ($items) {
+                $rails[] = [$c, $items];
+            }
+        }
+        $gpu = Catalog::category('graphics-cards');
+        View::render('pages/gaming', [
+            'meta' => ['title' => 'Gaming — Consoles, Gaming Laptops, PCs & Accessories | ' . brand_name(), 'description' => 'PS5, Xbox, Nintendo Switch 2, RTX gaming laptops, monitors, keyboards, mice, headsets, VR and streaming gear.', 'canonical' => '/gaming'],
+            'g' => $g,
+            'children' => $children,
+            'rails' => $rails,
+            'featured' => Products::rail(['categories' => Catalog::idsWithChildren($g['id']), 'flag' => 'featured'], 12),
+            'gpus' => $gpu ? Products::rail(['categories' => [$gpu['id']]], 8) : [],
+            'brands' => array_slice(Products::brands(Catalog::idsWithChildren($g['id'])), 0, 16),
+            'strips' => array_values(array_filter(Catalog::heroSlides('strip', 6), fn ($s) => ($s['theme'] ?? '') === 'gaming')),
+            'breadcrumbs' => [['Home', '/'], ['Gaming', null]],
+        ]);
     }
 
     private function listing(?array $cat, string $title, string $intro, string $path, ?string $flag = null, array $promotions = []): void
     {
-        $q = trim((string) ($_GET['q'] ?? ''));
-        $q = mb_substr($q, 0, 80);
-        $sort = in_array($_GET['sort'] ?? '', ['newest', 'name', 'price_asc', 'price_desc'], true) ? $_GET['sort'] : 'newest';
-        $brand = mb_substr(trim((string) ($_GET['brand'] ?? '')), 0, 100);
-        $avail = ($_GET['availability'] ?? '') === 'in_stock' ? 'in_stock' : '';
-        $catId = $cat['id'] ?? null;
-        if (!$cat && !empty($_GET['category'])) {
-            $c = Catalog::category((string) $_GET['category']);
-            $catId = $c['id'] ?? null;
+        $q = mb_substr(trim((string) ($_GET['q'] ?? '')), 0, 80);
+        $sort = in_array($_GET['sort'] ?? '', ['popular', 'newest', 'name', 'price_asc', 'price_desc'], true) ? $_GET['sort'] : 'popular';
+        $brands = array_slice(array_values(array_filter(array_map(fn ($b) => mb_substr(trim((string) $b), 0, 100), (array) ($_GET['brand'] ?? [])))), 0, 20);
+        $specSel = [];
+        foreach ((array) ($_GET['f'] ?? []) as $k => $vals) {
+            $vals = array_slice(array_values(array_filter(array_map(fn ($v) => mb_substr((string) $v, 0, 60), (array) $vals))), 0, 20);
+            if ($vals) {
+                $specSel[mb_substr((string) $k, 0, 40)] = $vals;
+            }
         }
-        $page = max(1, (int) ($_GET['page'] ?? 1));
-        $result = Products::search(['q' => $q, 'category' => $catId, 'sort' => $sort, 'flag' => $flag, 'brand' => $brand, 'availability' => $avail], $page);
+        $min = isset($_GET['min']) && is_numeric($_GET['min']) ? (float) $_GET['min'] : null;
+        $max = isset($_GET['max']) && is_numeric($_GET['max']) ? (float) $_GET['max'] : null;
+        $inStock = ($_GET['in_stock'] ?? '') === '1';
 
-        $metaTitle = $q !== '' ? "Search results for “{$q}”" : $title;
+        $catIds = $cat ? Catalog::idsWithChildren($cat['id']) : null;
+        $dept = $cat ? (Catalog::parentOf($cat) ?: $cat) : null;
+        $facetKeys = $dept && $dept['filter_keys'] ? array_values(array_filter(array_map('trim', explode(',', $dept['filter_keys'])))) : [];
+        $page = max(1, (int) ($_GET['page'] ?? 1));
+        $result = Products::listing(['q' => $q, 'categories' => $catIds, 'flag' => $flag, 'brands' => $brands, 'specs' => $specSel,
+            'min' => $min, 'max' => $max, 'in_stock' => $inStock, 'sort' => $sort], $page, Products::PER_PAGE, $facetKeys);
+
+        // Category suggestions for a search ("Related categories").
+        $relatedCats = [];
+        if ($q !== '' && !$cat) {
+            foreach (Catalog::all() as $c) {
+                if ($c['product_count'] && (stripos($c['name'], $q) !== false || stripos($q, rtrim($c['name'], 's')) !== false)) {
+                    $relatedCats[] = $c;
+                }
+            }
+        }
+
+        $crumbs = [['Home', '/']];
+        if ($cat) {
+            if ($parent = Catalog::parentOf($cat)) {
+                $crumbs[] = [$parent['name'], $parent['slug'] === 'gaming' ? '/gaming' : '/category/' . $parent['slug']];
+            }
+            $crumbs[] = [$cat['name'], null];
+        } elseif ($q !== '') {
+            $crumbs[] = ['Search: “' . $q . '”', null];
+        } else {
+            $crumbs[] = [$title, null];
+        }
+
+        $metaTitle = $q !== '' ? "“{$q}” — search results" : (($cat['seo_title'] ?? null) ?: $title);
         View::render('pages/listing', [
             'meta' => [
                 'title' => $metaTitle . ' | ' . brand_name(),
-                'description' => excerpt($intro, 155),
+                'description' => excerpt(($cat['seo_description'] ?? null) ?: ($intro ?: "Shop $title at " . brand_name() . '.'), 155),
                 'canonical' => $path . ($result['page'] > 1 ? '?page=' . $result['page'] : ''),
-                'noindex' => $q !== '' || $brand !== '' || $avail !== '',
+                'noindex' => $q !== '' || $brands || $specSel || $min !== null || $max !== null || $inStock,
             ],
             'title' => $title,
             'intro' => $intro,
             'path' => $path,
             'category' => $cat,
-            'categories' => Catalog::categories(true),
-            'brands' => Products::brands(),
+            'dept' => $dept,
+            'subcats' => $cat ? Catalog::children($cat['id']) : [],
+            'siblings' => $cat && $cat['parent_id'] ? Catalog::children($cat['parent_id']) : [],
+            'tree' => Catalog::tree(),
             'result' => $result,
-            'filters' => ['q' => $q, 'sort' => $sort, 'brand' => $brand, 'availability' => $avail, 'category' => $cat ? null : ($_GET['category'] ?? null)],
+            'filters' => ['q' => $q, 'sort' => $sort, 'brand' => $brands, 'f' => $specSel, 'min' => $min, 'max' => $max, 'in_stock' => $inStock ? '1' : null],
             'hasPrices' => Products::hasPrices(),
             'promotions' => $promotions,
-            'breadcrumbs' => array_filter([['Home', '/'], $cat ? ['Shop', '/shop'] : null, [$title, null]]),
+            'relatedCats' => array_slice($relatedCats, 0, 6),
+            'breadcrumbs' => $crumbs,
         ]);
     }
 
@@ -103,7 +210,21 @@ final class StoreController
         if (!$p) {
             Router::notFound();
         }
+        $recent = array_values(array_diff($_SESSION['recent'] ?? [], [(int) $p['id']]));
+        array_unshift($recent, (int) $p['id']);
+        $_SESSION['recent'] = array_slice($recent, 0, 20);
+
         $images = Products::images((int) $p['id']);
+        $cat = Catalog::find($p['category_id'] ? (int) $p['category_id'] : null);
+        $parent = $cat ? Catalog::parentOf($cat) : null;
+        $crumbs = [['Home', '/']];
+        if ($parent) {
+            $crumbs[] = [$parent['name'], $parent['slug'] === 'gaming' ? '/gaming' : '/category/' . $parent['slug']];
+        }
+        if ($cat) {
+            $crumbs[] = [$cat['name'], '/category/' . $cat['slug']];
+        }
+        $crumbs[] = [$p['name'], null];
         View::render('pages/product', [
             'meta' => [
                 'title' => ($p['seo_title'] ?: $p['name']) . ' | ' . brand_name(),
@@ -116,21 +237,58 @@ final class StoreController
             'images' => $images,
             'specs' => parse_specs($p['specs']),
             'related' => Products::related($p),
-            'breadcrumbs' => array_filter([['Home', '/'], ['Shop', '/shop'], $p['category_name'] ? [$p['category_name'], '/category/' . $p['category_slug']] : null, [$p['name'], null]]),
+            'also' => Products::alsoFrom($p),
+            'recent' => Products::byIdsOrdered(array_slice($_SESSION['recent'], 1, 12)),
+            'breadcrumbs' => $crumbs,
+            'inWishlist' => in_array((int) $p['id'], \App\Core\Customer::wishlistIds(), true),
         ]);
+    }
+
+    /** JSON typeahead: products and categories. */
+    public function suggest(): void
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: private, max-age=60');
+        $q = mb_substr(trim((string) ($_GET['q'] ?? '')), 0, 60);
+        if (mb_strlen($q) < 2) {
+            echo json_encode(['products' => [], 'categories' => []]);
+            return;
+        }
+        $cats = [];
+        foreach (Catalog::all() as $c) {
+            if ($c['product_count'] && stripos($c['name'], $q) !== false) {
+                $cats[] = ['name' => $c['name'], 'url' => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['slug'], 'count' => $c['product_count']];
+            }
+        }
+        $prods = array_map(fn ($p) => [
+            'name' => $p['name'], 'url' => '/product/' . $p['slug'], 'brand' => $p['brand'],
+            'thumb' => $p['thumb'] ? '/' . $p['thumb'] : null, 'price' => $p['price'] !== null ? format_kes($p['price']) : null,
+            'category' => $p['category_name'],
+        ], Products::suggest($q, 7));
+        echo json_encode(['products' => $prods, 'categories' => array_slice($cats, 0, 4)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 
     public function about(): void
     {
         View::render('pages/about', [
-            'meta' => ['title' => 'About & Support | ' . brand_name(), 'description' => 'About ' . brand_name() . ', our location, opening hours and customer support.', 'canonical' => '/about'],
+            'meta' => ['title' => 'About ' . brand_name(), 'description' => 'About ' . brand_name() . ', our Nakuru shop, opening hours and what we do.', 'canonical' => '/about'],
+            'breadcrumbs' => [['Home', '/'], ['About us', null]],
+        ]);
+    }
+
+    public function support(): void
+    {
+        View::render('pages/support', [
+            'meta' => ['title' => 'Help Center & Support | ' . brand_name(), 'description' => 'How ordering works, delivery and collection, payment, warranty and repair requests at ' . brand_name() . '.', 'canonical' => '/support'],
+            'breadcrumbs' => [['Home', '/'], ['Help Center', null]],
         ]);
     }
 
     public function privacy(): void
     {
         View::render('pages/privacy', [
-            'meta' => ['title' => 'Privacy notice | ' . brand_name(), 'description' => 'How ' . brand_name() . ' handles the personal information you share through enquiries.', 'canonical' => '/privacy'],
+            'meta' => ['title' => 'Privacy notice | ' . brand_name(), 'description' => 'How ' . brand_name() . ' handles the personal information you share with us.', 'canonical' => '/privacy'],
+            'breadcrumbs' => [['Home', '/'], ['Privacy notice', null]],
         ]);
     }
 
@@ -138,22 +296,20 @@ final class StoreController
     {
         header('Content-Type: text/plain; charset=utf-8');
         if (!is_prod() || \App\Core\Env::get('SITE_INDEXABLE') !== '1') {
-            // Staging / pre-launch: keep search engines out until the owner approves launch.
             echo "User-agent: *\nDisallow: /\n";
             return;
         }
-        echo "User-agent: *\nDisallow: /admin\nDisallow: /quote\nDisallow: /*?q=\n\nSitemap: " . base_url('sitemap.xml') . "\n";
+        echo "User-agent: *\nDisallow: /admin\nDisallow: /account\nDisallow: /cart\nDisallow: /checkout\nDisallow: /quote\nDisallow: /api/\nDisallow: /*?q=\n\nSitemap: " . base_url('sitemap.xml') . "\n";
     }
 
     public function sitemap(): void
     {
         header('Content-Type: application/xml; charset=utf-8');
-        $urls = [['/', null], ['/shop', null], ['/new-arrivals', null], ['/about', null], ['/contact', null], ['/privacy', null]];
-        if (Catalog::activePromotions()) {
-            $urls[] = ['/offers', null];
-        }
+        $urls = [['/', null], ['/categories', null], ['/gaming', null], ['/deals', null], ['/new-arrivals', null], ['/shop', null], ['/about', null], ['/contact', null], ['/support', null], ['/privacy', null]];
         foreach (Catalog::categories() as $c) {
-            $urls[] = ['/category/' . $c['slug'], $c['updated_at']];
+            if ($c['product_count']) {
+                $urls[] = ['/category/' . $c['slug'], $c['updated_at']];
+            }
         }
         foreach (DB::all('SELECT p.slug, p.updated_at FROM products p WHERE ' . Products::visibleWhere() . ' ORDER BY p.updated_at DESC LIMIT 5000') as $p) {
             $urls[] = ['/product/' . $p['slug'], $p['updated_at']];

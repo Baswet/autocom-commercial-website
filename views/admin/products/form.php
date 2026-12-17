@@ -48,6 +48,11 @@ $inv = fn (string $k) => isset($errors[$k]) ? ' aria-invalid="true"' : '';
           <select id="status" name="status"><?php foreach (['draft' => 'Draft (hidden)', 'published' => 'Published (visible)', 'archived' => 'Archived (hidden)'] as $k => $l): ?><option value="<?= $k ?>"<?= $v('status') === $k ? ' selected' : '' ?>><?= $l ?></option><?php endforeach; ?></select></div>
         <div class="field"><label for="category_id">Category</label>
           <select id="category_id" name="category_id"><option value="">— None —</option><?php foreach ($categories as $c): ?><option value="<?= (int) $c['id'] ?>"<?= (string) $v('category_id') === (string) $c['id'] ? ' selected' : '' ?>><?= e($c['name']) ?><?= $c['is_published'] ? '' : ' (unpublished)' ?></option><?php endforeach; ?></select></div>
+        <div class="field"><label for="listing_type">Listing type</label>
+          <select id="listing_type" name="listing_type"><?php foreach (['stock' => 'In our shop (confirmed stock)', 'catalogue' => 'Catalogue (order on request)'] as $k => $l): ?><option value="<?= $k ?>"<?= ($v('listing_type') ?: 'stock') === $k ? ' selected' : '' ?>><?= $l ?></option><?php endforeach; ?></select>
+          <p class="tiny muted">Catalogue listings show “confirmed when you order” for price and stock.</p></div>
+        <div class="field"><label for="item_condition">Condition</label>
+          <select id="item_condition" name="item_condition"><?php foreach (['New', 'Refurbished', 'Ex-UK / Used'] as $k): ?><option<?= ($v('item_condition') ?: 'New') === $k ? ' selected' : '' ?>><?= $k ?></option><?php endforeach; ?></select></div>
         <label class="check"><input type="checkbox" name="is_featured" value="1"<?= $v('is_featured') ? ' checked' : '' ?>> Featured on homepage</label>
         <label class="check"><input type="checkbox" name="is_new" value="1"<?= $v('is_new') ? ' checked' : '' ?>> Show in New arrivals</label>
         <?php if (!empty($p['is_demo'])): ?><label class="check"><input type="checkbox" name="clear_demo" value="1"> This is now a real, verified product</label><?php endif; ?>

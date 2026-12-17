@@ -1,11 +1,14 @@
 <?php
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $newCount = (int) \App\Core\DB::value("SELECT COUNT(*) FROM enquiries WHERE status = 'new'");
+$newOrders = (int) \App\Core\DB::value("SELECT COUNT(*) FROM orders WHERE status = 'pending'");
 $nav = [
     ['/admin', 'Dashboard', 'dashboard'],
+    ['/admin/orders', 'Orders', 'bag'],
+    ['/admin/customers', 'Customers', 'user'],
     ['/admin/products', 'Products', 'laptop'],
     ['/admin/categories', 'Categories', 'grid'],
-    ['/admin/hero', 'Hero slides', 'image'],
+    ['/admin/hero', 'Banners', 'image'],
     ['/admin/promotions', 'Promotions', 'tag'],
     ['/admin/enquiries', 'Enquiries', 'chat'],
     ['/admin/settings', 'Business info', 'settings'],
@@ -32,7 +35,7 @@ $user = \App\Core\Auth::user();
     <nav aria-label="Admin">
       <ul>
         <?php foreach ($nav as [$href, $label, $ic]): $active = $href === '/admin' ? $path === '/admin' : str_starts_with($path, $href); ?>
-          <li><a href="<?= e($href) ?>"<?= $active ? ' aria-current="page"' : '' ?>><?= icon($ic, 18) ?> <?= e($label) ?><?php if ($href === '/admin/enquiries' && $newCount): ?><span class="badge-count"><?= $newCount ?></span><?php endif; ?></a></li>
+          <li><a href="<?= e($href) ?>"<?= $active ? ' aria-current="page"' : '' ?>><?= icon($ic, 18) ?> <?= e($label) ?><?php if ($href === '/admin/enquiries' && $newCount): ?><span class="badge-count"><?= $newCount ?></span><?php endif; ?><?php if ($href === '/admin/orders' && $newOrders): ?><span class="badge-count"><?= $newOrders ?></span><?php endif; ?></a></li>
         <?php endforeach; ?>
       </ul>
     </nav>

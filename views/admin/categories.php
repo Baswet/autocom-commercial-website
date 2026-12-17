@@ -8,7 +8,7 @@
         <?php foreach ($rows as $r): ?>
           <tr>
             <td><?= (int) $r['sort_order'] ?></td>
-            <td><?= icon($r['icon'] ?: 'grid', 16) ?> <strong><?= e($r['name']) ?></strong><div class="tiny muted">/category/<?= e($r['slug']) ?></div></td>
+            <td<?= !empty($r['is_child']) ? ' style="padding-left:2rem"' : '' ?>><?= icon($r['icon'] ?: 'grid', 16) ?> <?= !empty($r['is_child']) ? e($r['name']) : '<strong>' . e($r['name']) . '</strong>' ?><div class="tiny muted">/category/<?= e($r['slug']) ?></div></td>
             <td><?= (int) $r['product_count'] ?></td>
             <td><?= $r['is_published'] ? '<span class="status status-published">Yes</span>' : '<span class="status status-draft">Hidden</span>' ?></td>
             <td class="row-actions">
@@ -25,9 +25,11 @@
     <form method="post" action="/admin/categories/<?= $edit ? (int) $edit['id'] : 'new' ?>" enctype="multipart/form-data">
       <?= csrf_field() ?>
       <div class="field"><label for="c-name">Name *</label><input id="c-name" name="name" required maxlength="120" value="<?= e($old('name')) ?>"></div>
+      <div class="field"><label for="c-parent">Department</label><select id="c-parent" name="parent_id"><option value="">— Top-level department —</option><?php foreach ($parents as $pa): if ($edit && (int) $pa['id'] === (int) $edit['id']) continue; ?><option value="<?= (int) $pa['id'] ?>"<?= (string) $old('parent_id') === (string) $pa['id'] ? ' selected' : '' ?>><?= e($pa['name']) ?></option><?php endforeach; ?></select></div>
+      <div class="field"><label for="c-fk">Filters <span class="muted">(departments only: spec labels, comma separated, e.g. Processor, Memory, Storage)</span></label><input id="c-fk" name="filter_keys" maxlength="400" value="<?= e($old('filter_keys')) ?>"></div>
       <div class="field"><label for="c-desc">Description</label><textarea id="c-desc" name="description" rows="3" maxlength="1000"><?= e($old('description')) ?></textarea></div>
       <div class="field-row">
-        <div class="field"><label for="c-icon">Icon</label><select id="c-icon" name="icon"><?php foreach (['laptop', 'desktop', 'phone-device', 'printer', 'wifi', 'chip', 'headphones', 'cable', 'eye', 'shield', 'tag', 'tool', 'grid'] as $ic): ?><option value="<?= $ic ?>"<?= $old('icon', 'grid') === $ic ? ' selected' : '' ?>><?= $ic ?></option><?php endforeach; ?></select></div>
+        <div class="field"><label for="c-icon">Icon</label><select id="c-icon" name="icon"><?php foreach ($icons as $ic): ?><option value="<?= $ic ?>"<?= $old('icon', 'grid') === $ic ? ' selected' : '' ?>><?= $ic ?></option><?php endforeach; ?></select></div>
         <div class="field"><label for="c-order">Order</label><input id="c-order" name="sort_order" type="number" value="<?= e($old('sort_order', '0')) ?>"></div>
       </div>
       <div class="field"><label for="c-img">Card image <span class="muted">(optional, landscape)</span></label><input id="c-img" type="file" name="image" accept="image/jpeg,image/png,image/webp"><?php if (!empty($c['image_path'])): ?><img class="tiny-preview" src="/<?= e($c['image_path']) ?>" alt="" width="120" height="90"><?php endif; ?></div>

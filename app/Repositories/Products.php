@@ -7,7 +7,7 @@ use App\Core\DB;
 
 final class Products
 {
-    public const PER_PAGE = 12;
+    public const PER_PAGE = 24;
 
     /** Public visibility rule: published, and never demo data in production. */
     public static function visibleWhere(string $alias = 'p'): string
@@ -21,7 +21,7 @@ final class Products
 
     private static function selectSql(): string
     {
-        return "SELECT p.*, c.name AS category_name, c.slug AS category_slug, c.icon AS category_icon,
+        return "SELECT p.*, c.name AS category_name, c.slug AS category_slug, c.icon AS category_icon, c.parent_id AS category_parent_id,
                 (SELECT path_small FROM product_images i WHERE i.product_id = p.id ORDER BY sort_order, id LIMIT 1) AS thumb,
                 (SELECT alt_text FROM product_images i WHERE i.product_id = p.id ORDER BY sort_order, id LIMIT 1) AS thumb_alt,
                 (SELECT pp.previous_price FROM promotion_products pp JOIN promotions pr ON pr.id = pp.promotion_id
@@ -31,37 +31,38 @@ final class Products
                 FROM products p LEFT JOIN categories c ON c.id = p.category_id";
     }
 
-    /**
-     * @param array{q?:string,category?:int,sort?:string,flag?:string,availability?:string,brand?:string} $f
-     * @return array{items:array,total:int,page:int,pages:int}
-     */
-    public static function search(array $f, int $page = 1, int $perPage = self::PER_PAGE): array
+    private static function nowParams(): array
+    {
+        return [':now1' => now(), ':now2' => now()];
+    }
+
+    /** Base SQL filter (search text, categories, flags) → [where, params]. */
+    private static function baseWhere(array $f): array
     {
         $where = [self::visibleWhere()];
-        $params = [':now1' => now(), ':now2' => now()];
+        $params = [];
         if (!empty($f['q'])) {
             $terms = array_slice(array_filter(preg_split('/\s+/', mb_strtolower(trim($f['q'])))), 0, 6);
             foreach ($terms as $i => $t) {
                 $like = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $t) . '%';
                 // Distinct placeholder per column: MySQL native prepares forbid reusing a named parameter.
                 $ors = [];
-                foreach (['p.name', "COALESCE(p.brand,'')", "COALESCE(p.model,'')", "COALESCE(p.sku,'')", "COALESCE(p.keywords,'')"] as $j => $col) {
+                foreach (['p.name', "COALESCE(p.brand,'')", "COALESCE(p.model,'')", "COALESCE(p.sku,'')", "COALESCE(p.keywords,'')", "COALESCE(p.specs,'')",
+                    "COALESCE((SELECT name FROM categories cc WHERE cc.id = p.category_id),'')"] as $j => $col) {
                     $ors[] = "LOWER($col) LIKE :q{$i}_$j ESCAPE '!'";
                     $params[":q{$i}_$j"] = $like;
                 }
                 $where[] = '(' . implode(' OR ', $ors) . ')';
             }
         }
-        if (!empty($f['category'])) {
-            $where[] = 'p.category_id = :cat';
-            $params[':cat'] = (int) $f['category'];
-        }
-        if (!empty($f['brand'])) {
-            $where[] = 'p.brand = :brand';
-            $params[':brand'] = $f['brand'];
-        }
-        if (!empty($f['availability']) && $f['availability'] === 'in_stock') {
-            $where[] = "p.availability IN ('in_stock','limited')";
+        if (!empty($f['categories'])) {
+            $ids = array_values(array_map('intval', $f['categories']));
+            $ph = [];
+            foreach ($ids as $i => $id) {
+                $ph[] = ":c$i";
+                $params[":c$i"] = $id;
+            }
+            $where[] = 'p.category_id IN (' . implode(',', $ph) . ')';
         }
         if (($f['flag'] ?? '') === 'new') {
             $where[] = 'p.is_new = 1';
@@ -75,32 +76,170 @@ final class Products
             $params[':now3'] = now();
             $params[':now4'] = now();
         }
-        $order = match ($f['sort'] ?? 'newest') {
-            'name' => 'p.name ASC',
-            'price_asc' => 'CASE WHEN p.price IS NULL THEN 1 ELSE 0 END, p.price ASC',
-            'price_desc' => 'CASE WHEN p.price IS NULL THEN 1 ELSE 0 END, p.price DESC',
-            default => 'p.created_at DESC, p.id DESC',
+        if (!empty($f['exclude'])) {
+            $where[] = 'p.id <> :ex';
+            $params[':ex'] = (int) $f['exclude'];
+        }
+        return [implode(' AND ', $where), $params];
+    }
+
+    /**
+     * Listing with facets. Text/category/flag filters run in SQL; brand, spec, price and
+     * availability filters and facet counts run in PHP over the (small) matching set.
+     *
+     * @param array{q?:string,categories?:int[],flag?:string,brands?:string[],specs?:array<string,string[]>,min?:?float,max?:?float,in_stock?:bool,sort?:string} $f
+     * @param string[] $facetKeys spec keys offered as filters
+     */
+    public static function listing(array $f, int $page = 1, int $perPage = self::PER_PAGE, array $facetKeys = []): array
+    {
+        [$w, $params] = self::baseWhere($f);
+        $rows = DB::all("SELECT p.id, p.name, p.brand, p.specs, p.price, p.availability, p.created_at, p.is_featured, p.category_id FROM products p WHERE $w", $params);
+
+        $brands = array_filter((array) ($f['brands'] ?? []));
+        $specSel = array_filter((array) ($f['specs'] ?? []));
+        $tokens = [];
+        foreach ($rows as $r) {
+            $tokens[$r['id']] = \App\Core\Facets::tokens((string) $r['specs'], $facetKeys);
+        }
+        $passes = function (array $r, ?string $skip = null) use ($brands, $specSel, $f, $tokens): bool {
+            if ($skip !== '__brand' && $brands && !in_array((string) $r['brand'], $brands, true)) {
+                return false;
+            }
+            foreach ($specSel as $key => $vals) {
+                if ($key === $skip || !$vals) {
+                    continue;
+                }
+                if (!array_intersect((array) $vals, $tokens[$r['id']][$key] ?? [])) {
+                    return false;
+                }
+            }
+            if (isset($f['min']) && $f['min'] !== null && ($r['price'] === null || (float) $r['price'] < $f['min'])) {
+                return false;
+            }
+            if (isset($f['max']) && $f['max'] !== null && ($r['price'] === null || (float) $r['price'] > $f['max'])) {
+                return false;
+            }
+            if (!empty($f['in_stock']) && !in_array($r['availability'], ['in_stock', 'limited'], true)) {
+                return false;
+            }
+            return true;
         };
-        $w = implode(' AND ', $where);
-        $countParams = array_filter($params, fn ($k) => !in_array($k, [':now1', ':now2'], true), ARRAY_FILTER_USE_KEY);
-        $total = (int) DB::value("SELECT COUNT(*) FROM products p WHERE $w", $countParams);
+
+        // Facet counts: each facet is counted with every OTHER active filter applied.
+        $facetBrands = [];
+        $facetSpecs = array_fill_keys($facetKeys, []);
+        foreach ($rows as $r) {
+            if ($r['brand'] && $passes($r, '__brand')) {
+                $facetBrands[$r['brand']] = ($facetBrands[$r['brand']] ?? 0) + 1;
+            }
+            foreach ($facetKeys as $k) {
+                if (!$passes($r, $k)) {
+                    continue;
+                }
+                foreach ($tokens[$r['id']][$k] ?? [] as $t) {
+                    $facetSpecs[$k][$t] = ($facetSpecs[$k][$t] ?? 0) + 1;
+                }
+            }
+        }
+        ksort($facetBrands, SORT_NATURAL | SORT_FLAG_CASE);
+        foreach ($facetSpecs as $k => &$vals) {
+            uksort($vals, [\App\Core\Facets::class, 'compare']);
+        }
+        unset($vals);
+        // Hide a facet that cannot narrow anything, unless the shopper has already used it.
+        $facetSpecs = array_filter($facetSpecs, fn ($v, $k) => count($v) > 1 || !empty($specSel[$k]), ARRAY_FILTER_USE_BOTH);
+
+        $matched = array_values(array_filter($rows, fn ($r) => $passes($r)));
+        $sort = $f['sort'] ?? 'popular';
+        usort($matched, function ($a, $b) use ($sort) {
+            return match ($sort) {
+                'name' => strnatcasecmp($a['name'], $b['name']),
+                'price_asc' => [$a['price'] === null, (float) $a['price']] <=> [$b['price'] === null, (float) $b['price']],
+                'price_desc' => [$a['price'] === null, -(float) $a['price']] <=> [$b['price'] === null, -(float) $b['price']],
+                'newest' => [$b['created_at'], $b['id']] <=> [$a['created_at'], $a['id']],
+                default => [(int) $b['is_featured'], $b['created_at'], $b['id']] <=> [(int) $a['is_featured'], $a['created_at'], $a['id']],
+            };
+        });
+        $total = count($matched);
         $pages = max(1, (int) ceil($total / $perPage));
         $page = max(1, min($page, $pages));
-        $offset = ($page - 1) * $perPage;
-        $items = DB::all(self::selectSql() . " WHERE $w ORDER BY $order LIMIT $perPage OFFSET $offset", $params);
-        return ['items' => $items, 'total' => $total, 'page' => $page, 'pages' => $pages];
+        $ids = array_column(array_slice($matched, ($page - 1) * $perPage, $perPage), 'id');
+        $items = self::fetchOrdered($ids);
+        $prices = array_filter(array_column($rows, 'price'), fn ($p) => $p !== null);
+        return [
+            'items' => $items, 'total' => $total, 'page' => $page, 'pages' => $pages,
+            'facets' => ['brands' => $facetBrands, 'specs' => $facetSpecs, 'price_min' => $prices ? (float) min($prices) : null, 'price_max' => $prices ? (float) max($prices) : null],
+        ];
+    }
+
+    /** Simple query for rails and blocks. */
+    public static function search(array $f, int $page = 1, int $perPage = self::PER_PAGE): array
+    {
+        $f['sort'] ??= 'popular';
+        return self::listing($f, $page, $perPage);
+    }
+
+    public static function rail(array $f, int $limit = 12): array
+    {
+        [$w, $params] = self::baseWhere($f);
+        $order = match ($f['sort'] ?? 'popular') {
+            'newest' => 'p.created_at DESC, p.id DESC',
+            default => 'p.is_featured DESC, CASE WHEN EXISTS (SELECT 1 FROM product_images i WHERE i.product_id = p.id) THEN 0 ELSE 1 END, p.created_at DESC, p.id DESC',
+        };
+        return DB::all(self::selectSql() . " WHERE $w ORDER BY $order LIMIT " . (int) $limit, $params + self::nowParams());
+    }
+
+    private static function fetchOrdered(array $ids): array
+    {
+        if (!$ids) {
+            return [];
+        }
+        $ph = [];
+        $params = self::nowParams();
+        foreach (array_values($ids) as $i => $id) {
+            $ph[] = ":id$i";
+            $params[":id$i"] = (int) $id;
+        }
+        $rows = array_column(DB::all(self::selectSql() . ' WHERE p.id IN (' . implode(',', $ph) . ')', $params), null, 'id');
+        return array_values(array_filter(array_map(fn ($id) => $rows[$id] ?? null, $ids)));
+    }
+
+    public static function byIdsOrdered(array $ids): array
+    {
+        $ids = array_values(array_filter(array_map('intval', $ids)));
+        if (!$ids) {
+            return [];
+        }
+        [$w] = self::baseWhere([]);
+        $rows = self::fetchOrdered($ids);
+        return array_values(array_filter($rows, fn ($r) => $r['status'] === 'published' && (!is_prod() || !$r['is_demo'])));
     }
 
     public static function findPublic(string $slug): ?array
     {
-        return DB::one(self::selectSql() . ' WHERE p.slug = :slug AND ' . self::visibleWhere(), [':slug' => $slug, ':now1' => now(), ':now2' => now()]);
+        return DB::one(self::selectSql() . ' WHERE p.slug = :slug AND ' . self::visibleWhere(), [':slug' => $slug] + self::nowParams());
     }
 
-    public static function related(array $product, int $limit = 4): array
+    public static function related(array $product, int $limit = 12): array
     {
         return DB::all(self::selectSql() . ' WHERE ' . self::visibleWhere() . ' AND p.id <> :id AND p.category_id = :cat ORDER BY p.is_featured DESC, p.created_at DESC LIMIT ' . $limit, [
-            ':id' => $product['id'], ':cat' => (int) $product['category_id'], ':now1' => now(), ':now2' => now(),
-        ]);
+            ':id' => $product['id'], ':cat' => (int) $product['category_id'],
+        ] + self::nowParams());
+    }
+
+    /** Same department, different subcategory (e.g. accessories for a console). */
+    public static function alsoFrom(array $product, int $limit = 12): array
+    {
+        $cat = Catalog::find((int) $product['category_id']);
+        if (!$cat) {
+            return [];
+        }
+        $dept = $cat['parent_id'] ?: $cat['id'];
+        $ids = array_diff(Catalog::idsWithChildren($dept), [(int) $product['category_id']]);
+        if (!$ids) {
+            return [];
+        }
+        return self::rail(['categories' => $ids, 'exclude' => (int) $product['id']], $limit);
     }
 
     public static function byIds(array $ids): array
@@ -110,7 +249,7 @@ final class Products
             return [];
         }
         $in = implode(',', array_fill(0, count($ids), '?'));
-        $rows = DB::all("SELECT p.id, p.name, p.slug, p.brand, p.model, p.price, p.availability,
+        $rows = DB::all("SELECT p.id, p.name, p.slug, p.brand, p.model, p.price, p.availability, p.listing_type, p.category_id,
             (SELECT path_small FROM product_images i WHERE i.product_id = p.id ORDER BY sort_order, id LIMIT 1) AS thumb
             FROM products p WHERE p.id IN ($in) AND " . self::visibleWhere(), $ids);
         return array_column($rows, null, 'id');
@@ -121,9 +260,22 @@ final class Products
         return DB::all('SELECT * FROM product_images WHERE product_id = ? ORDER BY sort_order, id', [$productId]);
     }
 
-    public static function brands(): array
+    public static function brands(?array $categoryIds = null): array
     {
-        return array_column(DB::all('SELECT DISTINCT p.brand FROM products p WHERE ' . self::visibleWhere() . " AND p.brand IS NOT NULL AND p.brand <> '' ORDER BY p.brand"), 'brand');
+        $sql = 'SELECT p.brand, COUNT(*) AS n FROM products p WHERE ' . self::visibleWhere() . " AND p.brand IS NOT NULL AND p.brand <> '' AND p.brand <> 'Generic'";
+        $params = [];
+        if ($categoryIds) {
+            $sql .= ' AND p.category_id IN (' . implode(',', array_fill(0, count($categoryIds), '?')) . ')';
+            $params = array_values($categoryIds);
+        }
+        return DB::all($sql . ' GROUP BY p.brand ORDER BY n DESC, p.brand', $params);
+    }
+
+    /** Typeahead suggestions. */
+    public static function suggest(string $q, int $limit = 8): array
+    {
+        [$w, $params] = self::baseWhere(['q' => $q]);
+        return DB::all(self::selectSql() . " WHERE $w ORDER BY p.is_featured DESC, p.name LIMIT " . (int) $limit, $params + self::nowParams());
     }
 
     public static function uniqueSlug(string $name, ?int $exceptId = null): string

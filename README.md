@@ -46,6 +46,8 @@ python3 tests/screenshots.py && python3 tests/a11y.py && python3 tests/interacti
 Results: TEST_REPORT.md.
 
 ## Documentation
+
+* **MARKETPLACE.md** — the marketplace rebuild: pages, catalogue, ordering model, images, filters.
 PROJECT_DISCOVERY · IMPLEMENTATION_PLAN · TECHNICAL_DECISIONS · OWNER_CONFIRMATION_REQUIRED · SECURITY · TEST_REPORT · DEPLOYMENT · ROLLBACK · ASSET_REGISTER.csv · CONTENT_SOURCE_REGISTER.csv · IMAGE_SOURCE_REGISTER.csv · IMAGE_PERMISSION_REPORT · IMAGE_ATTRIBUTION · IMAGE_RESEARCH_REPORT · research/BUSINESS_RESEARCH_REPORT · research/COMPETITOR_DESIGN_RESEARCH · research/SCREENSHOT_INDEX.csv
 
 ## Known limitations

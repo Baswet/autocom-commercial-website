@@ -30,7 +30,7 @@ final class DB
             self::$pdo = new PDO($dsn, Env::get('DB_USER', ''), Env::get('DB_PASS', ''), $opts);
         } else {
             $path = Env::get('DB_PATH', 'storage/db/autocom.sqlite');
-            if ($path[0] !== '/') {
+            if ($path[0] !== '/' && !preg_match('~^[A-Za-z]:[\\\\/]~', $path)) {
                 $path = BASE_PATH . '/' . $path;
             }
             self::$pdo = new PDO('sqlite:' . $path, null, null, $opts);

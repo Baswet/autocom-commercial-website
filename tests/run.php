@@ -27,12 +27,33 @@ if (getenv('TEST_DB_DRIVER') === 'mysql') {
     echo "Running against MySQL database $n\n";
 }
 
-passthru("cd $root && $env APP_ENV=development php bin/migrate.php > /dev/null && $env APP_ENV=development php bin/seed.php --demo > /dev/null && $env APP_ENV=development ADMIN_PASSWORD='Correct-Horse-2026' php bin/create-admin.php owner@test.local Owner > /dev/null && $env APP_ENV=development ADMIN_PASSWORD='Victim-Account-2026' php bin/create-admin.php victim@test.local Victim > /dev/null", $rc);
+// Cross-platform: environment is passed as arrays, never through shell syntax.
+$envArr = [];
+foreach (preg_split('/\s+/', trim($env)) as $kv) {
+    [$k, $v] = explode('=', $kv, 2);
+    $envArr[$k] = trim($v, "'");
+}
+$phpCmd = [PHP_BINARY];
+$mods = strtolower((string) shell_exec(escapeshellarg(PHP_BINARY) . ' -m'));
+foreach (['gd', 'sodium', 'pdo_sqlite', 'curl'] as $ext) {
+    if (!preg_match('/^' . $ext . '$/m', $mods)) {
+        array_push($phpCmd, '-d', "extension=$ext");
+    }
+}
+$run = function (array $args, array $extra = []) use ($phpCmd, $envArr, $root): int {
+    $p = proc_open(array_merge($phpCmd, $args), [['pipe', 'r'], ['file', $root . '/storage/logs/test-setup.log', 'a'], ['file', $root . '/storage/logs/test-setup.log', 'a']], $pipes, $root, $extra + $envArr + getenv());
+    return proc_close($p);
+};
+$rc = $run(['bin/migrate.php'], ['APP_ENV' => 'development'])
+    ?: $run(['bin/seed.php', '--demo'], ['APP_ENV' => 'development'])
+    ?: $run(['bin/seed-catalogue.php'], ['APP_ENV' => 'development'])
+    ?: $run(['bin/create-admin.php', 'owner@test.local', 'Owner'], ['APP_ENV' => 'development', 'ADMIN_PASSWORD' => 'Correct-Horse-2026'])
+    ?: $run(['bin/create-admin.php', 'victim@test.local', 'Victim'], ['APP_ENV' => 'development', 'ADMIN_PASSWORD' => 'Victim-Account-2026']);
 if ($rc) {
     exit("Setup failed\n");
 }
-$srv = proc_open("cd $root && $env APP_ENV=development exec php -S 127.0.0.1:$port -t public public/index.php", [['pipe', 'r'], ['file', "$tmp/srv.log", 'a'], ['file', "$tmp/srv.log", 'a']], $p1);
-$srv2 = proc_open("cd $root && $env APP_ENV=production APP_URL=$prodBase exec php -S 127.0.0.1:$port2 -t public public/index.php", [['pipe', 'r'], ['file', "$tmp/srv2.log", 'a'], ['file', "$tmp/srv2.log", 'a']], $p2);
+$srv = proc_open(array_merge($phpCmd, ['-S', "127.0.0.1:$port", '-t', 'public', 'public/index.php']), [['pipe', 'r'], ['file', "$tmp/srv.log", 'a'], ['file', "$tmp/srv.log", 'a']], $p1, $root, ['APP_ENV' => 'development'] + $envArr + getenv());
+$srv2 = proc_open(array_merge($phpCmd, ['-S', "127.0.0.1:$port2", '-t', 'public', 'public/index.php']), [['pipe', 'r'], ['file', "$tmp/srv2.log", 'a'], ['file', "$tmp/srv2.log", 'a']], $p2, $root, ['APP_ENV' => 'production', 'APP_URL' => $prodBase] + $envArr + getenv());
 usleep(700000);
 
 $results = [];
@@ -84,7 +105,7 @@ try {
     $c = new Client($base);
 
     section('Storefront');
-    foreach (['/', '/shop', '/category/laptops', '/new-arrivals', '/offers', '/about', '/contact', '/quote', '/privacy', '/product/hp-elitebook-folio-laptop', '/sitemap.xml', '/robots.txt'] as $u) {
+    foreach (['/', '/shop', '/category/laptops', '/new-arrivals', '/deals', '/gaming', '/categories', '/support', '/warranty', '/cart', '/account/login', '/about', '/contact', '/quote', '/privacy', '/product/hp-elitebook-folio-laptop', '/sitemap.xml', '/robots.txt'] as $u) {
         $r = $c->get($u);
         t("GET $u → 200", $r['code'] === 200, (string) $r['code']);
     }
@@ -93,7 +114,8 @@ try {
     t('Trailing slash redirects to canonical', $c->get('/shop/')['code'] === 301);
     $home = $c->get('/')['body'];
     t('Homepage hero headline present', str_contains($home, 'Technology That Moves You Forward.'));
-    t('Homepage shows categories', substr_count($home, 'class="category-card"') >= 8);
+    t('Homepage shows categories', substr_count($home, 'class="cat-ic"') >= 8);
+    t('/offers redirects to /deals', $c->get('/offers')['code'] === 301);
     t('Unique <title> + meta description + canonical', str_contains($home, '<title>') && str_contains($home, 'name="description"') && str_contains($home, 'rel="canonical"'));
     t('Open Graph tags present', str_contains($home, 'property="og:title"') && str_contains($home, 'property="og:image"'));
     t('Dev build is noindex', str_contains($home, 'noindex'));
@@ -102,10 +124,14 @@ try {
     t('Search by brand (tp-link) finds products', str_contains($c->get('/shop?q=tp-link')['body'], 'TP-Link 5-Port'));
     t('Search by model (M129) finds tablet', str_contains($c->get('/shop?q=M129')['body'], 'Modio M129'));
     t('Search by keyword (surveillance) finds CCTV', str_contains($c->get('/shop?q=surveillance')['body'], 'Hikvision'));
-    t('Search with no results shows empty state', str_contains($c->get('/shop?q=zzzznothing')['body'], 'No products match your search'));
+    t('Search with no results shows empty state', str_contains($c->get('/shop?q=zzzznothing')['body'], 'No products match'));
     t('Category filter limits results', !str_contains($c->get('/category/networking')['body'], 'HP EliteDesk'));
     $sorted = $c->get('/shop?sort=name')['body'];
-    t('Sort by name orders A→Z', strpos($sorted, 'DEMO Sample 24') < strpos($sorted, 'TP-Link 5-Port'));
+    preg_match_all('#class="card-p-name"><a [^>]+>([^<]+)<#', $sorted, $nm);
+    $names = array_map('html_entity_decode', $nm[1]);
+    $want = $names;
+    usort($want, fn ($x, $y) => strnatcasecmp($x, $y));
+    t('Sort by name orders A→Z', count($names) > 5 && $names === $want);
     t('Brand filter works', !str_contains($c->get('/shop?brand=Hikvision')['body'], 'TP-Link 5-Port'));
     t('Pagination param out of range is clamped', $c->get('/shop?page=999')['code'] === 200);
     $pdp = $c->get('/product/modio-m129-8-inch-5g-wi-fi-android-tablet-with-keyboard')['body'];
@@ -113,12 +139,12 @@ try {
     t('Product page shows Price on request (no invented price)', str_contains($pdp, 'Price on request'));
     t('Product JSON-LD present without offers when no price', str_contains($pdp, '"@type":"Product"') && !str_contains($pdp, '"@type":"Offer"'));
     t('No review/rating structured data anywhere', !str_contains($home . $pdp, 'aggregateRating') && !str_contains($home . $pdp, '"review"'));
-    preg_match('/href="(https:\/\/wa\.me\/[^"]+)"/', $pdp, $wa);
-    $waUrl = html_entity_decode($wa[1] ?? '');
+    preg_match_all('/href="(https:\/\/wa\.me\/[^"]+)"/', $pdp, $wa);
+    $waUrl = html_entity_decode(current(array_filter($wa[1], fn ($u) => str_contains($u, 'interested'))) ?: '');
     t('WhatsApp link uses verified number in intl format', str_starts_with($waUrl, 'https://wa.me/254723923144?text='));
     t('WhatsApp message is URL-encoded with product name + page link', str_contains($waUrl, rawurlencode('Modio M129')) && str_contains($waUrl, rawurlencode('/product/modio-m129')) && !str_contains($waUrl, ' '));
-    t('Gallery thumbnails render for multi-image product', substr_count($c->get('/product/hp-elitebook-folio-laptop')['body'], 'class="thumb') === 2);
-    t('Related products shown', str_contains($c->get('/product/hp-elitebook-folio-laptop')['body'], 'Related products'));
+    t('Gallery thumbnails render for multi-image product', substr_count($c->get('/product/hp-elitebook-folio-laptop')['body'], ' data-src=') === 2);
+    t('Related products shown', str_contains($c->get('/product/hp-elitebook-folio-laptop')['body'], 'You may also like'));
     t('Images have explicit dimensions', !preg_match('/<img(?![^>]*width=)[^>]*>/', $home));
 
     section('Security headers');
@@ -155,9 +181,40 @@ try {
     $r = $q->post('/quote/add', ['_csrf' => $q->token('/product/hp-elitebook-folio-laptop'), 'product_id' => $pid, 'return' => '/product/hp-elitebook-folio-laptop']);
     t('Add to quotation list', $r['code'] === 303 && str_contains($q->get('/quote')['body'], 'HP EliteBook Folio Laptop'));
     t('Open redirect blocked on quote return', ($q->post('/quote/add', ['_csrf' => $q->token('/quote'), 'product_id' => $pid, 'return' => '//evil.example'])['location'] ?? '') === '/');
-    t('Header badge shows count', str_contains($q->get('/')['body'], 'class="badge-count"'));
+    $q->post('/cart/add', ['_csrf' => $q->token('/'), 'product_id' => $pid, 'qty' => 2]);
+    t('Header cart badge shows count', (bool) preg_match('/data-cart-count>2</', $q->get('/')['body']));
     $r = $q->post('/quote/submit', ['_csrf' => $q->token('/quote'), '_ts' => time() - 10, 'name' => 'Peter Otieno', 'phone' => '+254 711 000 111', 'message' => 'Need 3 units', 'consent' => '1']);
     t('Quotation request submitted and list cleared', str_contains((string) $r['location'], 'sent=1') && str_contains($q->get('/quote')['body'], 'empty'));
+
+    section('Marketplace: cart, checkout, accounts');
+    $m = new Client($base);
+    preg_match('/name="product_id" value="(\d+)"/', $m->get('/product/hp-elitebook-folio-laptop')['body'], $mm);
+    $mpid = $mm[1] ?? '0';
+    $r = $m->post('/cart/add', ['_csrf' => $m->token('/cart'), 'product_id' => $mpid, 'qty' => 1]);
+    t('Add to cart redirects', $r['code'] === 303);
+    t('Cart lists the product', str_contains($m->get('/cart')['body'], 'HP EliteBook Folio Laptop'));
+    t('Cart add without CSRF rejected', $m->post('/cart/add', ['product_id' => $mpid])['code'] === 419);
+    $r = $m->post('/checkout', ['_csrf' => $m->token('/checkout'), '_ts' => time() - 10, 'name' => 'Grace Wanjiru', 'phone' => '0711000222', 'delivery_method' => 'delivery', 'payment_method' => 'pay_on_delivery', 'consent' => '1']);
+    t('Delivery without address is rejected', ($r['location'] ?? '') === '/checkout' && str_contains($m->get('/checkout')['body'], 'Town is required'));
+    $r = $m->post('/checkout', ['_csrf' => $m->token('/checkout'), '_ts' => time() - 10, 'name' => 'Grace Wanjiru', 'phone' => '0711000222', 'delivery_method' => 'pickup', 'payment_method' => 'pay_on_collection', 'consent' => '1']);
+    preg_match('#/order/(AC[0-9]{6}-[0-9A-F]{5})#', (string) $r['location'], $om);
+    $ref = $om[1] ?? '';
+    t('Order placed with reference', $ref !== '');
+    t('Confirmation visible to the ordering session', str_contains($m->get("/order/$ref")['body'], 'we received your order'));
+    t('Cart cleared after order', str_contains($m->get('/cart')['body'], 'Your cart is empty'));
+    t('Order hidden from other visitors', (new Client($base))->get("/order/$ref")['code'] === 404);
+    t('Invalid payment method rejected', ($m->post('/cart/add', ['_csrf' => $m->token('/cart'), 'product_id' => $mpid]) && ($m->post('/checkout', ['_csrf' => $m->token('/checkout'), '_ts' => time() - 10, 'name' => 'X Y', 'phone' => '0711000222', 'delivery_method' => 'pickup', 'payment_method' => 'mpesa_stk', 'consent' => '1'])['location'] ?? '') === '/checkout'));
+    $r = $m->post('/account/register', ['_csrf' => $m->token('/account/register'), '_ts' => time() - 10, 'name' => 'Grace Wanjiru', 'email' => 'grace@test.local', 'phone' => '0711000222', 'password' => 'Long-Enough-1', 'password_confirm' => 'Long-Enough-1', 'terms' => '1']);
+    t('Customer registration', ($r['location'] ?? '') === '/account');
+    t('Guest order attached to new account', str_contains($m->get('/account/orders')['body'], $ref));
+    t('Registration without CSRF rejected', (new Client($base))->post('/account/register', ['_csrf' => '', 'name' => 'A B'])['code'] === 419);
+    $r = $m->post('/wishlist/toggle', ['_csrf' => $m->token('/account'), 'product_id' => $mpid]);
+    t('Wishlist save', str_contains($m->get('/account/wishlist')['body'], 'HP EliteBook Folio Laptop'));
+    $g = new Client($base);
+    t('Account pages require sign-in', $g->get('/account/orders')['code'] === 303);
+    t('Login open redirect blocked', !str_contains((string) $g->post('/account/login', ['_csrf' => $g->token('/account/login'), 'email' => 'grace@test.local', 'password' => 'Long-Enough-1', 'return' => '//evil.example'])['location'], 'evil'));
+    t('Search suggestions API returns JSON', str_starts_with(trim($c->get('/api/suggest?q=hp')['body']), '{'));
+    t('Gaming landing page renders', str_contains($c->get('/gaming')['body'], 'Gaming categories'));
 
     section('Rate limiting');
     $rl = new Client($base, 'RateLimitTest');
@@ -314,11 +371,11 @@ try {
     t('Production: errors show no stack traces', !str_contains($err['body'], '.php:') && !str_contains($err['body'], 'Stack'));
 
     section('Repository hygiene');
-    $tracked = shell_exec("cd $root && git ls-files 2>/dev/null") ?: '';
+    $tracked = shell_exec("git -C " . escapeshellarg($root) . " ls-files") ?: '';
     t('Migrations are tracked in Git (fresh installs get the schema)', (bool) preg_match('/^database\/migrations\/\d+_.+\.sql$/m', $tracked));
     t('.env not tracked', !preg_match('/^\.env$/m', $tracked));
     t('No database / uploads / sessions tracked', !preg_match('/\.sqlite|^storage\/sessions\/sess_|^public\/uploads\/products\//m', $tracked));
-    $secretHits = shell_exec("cd $root && git grep -nIE '(APP_KEY|DB_PASS)=[A-Za-z0-9]{12,}|BEGIN (RSA|OPENSSH) PRIVATE|AKIA[0-9A-Z]{16}' -- . ':!tests/run.php' 2>/dev/null") ?: '';
+    $secretHits = shell_exec("git -C " . escapeshellarg($root) . ' grep -nIE "(APP_KEY|DB_PASS)=[A-Za-z0-9]{12,}|BEGIN (RSA|OPENSSH) PRIVATE|AKIA[0-9A-Z]{16}" -- . ":!tests/run.php"') ?: '';
     t('No secrets in tracked files', trim($secretHits) === '', trim($secretHits));
 } finally {
     proc_terminate($srv);
@@ -334,5 +391,6 @@ try {
 $pass = count(array_filter($results, fn ($r) => $r[1]));
 $fail = count($results) - $pass;
 echo "\n$pass passed, $fail failed (" . count($results) . " checks)\n";
+@mkdir("$root/tests/output");
 file_put_contents("$root/tests/output/results.json", json_encode($results, JSON_PRETTY_PRINT));
 exit($fail ? 1 : 0);

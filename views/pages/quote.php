@@ -3,7 +3,7 @@ $sent = isset($_GET['sent']);
 $ref = $sent ? ($_SESSION['last_ref'] ?? null) : null;
 ?>
 <div class="container">
-  <?= \App\Core\View::partial('partials/breadcrumbs', ['breadcrumbs' => [['Home', '/'], ['Quotation list', null]]]) ?>
+  <?= \App\Core\View::partial('partials/breadcrumbs', ['breadcrumbs' => $breadcrumbs ?? [['Home', '/'], ['Quotation list', null]]]) ?>
   <header class="page-head">
     <h1>Your quotation list</h1>
     <p class="muted">Collect the products you’re interested in and send one request. We’ll confirm prices and availability — no payment is taken online.</p>

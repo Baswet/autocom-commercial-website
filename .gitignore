@@ -33,3 +33,5 @@ Thumbs.db
 /tests/output/
 .idea/
 .vscode/
+__pycache__/
+*.pyc

@@ -51,3 +51,12 @@ _Updated 25 November 2026 after the owner's answers in chat._ Details are manage
 - [ ] Hosting provider and plan, domain name, and approval of a staging subdomain
 - [ ] GitHub account for the **private** repository
 - [ ] Go-live approval
+
+## G. Marketplace rebuild (Dec 2026) — needs the owner
+1. **Catalogue items**: 248 researched products are listed as "Price on request / Available on request". Mark the ones
+   you actually stock (Admin → Products → Listing type "In our shop"), add prices, and archive any you will not sell.
+2. **Delivery**: set the delivery fee and areas (Admin → Business info → Checkout & delivery). Until then checkout says
+   the fee is confirmed by phone.
+3. **Warranty / returns / payment wording**: still unconfirmed; pages fall back to "confirmed when we confirm your order".
+4. **Customer accounts**: password reset is handled by contacting the shop (no email sending is configured).
+5. **Photos**: 223 catalogue items use an illustrative tile until a real photo is uploaded.

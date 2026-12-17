@@ -3,7 +3,7 @@ $about = biz('about_text');
 $policies = array_filter(['Warranty' => 'warranty_policy', 'Returns & exchanges' => 'returns_policy', 'Delivery' => 'delivery_policy', 'Payment methods' => 'payment_methods'], fn ($k) => biz($k));
 ?>
 <div class="container">
-  <?= \App\Core\View::partial('partials/breadcrumbs', ['breadcrumbs' => [['Home', '/'], ['About & support', null]]]) ?>
+  <?= \App\Core\View::partial('partials/breadcrumbs', ['breadcrumbs' => [['Home', '/'], ['About us', null]]]) ?>
   <div class="about-hero">
     <div>
       <p class="eyebrow"><?= icon('sparkle', 14) ?> About us</p>

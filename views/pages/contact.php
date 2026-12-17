@@ -2,14 +2,15 @@
 $errors = $_SESSION['_errors'] ?? [];
 $sent = isset($_GET['sent']);
 $ref = $sent ? ($_SESSION['last_ref'] ?? null) : null;
-$selType = old('type', $product ? 'product' : (isset($types[$_GET['type'] ?? '']) ? $_GET['type'] : 'product'));
+$selType = old('type', $product ? 'product' : (isset($types[$_GET['type'] ?? '']) ? $_GET['type'] : ($mode === 'warranty' ? 'repair' : 'product')));
+$isW = $mode === 'warranty';
 $wa = whatsapp_link('Hello ' . brand_name() . ', I have an enquiry from your website.');
 ?>
 <div class="container">
-  <?= \App\Core\View::partial('partials/breadcrumbs', ['breadcrumbs' => [['Home', '/'], ['Contact', null]]]) ?>
+  <?= \App\Core\View::partial('partials/breadcrumbs', ['breadcrumbs' => $breadcrumbs]) ?>
   <header class="page-head">
-    <h1>Contact <?= e(brand_name()) ?></h1>
-    <p class="muted">Ask about a product, check availability or request a quotation. We’ll reply by phone, WhatsApp or email.</p>
+    <h1><?= $isW ? 'Warranty claims &amp; repair requests' : 'Contact ' . e(brand_name()) ?></h1>
+    <p class="muted"><?= $isW ? 'Tell us what is wrong with your device. Include the model, when and where you bought it, and your order or receipt reference if you have one. We will call you with the next steps.' : 'Ask about a product, check availability or request a quotation. We’ll reply by phone, WhatsApp or email.' ?></p>
   </header>
 
   <div class="contact-layout">
@@ -23,7 +24,7 @@ $wa = whatsapp_link('Hello ' . brand_name() . ', I have an enquiry from your web
           <a class="btn btn-ghost" href="/shop">Continue browsing</a>
         </div>
       <?php else: ?>
-        <h2 id="form-h">Send an enquiry</h2>
+        <h2 id="form-h"><?= $isW ? 'Describe the problem' : 'Send an enquiry' ?></h2>
         <form method="post" action="/contact" novalidate>
           <?= csrf_field() ?>
           <?php if ($product): ?><input type="hidden" name="product_slug" value="<?= e($product['slug']) ?>"><?php endif; ?>
@@ -37,12 +38,12 @@ $wa = whatsapp_link('Hello ' . brand_name() . ', I have an enquiry from your web
               <?= isset($errors['type']) ? '<p class="field-error">' . e($errors['type']) . '</p>' : '' ?>
             </div>
             <div class="field">
-              <label for="f-product">Product of interest <span class="muted">(optional)</span></label>
+              <label for="f-product"><?= $isW ? 'Device / model' : 'Product of interest' ?> <span class="muted">(optional)</span></label>
               <input id="f-product" name="product_interest" type="text" maxlength="200" value="<?= e(old('product_interest', $product['name'] ?? '')) ?>">
             </div>
           </div>
           <div class="field">
-            <label for="f-message">Message <span class="req" aria-hidden="true">*</span></label>
+            <label for="f-message"><?= $isW ? 'What is the problem?' : 'Message' ?> <span class="req" aria-hidden="true">*</span></label>
             <textarea id="f-message" name="message" rows="5" required maxlength="3000"<?= isset($errors['message']) ? ' aria-invalid="true" aria-describedby="err-message"' : '' ?>><?= e(old('message')) ?></textarea>
             <?= isset($errors['message']) ? '<p class="field-error" id="err-message">' . e($errors['message']) . '</p>' : '' ?>
           </div>
@@ -58,7 +59,7 @@ $wa = whatsapp_link('Hello ' . brand_name() . ', I have an enquiry from your web
     <aside class="contact-aside">
       <div class="card">
         <h2 class="h3">Prefer to talk?</h2>
-        <?php if ($wa): ?><a class="btn btn-whatsapp btn-block" href="<?= e($wa) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', 18) ?> Chat on WhatsApp</a><?php endif; ?>
+        <?php if ($wa): ?><a class="btn btn-wa btn-block" href="<?= e($wa) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', 18) ?> Chat on WhatsApp</a><?php endif; ?>
         <?php if (biz('phone')): ?><a class="btn btn-ghost btn-block" href="<?= e(tel_link(biz('phone'))) ?>"><?= icon('phone', 18) ?> <?= e(biz('phone')) ?></a><?= biz_unverified('phone') ? '<p class="tiny"><span class="tag-unverified">Unverified number</span></p>' : '' ?><?php endif; ?>
         <?php if (biz('phone_secondary')): ?><a class="btn btn-ghost btn-block" href="<?= e(tel_link(biz('phone_secondary'))) ?>"><?= icon('phone', 18) ?> <?= e(biz('phone_secondary')) ?></a><?php endif; ?>
         <?php if (biz('email')): ?><a class="btn btn-ghost btn-block" href="mailto:<?= e(biz('email')) ?>"><?= icon('mail', 18) ?> Email us</a><?php endif; ?>

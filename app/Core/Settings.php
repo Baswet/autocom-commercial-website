@@ -46,6 +46,11 @@ final class Settings
             'delivery_policy' => ['Delivery coverage & charges', 'textarea'],
             'payment_methods' => ['Accepted payment methods', 'textarea'],
         ],
+        'Checkout & delivery' => [
+            'delivery_fee' => ['Standard delivery fee in KES (number only; leave empty to quote by phone)', 'text'],
+            'delivery_areas' => ['Delivery areas and times (shown at checkout)', 'textarea'],
+            'order_note' => ['Note shown after an order is placed', 'textarea'],
+        ],
         'Homepage' => [
             'trust_highlights' => ['Service highlights (one per line, max 4)', 'textarea'],
             'why_shop' => ['"Why shop with AutoCom" points (Title | description, one per line)', 'textarea'],

@@ -29,6 +29,10 @@ final class ProductController
             $where[] = 'p.status = ?';
             $params[] = $status;
         }
+        if (in_array($_GET['listing'] ?? '', ['stock', 'catalogue'], true)) {
+            $where[] = 'p.listing_type = ?';
+            $params[] = $_GET['listing'];
+        }
         if (($_GET['demo'] ?? '') === '1') {
             $where[] = 'p.is_demo = 1';
         }
@@ -49,7 +53,7 @@ final class ProductController
             'total' => $total,
             'page' => $page,
             'pages' => max(1, (int) ceil($total / $per)),
-            'categories' => DB::all('SELECT id, name FROM categories ORDER BY sort_order, name'),
+            'categories' => self::categoryOptions(),
             'filters' => ['q' => $q, 'status' => $status, 'demo' => $_GET['demo'] ?? '', 'category' => $_GET['category'] ?? ''],
         ]);
     }
@@ -76,8 +80,28 @@ final class ProductController
             'meta' => ['title' => $p['id'] ? 'Edit product' : 'New product'],
             'p' => $p,
             'images' => $p['id'] ? Products::images((int) $p['id']) : [],
-            'categories' => DB::all('SELECT id, name, is_published FROM categories ORDER BY sort_order, name'),
+            'categories' => self::categoryOptions(),
         ]);
+    }
+
+    /** Categories ordered as a tree with indented subcategory names. */
+    public static function categoryOptions(): array
+    {
+        $all = DB::all('SELECT id, name, is_published, parent_id FROM categories ORDER BY sort_order, name');
+        $out = [];
+        foreach ($all as $c) {
+            if ($c['parent_id']) {
+                continue;
+            }
+            $out[] = $c;
+            foreach ($all as $ch) {
+                if ((int) $ch['parent_id'] === (int) $c['id']) {
+                    $ch['name'] = '— ' . $ch['name'];
+                    $out[] = $ch;
+                }
+            }
+        }
+        return $out;
     }
 
     public function save(string $id = ''): void
@@ -106,6 +130,8 @@ final class ProductController
             'seo_title' => 'max:160',
             'seo_description' => 'max:300',
             'slug' => 'max:220',
+            'listing_type' => 'in:stock,catalogue',
+            'item_condition' => 'max:30',
         ]);
         if ($v->fails()) {
             $v->flashBack();
@@ -125,6 +151,7 @@ final class ProductController
             'availability' => $c['availability'], 'is_featured' => !empty($_POST['is_featured']) ? 1 : 0,
             'is_new' => !empty($_POST['is_new']) ? 1 : 0, 'warranty' => $c['warranty'], 'status' => $c['status'],
             'source_notes' => $c['source_notes'], 'seo_title' => $c['seo_title'], 'seo_description' => $c['seo_description'],
+            'listing_type' => $c['listing_type'] ?: 'stock', 'item_condition' => $c['item_condition'] ?: 'New',
             'updated_at' => now(),
         ];
         // Demo records can be un-flagged only deliberately, and never re-flagged from the form.

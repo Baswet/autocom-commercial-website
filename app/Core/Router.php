@@ -26,7 +26,7 @@ final class Router
         }
         $allowed = false;
         foreach ($this->routes as [$m, $pattern, $handler]) {
-            $regex = '#^' . preg_replace('#\{(\w+)\}#', '(?P<$1>[a-z0-9-]+)', $pattern) . '$#';
+            $regex = '#^' . preg_replace('#\{(\w+)\}#', '(?P<$1>[A-Za-z0-9-]+)', $pattern) . '$#';
             if (!preg_match($regex, $path, $match)) {
                 continue;
             }

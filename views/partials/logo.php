@@ -1,0 +1,1 @@
+<span class="logo"><svg class="logo-mark" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b4ea2"/><path d="M8.5 23 15 8.5h2L23.5 23h-3.4l-1.3-3.1h-5.6L11.9 23H8.5Zm5.6-6h3.6l-1.8-4.4-1.8 4.4Z" fill="#fff"/><circle cx="25" cy="8" r="2.4" fill="#16b8d4"/></svg><span class="logo-word">AUTO<b>COM</b></span></span>

@@ -1,32 +1,47 @@
 <?php
-/** @var array $p */
+/** @var array $p  Product row from Products::* (needs thumb, category_icon, previous_price). */
 $img = $p['thumb'] ?? null;
 $icon = $p['category_icon'] ?? 'grid';
+$href = '/product/' . $p['slug'];
+$off = (!empty($p['previous_price']) && $p['price'] !== null && (float) $p['previous_price'] > (float) $p['price'])
+    ? (int) round(100 - ((float) $p['price'] / (float) $p['previous_price']) * 100) : 0;
+$wished = isset($wish) ? in_array((int) $p['id'], $wish, true) : false;
+$canBuy = $p['availability'] !== 'out_of_stock';
 ?>
-<article class="product-card">
-  <a class="product-media" href="/product/<?= e($p['slug']) ?>" tabindex="-1" aria-hidden="true">
+<article class="card-p">
+  <a class="card-p-media" href="<?= e($href) ?>" tabindex="-1" aria-hidden="true">
     <?php if ($img): ?>
-      <img src="/<?= e($img) ?>" alt="" width="600" height="600" loading="lazy" decoding="async">
+      <img src="/<?= e($img) ?>" alt="" width="300" height="300" loading="lazy" decoding="async">
     <?php else: ?>
-      <span class="placeholder-art" data-icon="<?= e($icon) ?>"><?= icon($icon, 56) ?><small>Photo coming soon</small></span>
+      <span class="ph" data-icon="<?= e($icon) ?>"><?= icon($icon, 48) ?><small><?= e($p['brand'] ?: 'AutoCom') ?></small></span>
     <?php endif; ?>
-    <span class="card-badges">
-      <?php if (!empty($p['is_demo']) && !is_prod()): ?><span class="pill pill-demo">Demo</span><?php endif; ?>
-      <?php if (!empty($p['is_new'])): ?><span class="pill">New</span><?php endif; ?>
-      <?php if (!empty($p['previous_price'])): ?><span class="pill pill-accent">Offer</span><?php endif; ?>
+    <?php if ($off > 0): ?><span class="badge-off">-<?= $off ?>%</span><?php endif; ?>
+    <span class="card-p-tags">
+      <?php if (!empty($p['is_demo']) && !is_prod()): ?><span class="tag tag-demo">Demo</span><?php endif; ?>
+      <?php if (!empty($p['is_new'])): ?><span class="tag tag-new">New</span><?php endif; ?>
+      <?php if (($p['listing_type'] ?? 'stock') === 'stock'): ?><span class="tag tag-shop">In shop</span><?php endif; ?>
     </span>
   </a>
-  <div class="product-body">
-    <?php if (!empty($p['brand'])): ?><p class="product-brand"><?= e($p['brand']) ?></p><?php endif; ?>
-    <h3 class="product-title"><a href="/product/<?= e($p['slug']) ?>"><?= e($p['name']) ?></a></h3>
-    <p class="product-stock stock-<?= e($p['availability']) ?>"><?= e(availability_label($p['availability'])) ?></p>
-    <p class="product-price">
+  <form class="card-p-wish" method="post" action="/wishlist/toggle" data-wish>
+    <?= csrf_field() ?><input type="hidden" name="product_id" value="<?= (int) $p['id'] ?>"><input type="hidden" name="return" value="<?= e($href) ?>">
+    <button type="submit" class="wish-btn" aria-pressed="<?= $wished ? 'true' : 'false' ?>" aria-label="Save <?= e($p['name']) ?>"><?= icon('heart', 18) ?></button>
+  </form>
+  <div class="card-p-body">
+    <h3 class="card-p-name"><a href="<?= e($href) ?>"><?= e($p['name']) ?></a></h3>
+    <p class="card-p-price">
       <?php if ($p['price'] !== null): ?>
         <strong><?= e(format_kes($p['price'])) ?></strong>
-        <?php if (!empty($p['previous_price']) && (float) $p['previous_price'] > (float) $p['price']): ?><s aria-label="Previous price"><?= e(format_kes($p['previous_price'])) ?></s><?php endif; ?>
+        <?php if ($off > 0): ?><s><?= e(format_kes($p['previous_price'])) ?></s><?php endif; ?>
       <?php else: ?>
-        <span class="muted">Price on request</span>
+        <strong class="por">Price on request</strong>
       <?php endif; ?>
     </p>
+    <p class="card-p-stock st-<?= e($p['availability']) ?>"><?= e(availability_label($p['availability'])) ?></p>
   </div>
+  <?php if ($canBuy): ?>
+  <form class="card-p-add" method="post" action="/cart/add" data-add>
+    <?= csrf_field() ?><input type="hidden" name="product_id" value="<?= (int) $p['id'] ?>"><input type="hidden" name="return" value="<?= e($_SERVER['REQUEST_URI'] ?? '/') ?>">
+    <button type="submit" class="btn btn-primary btn-sm btn-block"><?= icon('cart', 16) ?> Add to cart</button>
+  </form>
+  <?php endif; ?>
 </article>

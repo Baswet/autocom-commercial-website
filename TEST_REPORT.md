@@ -2,6 +2,17 @@
 
 _Run on 25 November 2026 · PHP 8.3.6 · SQLite 3 and MariaDB 10.11.14 · Google Chrome (headless) via Playwright._
 
+## Marketplace rebuild — 17 Dec 2026
+
+* `php tests/run.php`: **145 passed, 0 failed** (now runs on Windows as well as Linux). New checks cover cart,
+  checkout validation, order reference, order privacy (404 for other visitors), cart clearing, invalid payment method,
+  customer registration with guest-order linking, wishlist, account sign-in gate, login open-redirect, typeahead API,
+  gaming page and natural name sorting.
+* Note: on Windows the two "PHP disguised as image" upload checks can fail intermittently because antivirus removes the
+  deliberately malicious test file before it is sent; they passed on the final run.
+* Manual browser checks (desktop 1366px, tablet 800px, mobile 375px): home, categories, listing + filters drawer,
+  product, gaming, cart, checkout, account pages, mobile menu drawer; no console errors.
+
 ## Summary
 | Suite | Result |
 |---|---|

@@ -25,9 +25,13 @@ final class DashboardController
                 'open_enquiries' => (int) DB::value("SELECT COUNT(*) FROM enquiries WHERE status = 'in_progress'"),
                 'no_image' => (int) DB::value("SELECT COUNT(*) FROM products p WHERE status = 'published' AND is_demo = 0 AND NOT EXISTS (SELECT 1 FROM product_images i WHERE i.product_id = p.id)"),
                 'no_price' => (int) DB::value("SELECT COUNT(*) FROM products WHERE status = 'published' AND is_demo = 0 AND price IS NULL"),
+                'new_orders' => (int) DB::value("SELECT COUNT(*) FROM orders WHERE status = 'pending'"),
+                'customers' => (int) DB::value('SELECT COUNT(*) FROM customers'),
+                'catalogue' => (int) DB::value("SELECT COUNT(*) FROM products WHERE listing_type = 'catalogue' AND status = 'published'"),
                 'categories' => (int) DB::value('SELECT COUNT(*) FROM categories WHERE is_published = 1'),
             ],
             'unverified' => $unverified,
+            'latestOrders' => DB::all('SELECT id, reference, name, status, created_at FROM orders ORDER BY created_at DESC, id DESC LIMIT 6'),
             'latest' => DB::all('SELECT id, reference, name, type, status, created_at FROM enquiries ORDER BY created_at DESC, id DESC LIMIT 6'),
         ]);
     }

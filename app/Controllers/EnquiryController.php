@@ -15,7 +15,10 @@ final class EnquiryController
         'product' => 'Product enquiry',
         'quotation' => 'Quotation request',
         'availability' => 'Stock / availability',
-        'support' => 'Support or repair question',
+        'support' => 'Support question',
+        'repair' => 'Repair or service request',
+        'warranty' => 'Warranty claim',
+        'order' => 'Question about an order',
         'business' => 'Business / bulk order',
         'other' => 'Something else',
     ];
@@ -30,7 +33,21 @@ final class EnquiryController
             'meta' => ['title' => 'Contact us | ' . brand_name(), 'description' => 'Send ' . brand_name() . ' an enquiry, request a quotation or find our shop.', 'canonical' => '/contact'],
             'types' => self::TYPES,
             'product' => $product,
+            'mode' => 'contact',
             'formStarted' => time(),
+            'breadcrumbs' => [['Home', '/'], ['Contact us', null]],
+        ]);
+    }
+
+    public function warranty(): void
+    {
+        View::render('pages/contact', [
+            'meta' => ['title' => 'Warranty & repair requests | ' . brand_name(), 'description' => 'Report a fault, make a warranty claim or book a repair with ' . brand_name() . '.', 'canonical' => '/warranty'],
+            'types' => self::TYPES,
+            'product' => null,
+            'mode' => 'warranty',
+            'formStarted' => time(),
+            'breadcrumbs' => [['Home', '/'], ['Help Center', '/support'], ['Warranty & repairs', null]],
         ]);
     }
 
@@ -49,6 +66,7 @@ final class EnquiryController
             'items' => $items,
             'qty' => quote_list(),
             'formStarted' => time(),
+            'breadcrumbs' => [['Home', '/'], ['Quotation request', null]],
         ]);
     }
 

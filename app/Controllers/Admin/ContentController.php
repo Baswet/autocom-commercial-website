@@ -21,16 +21,35 @@ final class ContentController
     public function categories(): void
     {
         Auth::requireRole();
-        $rows = DB::all('SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id) AS product_count FROM categories c ORDER BY sort_order, name');
+        $all = DB::all('SELECT c.*, (SELECT COUNT(*) FROM products p WHERE p.category_id = c.id) AS product_count FROM categories c ORDER BY sort_order, name');
+        $rows = [];
+        foreach ($all as $c) {
+            if ($c['parent_id']) {
+                continue;
+            }
+            $rows[] = $c;
+            foreach ($all as $ch) {
+                if ((int) $ch['parent_id'] === (int) $c['id']) {
+                    $ch['is_child'] = true;
+                    $rows[] = $ch;
+                }
+            }
+        }
+        foreach ($all as $c) { // orphans (parent removed)
+            if ($c['parent_id'] && !in_array($c['id'], array_column($rows, 'id'), true)) {
+                $rows[] = $c;
+            }
+        }
         $edit = !empty($_GET['edit']) ? DB::one('SELECT * FROM categories WHERE id = ?', [(int) $_GET['edit']]) : null;
-        View::render('admin/categories', ['meta' => ['title' => 'Categories'], 'rows' => $rows, 'edit' => $edit, 'icons' => Icons::names()]);
+        View::render('admin/categories', ['meta' => ['title' => 'Categories'], 'rows' => $rows, 'edit' => $edit, 'icons' => Icons::names(),
+            'parents' => array_values(array_filter($all, fn ($c) => !$c['parent_id']))]);
     }
 
     public function saveCategory(string $id = ''): void
     {
         Auth::requireRole();
         $id = (int) $id;
-        $v = new Validator($_POST, ['name' => 'required|max:120', 'description' => 'max:1000', 'icon' => 'max:40', 'sort_order' => 'int', 'seo_title' => 'max:160', 'seo_description' => 'max:300']);
+        $v = new Validator($_POST, ['name' => 'required|max:120', 'description' => 'max:1000', 'icon' => 'max:40', 'sort_order' => 'int', 'seo_title' => 'max:160', 'seo_description' => 'max:300', 'parent_id' => 'int', 'filter_keys' => 'max:400']);
         if ($v->fails()) {
             $v->flashBack();
             redirect('/admin/categories' . ($id ? "?edit=$id" : ''));
@@ -47,6 +66,8 @@ final class ContentController
             'icon' => in_array($c['icon'], Icons::names(), true) ? $c['icon'] : 'grid',
             'sort_order' => (int) ($c['sort_order'] ?? 0), 'is_published' => !empty($_POST['is_published']) ? 1 : 0,
             'seo_title' => $c['seo_title'], 'seo_description' => $c['seo_description'], 'updated_at' => now(),
+            'parent_id' => ($c['parent_id'] && (int) $c['parent_id'] !== $id && DB::value('SELECT id FROM categories WHERE id = ? AND parent_id IS NULL', [(int) $c['parent_id']])) ? (int) $c['parent_id'] : null,
+            'filter_keys' => $c['filter_keys'],
         ];
         if (!empty($_FILES['image']['name'])) {
             $r = ImageUploader::handle($_FILES['image'], 'categories', 1200, 640);
@@ -118,6 +139,8 @@ final class ContentController
             'secondary_label' => $c['secondary_label'], 'secondary_url' => $c['secondary_url'],
             'image_alt' => $c['image_alt'], 'sort_order' => (int) ($c['sort_order'] ?? 0),
             'is_active' => !empty($_POST['is_active']) ? 1 : 0, 'updated_at' => now(),
+            'placement' => in_array($_POST['placement'] ?? '', ['hero', 'side', 'strip'], true) ? $_POST['placement'] : 'hero',
+            'theme' => in_array($_POST['theme'] ?? '', ['', 'gaming', 'dark', 'blue', 'light'], true) ? (($_POST['theme'] ?? '') ?: null) : null,
         ];
         if (!empty($_FILES['image']['name'])) {
             $r = ImageUploader::handle($_FILES['image'], 'hero', 1400, 800);
