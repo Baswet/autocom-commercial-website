@@ -36,7 +36,7 @@
             <?php if ($p['is_featured']): ?><span class="pill">Featured</span><?php endif; ?>
             <?php if ($p['is_new']): ?><span class="pill">New</span><?php endif; ?></div></td>
         <td><?= e($p['category_name'] ?? '—') ?></td>
-        <td><?= $p['price'] !== null ? e(format_kes($p['price'])) : '<span class="muted">On request</span>' ?></td>
+        <td><?= $p['price'] !== null ? e(format_kes($p['price'])) : ($p['market_price'] !== null ? '<span class="muted" title="Indicative market price">≈ ' . e(format_kes($p['market_price'])) . '</span>' : '<span class="muted">On request</span>') ?></td>
         <td><?= e(availability_label($p['availability'])) ?></td>
         <td><span class="status status-<?= e($p['status']) ?>"><?= e(ucfirst($p['status'])) ?></span></td>
         <td class="row-actions">

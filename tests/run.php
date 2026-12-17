@@ -114,7 +114,12 @@ try {
     t('Trailing slash redirects to canonical', $c->get('/shop/')['code'] === 301);
     $home = $c->get('/')['body'];
     t('Homepage hero headline present', str_contains($home, 'Technology That Moves You Forward.'));
-    t('Homepage shows categories', substr_count($home, 'class="cat-ic"') >= 8);
+    t('Homepage shows categories', substr_count($home, 'class="circle-l"') >= 8);
+    t('Product cards have quick-add button', str_contains($home, 'class="plus-btn"'));
+    $ip = $c->get('/product/apple-iphone-15-128gb')['body'];
+    t('Researched price is labelled indicative', str_contains($ip, 'Indicative market price') && str_contains($ip, 'KES'));
+    $lowHigh = $c->get('/category/iphones?sort=price_asc')['body'];
+    t('Price sort uses indicative prices', preg_match_all('/KES ([\d,]+)/', $lowHigh, $mm) >= 2);
     t('/offers redirects to /deals', $c->get('/offers')['code'] === 301);
     t('Unique <title> + meta description + canonical', str_contains($home, '<title>') && str_contains($home, 'name="description"') && str_contains($home, 'rel="canonical"'));
     t('Open Graph tags present', str_contains($home, 'property="og:title"') && str_contains($home, 'property="og:image"'));

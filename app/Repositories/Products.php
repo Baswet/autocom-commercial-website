@@ -93,7 +93,12 @@ final class Products
     public static function listing(array $f, int $page = 1, int $perPage = self::PER_PAGE, array $facetKeys = []): array
     {
         [$w, $params] = self::baseWhere($f);
-        $rows = DB::all("SELECT p.id, p.name, p.brand, p.specs, p.price, p.availability, p.created_at, p.is_featured, p.category_id FROM products p WHERE $w", $params);
+        $rows = DB::all("SELECT p.id, p.name, p.brand, p.specs, p.price, p.market_price, p.availability, p.created_at, p.is_featured, p.category_id,
+            (SELECT COUNT(*) FROM product_images i WHERE i.product_id = p.id) AS nimg FROM products p WHERE $w", $params);
+        foreach ($rows as &$row) {
+            $row['eff'] = shown_price($row);
+        }
+        unset($row);
 
         $brands = array_filter((array) ($f['brands'] ?? []));
         $specSel = array_filter((array) ($f['specs'] ?? []));
@@ -113,10 +118,10 @@ final class Products
                     return false;
                 }
             }
-            if (isset($f['min']) && $f['min'] !== null && ($r['price'] === null || (float) $r['price'] < $f['min'])) {
+            if (isset($f['min']) && $f['min'] !== null && ($r['eff'] === null || $r['eff'] < $f['min'])) {
                 return false;
             }
-            if (isset($f['max']) && $f['max'] !== null && ($r['price'] === null || (float) $r['price'] > $f['max'])) {
+            if (isset($f['max']) && $f['max'] !== null && ($r['eff'] === null || $r['eff'] > $f['max'])) {
                 return false;
             }
             if (!empty($f['in_stock']) && !in_array($r['availability'], ['in_stock', 'limited'], true)) {
@@ -154,10 +159,10 @@ final class Products
         usort($matched, function ($a, $b) use ($sort) {
             return match ($sort) {
                 'name' => strnatcasecmp($a['name'], $b['name']),
-                'price_asc' => [$a['price'] === null, (float) $a['price']] <=> [$b['price'] === null, (float) $b['price']],
-                'price_desc' => [$a['price'] === null, -(float) $a['price']] <=> [$b['price'] === null, -(float) $b['price']],
+                'price_asc' => [$a['eff'] === null, (float) $a['eff']] <=> [$b['eff'] === null, (float) $b['eff']],
+                'price_desc' => [$a['eff'] === null, -(float) $a['eff']] <=> [$b['eff'] === null, -(float) $b['eff']],
                 'newest' => [$b['created_at'], $b['id']] <=> [$a['created_at'], $a['id']],
-                default => [(int) $b['is_featured'], $b['created_at'], $b['id']] <=> [(int) $a['is_featured'], $a['created_at'], $a['id']],
+                default => [(int) ($b['nimg'] > 0), (int) $b['is_featured'], $b['created_at'], $b['id']] <=> [(int) ($a['nimg'] > 0), (int) $a['is_featured'], $a['created_at'], $a['id']],
             };
         });
         $total = count($matched);
@@ -165,7 +170,7 @@ final class Products
         $page = max(1, min($page, $pages));
         $ids = array_column(array_slice($matched, ($page - 1) * $perPage, $perPage), 'id');
         $items = self::fetchOrdered($ids);
-        $prices = array_filter(array_column($rows, 'price'), fn ($p) => $p !== null);
+        $prices = array_filter(array_column($rows, 'eff'), fn ($p) => $p !== null);
         return [
             'items' => $items, 'total' => $total, 'page' => $page, 'pages' => $pages,
             'facets' => ['brands' => $facetBrands, 'specs' => $facetSpecs, 'price_min' => $prices ? (float) min($prices) : null, 'price_max' => $prices ? (float) max($prices) : null],
@@ -184,7 +189,7 @@ final class Products
         [$w, $params] = self::baseWhere($f);
         $order = match ($f['sort'] ?? 'popular') {
             'newest' => 'p.created_at DESC, p.id DESC',
-            default => 'p.is_featured DESC, CASE WHEN EXISTS (SELECT 1 FROM product_images i WHERE i.product_id = p.id) THEN 0 ELSE 1 END, p.created_at DESC, p.id DESC',
+            default => 'CASE WHEN EXISTS (SELECT 1 FROM product_images i WHERE i.product_id = p.id) THEN 0 ELSE 1 END, p.is_featured DESC, p.created_at DESC, p.id DESC',
         };
         return DB::all(self::selectSql() . " WHERE $w ORDER BY $order LIMIT " . (int) $limit, $params + self::nowParams());
     }
@@ -249,7 +254,7 @@ final class Products
             return [];
         }
         $in = implode(',', array_fill(0, count($ids), '?'));
-        $rows = DB::all("SELECT p.id, p.name, p.slug, p.brand, p.model, p.price, p.availability, p.listing_type, p.category_id,
+        $rows = DB::all("SELECT p.id, p.name, p.slug, p.brand, p.model, p.price, p.market_price, p.availability, p.listing_type, p.category_id,
             (SELECT path_small FROM product_images i WHERE i.product_id = p.id ORDER BY sort_order, id LIMIT 1) AS thumb
             FROM products p WHERE p.id IN ($in) AND " . self::visibleWhere(), $ids);
         return array_column($rows, null, 'id');
@@ -291,6 +296,6 @@ final class Products
 
     public static function hasPrices(): bool
     {
-        return (bool) DB::value('SELECT COUNT(*) FROM products p WHERE ' . self::visibleWhere() . ' AND p.price IS NOT NULL');
+        return (bool) DB::value('SELECT COUNT(*) FROM products p WHERE ' . self::visibleWhere() . ' AND (p.price IS NOT NULL OR p.market_price IS NOT NULL)');
     }
 }

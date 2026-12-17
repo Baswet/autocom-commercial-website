@@ -34,7 +34,7 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
   <?php if ($subcats): ?>
     <section class="subcat-strip" aria-label="<?= e($title) ?> categories">
       <ul>
-        <?php foreach ($subcats as $c): ?><li><a href="/category/<?= e($c['slug']) ?>"><span class="cat-ic"><?= icon($c['icon'] ?: ($category['icon'] ?? 'grid'), 26) ?></span><span><?= e($c['name']) ?></span><small><?= (int) $c['product_count'] ?> items</small></a></li><?php endforeach; ?>
+        <?php foreach ($subcats as $c): ?><li><a href="/category/<?= e($c['slug']) ?>"><span class="cat-ic"><?php if (!empty($c['image_path'])): ?><img src="/<?= e($c['image_path']) ?>" alt="" width="96" height="96" loading="lazy"><?php else: ?><?= icon($c['icon'] ?: ($category['icon'] ?? 'grid'), 30) ?><?php endif; ?></span><span><?= e($c['name']) ?></span><small><?= (int) $c['product_count'] ?> items</small></a></li><?php endforeach; ?>
       </ul>
     </section>
   <?php endif; ?>

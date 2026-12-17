@@ -1,5 +1,5 @@
 <?php
-/** Horizontal product rail. @var string $title @var array $items @var ?string $link @var ?string $sub @var string $theme */
+/** Horizontal product rail in a tinted panel. @var string $title @var array $items @var ?string $link @var ?string $sub @var string $theme */
 if (empty($items)) {
     return;
 }
@@ -9,12 +9,12 @@ $rid = 'rail-' . substr(md5($title), 0, 6);
 ?>
 <section class="rail rail-<?= e($theme) ?>" aria-labelledby="<?= e($rid) ?>">
   <header class="rail-head">
-    <div>
-      <h2 id="<?= e($rid) ?>"><?= !empty($icon) ? icon($icon, 20) . ' ' : '' ?><?= e($title) ?></h2>
+    <div class="rail-title">
+      <h2 id="<?= e($rid) ?>"><?= !empty($icon) ? icon($icon, 24) . ' ' : '' ?><?= e($title) ?></h2>
+      <?php if (!empty($extra)): ?><?= $extra ?><?php endif; ?>
       <?php if (!empty($sub)): ?><p><?= e($sub) ?></p><?php endif; ?>
     </div>
-    <?php if (!empty($extra)): ?><?= $extra ?><?php endif; ?>
-    <?php if (!empty($link)): ?><a class="see-all" href="<?= e($link) ?>">See all <?= icon('chevron-right', 16) ?></a><?php endif; ?>
+    <?php if (!empty($link)): ?><a class="see-all" href="<?= e($link) ?>">See All <?= icon('arrow-right', 18) ?></a><?php endif; ?>
   </header>
   <div class="rail-body">
     <button class="rail-btn rail-prev" type="button" aria-label="Scroll left" hidden><?= icon('chevron-left', 22) ?></button>

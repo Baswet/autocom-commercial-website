@@ -25,7 +25,8 @@
                   <button class="link-btn" type="submit" name="remove" value="<?= (int) $p['id'] ?>"><?= icon('trash', 16) ?> Remove</button>
                 </div>
                 <div class="cart-price">
-                  <strong><?= $p['price'] !== null ? e(format_kes($p['price'])) : '<span class="por">Price on request</span>' ?></strong>
+                  <strong><?php if ($p['price'] !== null): ?><?= e(format_kes($p['price'])) ?><?php elseif ($p['market_price'] !== null): ?><?= e(format_kes($p['market_price'])) ?><?php else: ?><span class="por">Price on request</span><?php endif; ?></strong>
+                  <?php if ($p['price'] === null && $p['market_price'] !== null): ?><small class="cart-ind">Indicative market price</small><?php endif; ?>
                   <div class="qty-step">
                     <button type="submit" name="dec" value="<?= (int) $p['id'] ?>" aria-label="Decrease quantity of <?= e($p['name']) ?>"<?= $l['qty'] <= 1 ? ' disabled' : '' ?>><?= icon('minus', 16) ?></button>
                     <span aria-live="polite"><?= (int) $l['qty'] ?></span>
@@ -40,7 +41,8 @@
       <aside class="box cart-sum" aria-labelledby="sum-h">
         <h2 id="sum-h" class="box-h">Cart summary</h2>
         <p class="sum-row"><span>Subtotal<?= $cart['unpriced'] ? ' (priced items)' : '' ?></span><strong><?= e(format_kes($cart['subtotal'])) ?></strong></p>
-        <?php if ($cart['unpriced']): ?><p class="note"><?= icon('alert', 16) ?> <?= (int) $cart['unpriced'] ?> item<?= $cart['unpriced'] === 1 ? ' has' : 's have' ?> no listed price. We confirm the price with you by phone before the order goes ahead.</p><?php endif; ?>
+        <?php if ($cart['estimate'] > 0): ?><p class="sum-row"><span>Indicative value of unconfirmed items</span><strong>≈ <?= e(format_kes($cart['estimate'])) ?></strong></p><?php endif; ?>
+        <?php if ($cart['unpriced']): ?><p class="note"><?= icon('alert', 16) ?> <?= (int) $cart['unpriced'] ?> item<?= $cart['unpriced'] === 1 ? ' has' : 's have' ?> no confirmed AutoCom price yet. We confirm the price with you by phone before the order goes ahead.</p><?php endif; ?>
         <p class="muted small">Delivery fees are not included yet. Nothing is charged online.</p>
         <a class="btn btn-primary btn-lg btn-block" href="/checkout">Checkout <?= $cart['subtotal'] > 0 ? '(' . e(format_kes($cart['subtotal'])) . ')' : '' ?></a>
         <form method="post" action="/cart/to-quote"><?= csrf_field() ?><button class="btn btn-ghost btn-block" type="submit"><?= icon('quote', 16) ?> Request a formal quotation instead</button></form>

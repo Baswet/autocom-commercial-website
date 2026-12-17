@@ -60,7 +60,7 @@ final class Cart
 
     /**
      * Lines with live product data and totals. Products no longer visible are dropped.
-     * @return array{lines:array,subtotal:float,unpriced:int,count:int}
+     * @return array{lines:array,subtotal:float,unpriced:int,estimate:float,count:int}  estimate = indicative market value of unpriced lines
      */
     public static function summary(): array
     {
@@ -70,16 +70,21 @@ final class Cart
         $lines = [];
         $subtotal = 0.0;
         $unpriced = 0;
+        $estimate = 0.0;
         foreach ($_SESSION['cart'] as $id => $qty) {
             $p = $items[$id];
             $line = $p['price'] !== null ? (float) $p['price'] * $qty : null;
             if ($line === null) {
                 $unpriced++;
+                if ($p['market_price'] !== null) {
+                    $estimate += (float) $p['market_price'] * $qty;
+                }
             } else {
                 $subtotal += $line;
             }
-            $lines[] = ['p' => $p, 'qty' => $qty, 'line' => $line];
+            $lines[] = ['p' => $p, 'qty' => $qty, 'line' => $line,
+                'indicative' => $line === null && $p['market_price'] !== null ? (float) $p['market_price'] * $qty : null];
         }
-        return ['lines' => $lines, 'subtotal' => $subtotal, 'unpriced' => $unpriced, 'count' => array_sum($_SESSION['cart'])];
+        return ['lines' => $lines, 'subtotal' => $subtotal, 'unpriced' => $unpriced, 'estimate' => $estimate, 'count' => array_sum($_SESSION['cart'])];
     }
 }

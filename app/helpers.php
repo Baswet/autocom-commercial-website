@@ -211,3 +211,19 @@ function icon(string $name, int $size = 20): string
 {
     return App\Core\Icons::svg($name, $size);
 }
+
+
+/** Price to show/sort by: AutoCom's confirmed price, else the researched indicative market price. */
+function shown_price(array $p): ?float
+{
+    if (isset($p['price']) && $p['price'] !== null) {
+        return (float) $p['price'];
+    }
+    return isset($p['market_price']) && $p['market_price'] !== null ? (float) $p['market_price'] : null;
+}
+
+/** True when the price shown is an indicative market price, not AutoCom's confirmed price. */
+function price_is_indicative(array $p): bool
+{
+    return ($p['price'] ?? null) === null && ($p['market_price'] ?? null) !== null;
+}

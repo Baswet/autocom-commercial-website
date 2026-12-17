@@ -52,8 +52,13 @@ $warranty = $p['warranty'] ?: biz('warranty_policy');
             <strong><?= e(format_kes($p['price'])) ?></strong>
             <?php if ($off > 0): ?><s><?= e(format_kes($p['previous_price'])) ?></s> <span class="badge-off badge-inline">-<?= $off ?>%</span><?php endif; ?>
           <?php else: ?>
-            <strong class="por">Price on request</strong>
-            <p class="muted small">Add it to your cart and send the order — we call you with today’s price before anything is confirmed.</p>
+            <?php if ($p['market_price'] !== null): ?>
+              <strong><?= e(format_kes($p['market_price'])) ?></strong>
+              <p class="pdp-ind"><?= icon('alert', 16) ?><span><strong>Indicative market price</strong> — researched from <?= e($p['market_price_source'] ?: 'a Kenyan retailer') ?><?= $p['market_price_date'] ? ' on ' . e(date('j M Y', strtotime($p['market_price_date']))) : '' ?>. Prices vary by configuration; AutoCom confirms its own price and stock when we call you.</span></p>
+            <?php else: ?>
+              <strong class="por">Price on request</strong>
+              <p class="muted small">Add it to your cart and send the order — we call you with today’s price before anything is confirmed.</p>
+            <?php endif; ?>
           <?php endif; ?>
         </div>
         <p class="pdp-stock st-<?= e($p['availability']) ?>"><?= icon($canBuy ? 'check' : 'alert', 16) ?> <?= e(availability_label($p['availability'])) ?><?= $isCatalogue && $canBuy ? ' · stock confirmed when you order' : '' ?></p>

@@ -60,6 +60,12 @@ $inv = fn (string $k) => isset($errors[$k]) ? ' aria-invalid="true"' : '';
       <section class="card">
         <h2 class="h3">Price &amp; stock</h2>
         <div class="field"><label for="price">Price (KES) <span class="muted">— leave empty for “Price on request”</span></label><input id="price" name="price" inputmode="decimal" value="<?= e($v('price')) ?>"<?= $inv('price') ?>></div>
+        <fieldset class="field"><legend>Indicative market price <span class="muted">— shown only while the AutoCom price above is empty, labelled “Indicative market price”</span></legend>
+          <div class="field"><label for="market_price">Researched price (KES)</label><input id="market_price" name="market_price" inputmode="decimal" value="<?= e($v('market_price')) ?>"<?= $inv('market_price') ?>></div>
+          <div class="field"><label for="market_price_source">Source (retailer)</label><input id="market_price_source" name="market_price_source" maxlength="190" value="<?= e($v('market_price_source')) ?>"></div>
+          <div class="field"><label for="market_price_url">Source link</label><input id="market_price_url" name="market_price_url" maxlength="500" value="<?= e($v('market_price_url')) ?>"></div>
+          <div class="field"><label for="market_price_date">Research date (YYYY-MM-DD)</label><input id="market_price_date" name="market_price_date" maxlength="10" value="<?= e($v('market_price_date')) ?>"></div>
+        </fieldset>
         <div class="field"><label for="availability">Availability</label>
           <select id="availability" name="availability"><?php foreach (availability_options() as $k => $l): ?><option value="<?= $k ?>"<?= $v('availability') === $k ? ' selected' : '' ?>><?= $l ?></option><?php endforeach; ?></select></div>
       </section>

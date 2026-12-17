@@ -103,9 +103,56 @@ foreach ($data['products'] as $i => $p) {
 }
 echo "$added catalogue products added ($photos with licensed photos).\n";
 
+/* ---------- Indicative market prices (researched; never overwrites AutoCom's own price) ---------- */
+$pricesFile = BASE_PATH . '/database/seed/prices.json';
+$priced = 0;
+if (is_file($pricesFile)) {
+    foreach (json_decode((string) file_get_contents($pricesFile), true) ?: [] as $slug => $mp) {
+        if (in_array($mp['confidence'] ?? '', ['high', 'medium'], true)) {
+            $priced += DB::exec("UPDATE products SET market_price = ?, market_price_source = ?, market_price_url = ?, market_price_date = ?
+                WHERE slug = ? AND listing_type = 'catalogue' AND price IS NULL AND market_price IS NULL",
+                [$mp['price'], $mp['source'], mb_substr((string) $mp['url'], 0, 500), $mp['date'], $slug]);
+        }
+    }
+}
+echo "$priced indicative market prices added.\n";
+
+/* ---------- Category images (only where none is set) ---------- */
+$deptImages = [
+    'computing' => 'categories/laptops/laptop-counter.jpg', 'gaming' => 'promo/gaming-pc-setup.jpg',
+    'phones-tablets' => 'catalogue/samsung-galaxy-s24-ultra-256gb.jpg', 'components-storage' => 'catalogue/amd-ryzen-7-7800x3d-desktop-processor.jpg',
+    'networking' => 'promo/network-switch.jpg', 'printers-office' => 'promo/office-printers.jpg', 'monitors-displays' => 'promo/smart-tv.jpg',
+    'audio-entertainment' => 'promo/headphones.jpg', 'ups-power' => 'categories/power/mercury-ups-stock.jpg',
+    'cctv-security' => 'categories/cctv/hikvision-cctv-stock.jpg', 'smart-home' => 'promo/smart-speaker.jpg',
+    'cameras-photography' => 'catalogue/canon-eos-2000d-dslr-with-ef-s-18-55mm-lens.jpg', 'accessories-peripherals' => 'catalogue/logitech-mx-master-3s-wireless-mouse.jpg',
+];
+$catImgs = 0;
+foreach ($deptImages as $slug => $file) {
+    $row = DB::one('SELECT id, image_path FROM categories WHERE slug = ?', [$slug]);
+    if ($row && !$row['image_path'] && is_file(BASE_PATH . '/assets/images/' . $file) && ($r = $upload(BASE_PATH . '/assets/images/' . $file, 'categories', 800, 400))) {
+        DB::update('categories', ['image_path' => $r['small'], 'updated_at' => now()], 'id = ?', [$row['id']]);
+        $catImgs++;
+    }
+}
+// Sub-categories: use the photo of a product in that category, when one exists.
+foreach (DB::all("SELECT c.id, (SELECT i.path_small FROM products p JOIN product_images i ON i.product_id = p.id
+        WHERE p.category_id = c.id AND p.status = 'published' ORDER BY p.is_featured DESC, i.sort_order LIMIT 1) AS img
+        FROM categories c WHERE c.parent_id IS NOT NULL AND (c.image_path IS NULL OR c.image_path = '')") as $c) {
+    if ($c['img']) {
+        DB::update('categories', ['image_path' => $c['img'], 'updated_at' => now()], 'id = ?', [$c['id']]);
+        $catImgs++;
+    }
+}
+echo "$catImgs category images set.\n";
+
 /* ---------- Homepage banners ---------- */
 $banner = function (array $b) use ($upload): void {
-    if (DB::value('SELECT id FROM hero_slides WHERE headline = ? AND placement = ?', [$b['headline'], $b['placement']])) {
+    $ex = DB::one('SELECT id, image_path FROM hero_slides WHERE headline = ? AND placement = ?', [$b['headline'], $b['placement']]);
+    if ($ex) {
+        // Add the photograph to a banner created earlier without one; never replace an existing image.
+        if (!$ex['image_path'] && !empty($b['image']) && ($img = $upload(BASE_PATH . '/assets/images/' . $b['image'], 'hero', 1600, 600))) {
+            DB::update('hero_slides', ['image_path' => $img['large'], 'image_alt' => $b['alt'] ?? null, 'updated_at' => now()], 'id = ?', [$ex['id']]);
+        }
         return;
     }
     $img = !empty($b['image']) ? $upload(BASE_PATH . '/assets/images/' . $b['image'], 'hero', 1600, 600) : null;
@@ -117,14 +164,15 @@ $banner = function (array $b) use ($upload): void {
     ]);
 };
 $banners = [
-    ['placement' => 'hero', 'theme' => 'gaming', 'sort' => -10, 'eyebrow' => 'Gaming Zone', 'headline' => 'PS5, Xbox, Switch 2 & RTX gaming laptops', 'body' => 'Consoles, controllers, gaming monitors, keyboards, mice and headsets — order online, collect in Nakuru.', 'label' => 'Shop gaming', 'url' => '/gaming', 'label2' => 'Gaming laptops', 'url2' => '/category/gaming-laptops'],
-    ['placement' => 'hero', 'theme' => 'blue', 'sort' => -9, 'eyebrow' => 'Back to work & school', 'headline' => 'Laptops for every budget', 'body' => 'HP, Dell, Lenovo, ASUS, Acer and Apple — business, student and creator laptops.', 'label' => 'Shop laptops', 'url' => '/category/computing', 'label2' => 'Business laptops', 'url2' => '/category/business-laptops'],
-    ['placement' => 'hero', 'theme' => 'dark', 'sort' => -8, 'eyebrow' => 'Stay connected', 'headline' => 'Wi-Fi, networking & CCTV for home and office', 'body' => 'Routers, mesh Wi-Fi, switches, access points and security cameras — supplied and installed.', 'label' => 'Shop networking', 'url' => '/category/networking', 'label2' => 'CCTV & security', 'url2' => '/category/cctv-security'],
-    ['placement' => 'side', 'theme' => 'gaming', 'sort' => 1, 'headline' => 'Gaming consoles', 'body' => 'PlayStation, Xbox & Nintendo', 'url' => '/category/consoles'],
-    ['placement' => 'side', 'theme' => 'blue', 'sort' => 2, 'headline' => 'Phones & tablets', 'body' => 'Samsung, iPhone, Tecno & more', 'url' => '/category/phones-tablets'],
-    ['placement' => 'strip', 'theme' => 'gaming', 'sort' => 1, 'eyebrow' => 'Build your battle station', 'headline' => 'Monitors, keyboards, mice & headsets', 'body' => 'High-refresh gaming gear from Logitech, Razer, ASUS ROG, HyperX and more.', 'label' => 'Shop gaming gear', 'url' => '/gaming'],
-    ['placement' => 'strip', 'theme' => 'dark', 'sort' => 2, 'eyebrow' => 'Power cuts?', 'headline' => 'UPS units & portable power stations', 'body' => 'Keep your computers, routers and CCTV running.', 'label' => 'Shop power', 'url' => '/category/ups-power'],
-    ['placement' => 'strip', 'theme' => 'blue', 'sort' => 3, 'eyebrow' => 'For businesses', 'headline' => 'Bulk orders & formal quotations', 'body' => 'Equip an office, school or shop — send us your list and we will quote.', 'label' => 'Request a quotation', 'url' => '/quote'],
+    ['placement' => 'hero', 'theme' => 'gaming', 'sort' => -10, 'eyebrow' => 'Gaming Zone', 'headline' => 'PS5, Xbox, Switch 2 & RTX gaming laptops', 'body' => 'Consoles, controllers, gaming monitors, keyboards, mice and headsets — order online, collect in Nakuru.', 'label' => 'Shop gaming', 'url' => '/gaming', 'label2' => 'Gaming laptops', 'url2' => '/category/gaming-laptops', 'image' => 'promo/gaming-pc-setup.jpg', 'alt' => 'Gaming PC with RGB lighting, keyboard and monitor'],
+    ['placement' => 'hero', 'theme' => 'blue', 'sort' => -9, 'eyebrow' => 'Back to work & school', 'headline' => 'Laptops for every budget', 'body' => 'HP, Dell, Lenovo, ASUS, Acer and Apple — business, student and creator laptops.', 'label' => 'Shop laptops', 'url' => '/category/computing', 'label2' => 'Business laptops', 'url2' => '/category/business-laptops', 'image' => 'hero/unsplash-giorgio-trovato-laptop-white.jpg', 'alt' => 'Laptop on a white desk'],
+    ['placement' => 'hero', 'theme' => 'dark', 'sort' => -8, 'eyebrow' => 'Stay connected', 'headline' => 'Wi-Fi, networking & CCTV for home and office', 'body' => 'Routers, mesh Wi-Fi, switches, access points and security cameras — supplied and installed.', 'label' => 'Shop networking', 'url' => '/category/networking', 'label2' => 'CCTV & security', 'url2' => '/category/cctv-security', 'image' => 'promo/network-switch-cabling.jpg', 'alt' => 'Network switch with blue Ethernet cables'],
+    ['placement' => 'hero', 'theme' => 'blue', 'sort' => -7, 'eyebrow' => 'Phones & tablets', 'headline' => 'Smartphones from Samsung, Apple, Tecno & more', 'body' => 'Compare the latest models and ask us for today\'s price — collect in Nakuru or get it delivered.', 'label' => 'Shop phones', 'url' => '/category/phones-tablets', 'label2' => 'Tablets', 'url2' => '/category/tablets', 'image' => 'promo/smartphones.jpg', 'alt' => 'Five smartphones on a red background'],
+    ['placement' => 'side', 'theme' => 'gaming', 'sort' => 1, 'headline' => 'Gaming consoles', 'body' => 'PlayStation, Xbox & Nintendo', 'url' => '/category/consoles', 'image' => 'catalogue/nintendo-switch-oled-model.jpg'],
+    ['placement' => 'side', 'theme' => 'blue', 'sort' => 2, 'headline' => 'Phones & tablets', 'body' => 'Samsung, iPhone, Tecno & more', 'url' => '/category/phones-tablets', 'image' => 'promo/smartphones.jpg'],
+    ['placement' => 'strip', 'theme' => 'gaming', 'sort' => 1, 'eyebrow' => 'Build your battle station', 'headline' => 'Monitors, keyboards, mice & headsets', 'body' => 'High-refresh gaming gear from Logitech, Razer, ASUS ROG, HyperX and more.', 'label' => 'Shop gaming gear', 'url' => '/gaming', 'image' => 'promo/gaming-desk-setup.jpg'],
+    ['placement' => 'strip', 'theme' => 'dark', 'sort' => 2, 'eyebrow' => 'Power cuts?', 'headline' => 'UPS units & portable power stations', 'body' => 'Keep your computers, routers and CCTV running.', 'label' => 'Shop power', 'url' => '/category/ups-power', 'image' => 'catalogue/jackery-explorer-300-plus-portable-power-station.jpg'],
+    ['placement' => 'strip', 'theme' => 'blue', 'sort' => 3, 'eyebrow' => 'For businesses', 'headline' => 'Bulk orders & formal quotations', 'body' => 'Equip an office, school or shop — send us your list and we will quote.', 'label' => 'Request a quotation', 'url' => '/quote', 'image' => 'storefront/autocom-boxed-laptops.jpg'],
 ];
 foreach ($banners as $b) {
     $banner($b);
