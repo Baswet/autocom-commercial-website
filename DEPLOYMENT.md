@@ -64,3 +64,17 @@ location ~ \.php$ { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $docum
 2. `git pull` (or upload the changed files)
 3. `php bin/migrate.php`
 4. Smoke test `/`, `/shop`, one product, `/contact`, `/admin`. If anything fails, follow ROLLBACK.md.
+
+## 10. This account (germaineinstitute.ac.ke cPanel) — marketplace release
+* Target: a **new subdomain with its own folder** (proposed `autocom.germaineinstitute.ac.ke`), document root
+  `~/autocom.germaineinstitute.ac.ke/public`. No other site's folder, database or DNS record is touched.
+* PHP: select **8.2** for that subdomain only (MultiPHP Manager). The account default stays 7.4.
+* Database: **SQLite** at `storage/db/autocom.sqlite` (outside the web root) — no MySQL user or password to create.
+* Upload `ac-code.zip`, `ac-img1a.zip`, `ac-img1b.zip`, `ac-img2.zip` into the folder and extract.
+* Create `.env` in the folder (not in `public/`): `APP_ENV=production`, `APP_URL=https://autocom.germaineinstitute.ac.ke`,
+  a new random `APP_KEY`, `DB_DRIVER=sqlite`, `SITE_INDEXABLE=0`, and a one-time `SETUP_TOKEN` (48+ random hex chars).
+* Open `https://<domain>/setup.php?token=<SETUP_TOKEN>` → **Run install** → the owner creates the admin account with
+  their own password → setup locks. Then delete `public/setup.php` and the `SETUP_TOKEN` line.
+* Enable AutoSSL for the subdomain, then uncomment the HTTPS redirect in `public/.htaccess`.
+* Backup/rollback: before any later update, copy the folder to `~/autocom-backups/<date>/` (includes the SQLite DB);
+  rollback = restore that copy. A brand-new subdomain can be rolled back by removing the subdomain and its folder.
