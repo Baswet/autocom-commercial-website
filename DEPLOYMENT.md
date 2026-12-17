@@ -78,3 +78,15 @@ location ~ \.php$ { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $docum
 * Enable AutoSSL for the subdomain, then uncomment the HTTPS redirect in `public/.htaccess`.
 * Backup/rollback: before any later update, copy the folder to `~/autocom-backups/<date>/` (includes the SQLite DB);
   rollback = restore that copy. A brand-new subdomain can be rolled back by removing the subdomain and its folder.
+
+### Deploy log — 17 Dec 2026
+* Created subdomain `autocom.germaineinstitute.ac.ke` → `/home2/germaine/autocom.germaineinstitute.ac.ke/public`, PHP ea-php82
+  (8.2.36; pdo_sqlite, gd+WebP, sodium, mbstring, fileinfo present). No other site, folder or setting was changed.
+* No pre-existing autocom folder/subdomain, so no backup was needed for this first release.
+* Uploaded 4 zips, extracted, removed the zips. `.env` written on the server (0600, fresh keys, SQLite, SITE_INDEXABLE=0).
+  Note: re-applying the PHP version is needed if `public/.htaccess` is replaced (cPanel keeps its handler block there).
+* setup.php install: 2 migrations, 88 categories, 8 shop products + 248 catalogue products, 25 photos, banners.
+* Let's Encrypt certificate active (valid to 17 Mar 2027); HTTP→HTTPS redirect and secure session cookie enabled.
+* Live checks: all public pages 200, 404 page, robots `Disallow: /` (pre-launch), security headers present,
+  `.env`/DB/app files not web-accessible, cart add (AJAX) and checkout page work. No test orders were placed on production.
+* Pending: owner creates the admin in setup.php → then delete `public/setup.php` and `SETUP_TOKEN` from `.env`.
