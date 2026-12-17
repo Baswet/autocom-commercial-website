@@ -90,3 +90,10 @@ location ~ \.php$ { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $docum
 * Live checks: all public pages 200, 404 page, robots `Disallow: /` (pre-launch), security headers present,
   `.env`/DB/app files not web-accessible, cart add (AJAX) and checkout page work. No test orders were placed on production.
 * Pending: owner creates the admin in setup.php → then delete `public/setup.php` and `SETUP_TOKEN` from `.env`.
+
+## 11. v2 storefront deploy — 17 Dec 2026
+- Backup taken first: `/home2/germaine/autocom-backups/autocom-2026-12-17-before-v2.zip` (includes the database and .env; kept outside the web root).
+- Uploaded the code and promo-image archives (from `git archive`, no .env), extracted them, deleted the archives, and re-applied PHP 8.2 and the HTTPS redirect.
+- setup.php "Run install" applied `003_market_prices.sql` and added 46 indicative prices, 25 category images and banner photos. No existing rows were overwritten.
+- Live smoke test: all pages return 200, no errors, no preview banner, and http redirects to https.
+- Still to do by the owner: create the admin in setup.php, then delete `public/setup.php` and remove `SETUP_TOKEN` from `.env`.
