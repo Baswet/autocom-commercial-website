@@ -37,7 +37,7 @@ final class ImageUploader
             return ['ok' => false, 'error' => 'Only JPG, PNG or WebP images are allowed.'];
         }
         $tmp = $file['tmp_name'];
-        if (!is_uploaded_file($tmp) && !(PHP_SAPI === 'cli' && is_file($tmp))) {
+        if (!is_uploaded_file($tmp) && !((PHP_SAPI === 'cli' || defined('AUTOCOM_WEB_SETUP')) && is_file($tmp))) {
             return ['ok' => false, 'error' => 'Invalid upload.'];
         }
         $mime = (new \finfo(FILEINFO_MIME_TYPE))->file($tmp);

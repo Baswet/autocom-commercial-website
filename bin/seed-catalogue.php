@@ -10,8 +10,8 @@ declare(strict_types=1);
  * filters when they have none); products that already exist by slug are never touched, so
  * admin edits, prices and real stock records are preserved.
  */
-require dirname(__DIR__) . '/app/bootstrap.php';
-if (PHP_SAPI !== 'cli') {
+require_once dirname(__DIR__) . '/app/bootstrap.php';
+if (PHP_SAPI !== 'cli' && !defined('AUTOCOM_WEB_SETUP')) {
     exit('CLI only');
 }
 

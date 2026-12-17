@@ -9,8 +9,8 @@ declare(strict_types=1);
  *        php bin/seed.php --demo     (also add demo products; never shown in production)
  * Safe to re-run: existing rows (by slug/key) are left alone.
  */
-require dirname(__DIR__) . '/app/bootstrap.php';
-if (PHP_SAPI !== 'cli') {
+require_once dirname(__DIR__) . '/app/bootstrap.php';
+if (PHP_SAPI !== 'cli' && !defined('AUTOCOM_WEB_SETUP')) {
     exit('CLI only');
 }
 

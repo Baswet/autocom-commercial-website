@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 // Usage: php bin/migrate.php   — applies pending migrations (idempotent).
-require dirname(__DIR__) . '/app/bootstrap.php';
-if (PHP_SAPI !== 'cli') {
+require_once dirname(__DIR__) . '/app/bootstrap.php';
+if (PHP_SAPI !== 'cli' && !defined('AUTOCOM_WEB_SETUP')) {
     exit('CLI only');
 }
 $applied = App\Core\Migrator::run(fn ($m) => print($m . PHP_EOL));
