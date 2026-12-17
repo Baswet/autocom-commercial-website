@@ -781,3 +781,10 @@ body { background: #f1f1f2; }
   .topstrip-in { font-size: .78rem; padding: 6px 10px; }
 }
 .pdp-price .pdp-ind strong { font-size: inherit; font-weight: 700; }
+.panel-violet { background: var(--tint-violet); }
+.panel-violet .rail-head h2, .panel-violet a { color: #4c1fb0; }
+.panel-violet .circle { box-shadow: 0 0 0 2px rgba(76,31,176,.35); }
+.panel-violet .circle-ic { color: #6324d4; background: linear-gradient(160deg, #f6f1ff, #e3d6ff); }
+.circle-l small { display: block; font-weight: 400; color: var(--muted); font-size: .75rem; }
+.pdp-alt .wish-text, .pdp-alt .btn { white-space: nowrap; }
+.circles .rail-head .see-all { flex-direction: row; color: #fff; font-size: .95rem; }

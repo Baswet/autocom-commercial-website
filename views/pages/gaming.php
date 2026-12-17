@@ -9,13 +9,16 @@
   </div>
 </div>
 <div class="wrap">
-  <section class="cat-tiles cat-tiles-dark" id="gaming-cats" aria-labelledby="gc-h">
-    <header class="rail-head"><h2 id="gc-h">Gaming categories</h2></header>
+  <section class="circles panel-violet" id="gaming-cats" aria-labelledby="gc-h">
+    <header class="rail-head"><div class="rail-title"><h2 id="gc-h">Gaming Categories</h2></div></header>
     <ul>
       <?php foreach ($children as $c): ?>
-        <li><a href="/category/<?= e($c['slug']) ?>"><span class="cat-ic"><?= icon($c['icon'] ?: 'gamepad', 28) ?></span><span><?= e($c['name']) ?></span><small><?= (int) $c['product_count'] ?> items</small></a></li>
+        <li><a href="/category/<?= e($c['slug']) ?>">
+          <span class="circle<?= empty($c['image_path']) ? ' circle-ic' : '' ?>"><?php if (!empty($c['image_path'])): ?><img src="/<?= e($c['image_path']) ?>" alt="" width="140" height="140" loading="lazy"><?php else: ?><?= icon($c['icon'] ?: 'gamepad', 40) ?><?php endif; ?></span>
+          <span class="circle-l"><?= e($c['name']) ?><small><?= (int) $c['product_count'] ?> items</small></span>
+        </a></li>
       <?php endforeach; ?>
-      <li><a href="/category/graphics-cards"><span class="cat-ic"><?= icon('chip', 28) ?></span><span>Graphics cards</span></a></li>
+      <li><a href="/category/graphics-cards"><span class="circle circle-ic"><?= icon('chip', 40) ?></span><span class="circle-l">Graphics cards</span></a></li>
     </ul>
   </section>
 
