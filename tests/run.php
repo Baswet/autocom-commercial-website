@@ -219,7 +219,7 @@ try {
     t('Account pages require sign-in', $g->get('/account/orders')['code'] === 303);
     t('Login open redirect blocked', !str_contains((string) $g->post('/account/login', ['_csrf' => $g->token('/account/login'), 'email' => 'grace@test.local', 'password' => 'Long-Enough-1', 'return' => '//evil.example'])['location'], 'evil'));
     t('Search suggestions API returns JSON', str_starts_with(trim($c->get('/api/suggest?q=hp')['body']), '{'));
-    t('Gaming landing page renders', str_contains($c->get('/gaming')['body'], 'Gaming categories'));
+    t('Gaming landing page renders', str_contains($c->get('/gaming')['body'], 'Gaming Categories'));
 
     section('Rate limiting');
     $rl = new Client($base, 'RateLimitTest');
