@@ -37,7 +37,6 @@ $wa = whatsapp_link('Hello AutoCom, I have a question.');
         <li><a href="/support#ordering">How to order</a></li>
         <li><a href="/support#delivery">Delivery &amp; collection</a></li>
         <li><a href="/support#payment">Payment</a></li>
-        <li><a href="/quote">Corporate &amp; bulk quotations</a></li>
         <li><a href="/deals">Deals</a></li>
       </ul>
     </nav>
@@ -48,6 +47,7 @@ $wa = whatsapp_link('Hello AutoCom, I have a question.');
         <li><a href="/categories">All categories</a></li>
         <li><a href="/new-arrivals">New arrivals</a></li>
         <li><a href="/privacy">Privacy notice</a></li>
+        <li><a href="/image-credits">Image credits</a></li>
       </ul>
     </nav>
     <div>

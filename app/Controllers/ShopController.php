@@ -198,7 +198,7 @@ final class ShopController
             ]);
             foreach ($s['lines'] as $l) {
                 DB::insert('order_items', ['order_id' => $oid, 'product_id' => $l['p']['id'], 'product_name' => $l['p']['name'], 'product_slug' => $l['p']['slug'],
-                    'unit_price' => $l['p']['price'], 'quantity' => $l['qty']]);
+                    'unit_price' => $l['unit'], 'quantity' => $l['qty']]);
             }
         });
         if ($customerId) {

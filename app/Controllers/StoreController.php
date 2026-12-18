@@ -30,20 +30,21 @@ final class StoreController
         $promotions = Catalog::activePromotions();
         // [key, title, subtitle, link, colour theme, products]
         $sections = [
-            ['gaming', 'Gaming Zone', 'Consoles, controllers, RTX laptops and gear', '/gaming', 'gaming', $rail('gaming')],
-            ['laptop-prices', 'Laptop Deals — Lowest Prices First', 'Everyday, business and student laptops sorted by price', '/category/laptops?sort=price_asc', 'brand', Products::rail(['categories' => $ids('laptops', 'business-laptops', 'chromebooks'), 'priced' => true, 'sort' => 'price_asc'], 14)],
-            ['laptops', 'Featured Computers', 'Business, student and Apple laptops, desktops and mini PCs', '/category/computing', 'sky', $rail('computing')],
-            ['phones', 'Phones & Tablets', 'Samsung, iPhone, Tecno, Infinix, iPad and more', '/category/phones-tablets', 'peach', $rail('phones-tablets')],
-            ['components', 'PC Components & Storage', 'CPUs, graphics cards, SSDs and memory', '/category/components-storage', 'violet', $rail('components-storage')],
+            ['trending', 'Trending Technology', 'The phones, consoles, laptops and wearables everyone is talking about', '/new-arrivals', 'midnight', Products::rail(['categories' => $ids('consoles', 'iphones', 'smartphones', 'macbooks', 'gaming-laptops', 'earbuds-audio', 'smartwatches-wearables', 'vr-headsets', 'action-cameras-drones'), 'priced' => true, 'sort' => 'price_desc'], 14)],
+            ['gaming', 'Gaming Essentials', 'Consoles, controllers, RTX laptops and gear', '/gaming', 'gaming', $rail('gaming')],
+            ['laptop-prices', 'Best Laptop Deals Today', 'Everyday, business and student laptops, lowest price first', '/category/laptops?sort=price_asc', 'brand', Products::rail(['categories' => $ids('laptops', 'business-laptops', 'chromebooks'), 'priced' => true, 'sort' => 'price_asc'], 14)],
+            ['laptops', 'Popular Computers', 'Business, student and Apple laptops, desktops and mini PCs', '/category/computing', 'sky', $rail('computing')],
+            ['phones', 'Smartphones Worth Exploring', 'Samsung, iPhone, Tecno, Infinix, iPad and more', '/category/phones-tablets', 'peach', $rail('phones-tablets')],
+            ['components', 'Build & Upgrade Your PC', 'CPUs, graphics cards, SSDs and memory', '/category/components-storage', 'violet', $rail('components-storage')],
             ['networking', 'Networking & Wi-Fi', 'Routers, mesh, switches and access points', '/category/networking', 'teal', $rail('networking')],
-            ['printers', 'Printers & Office', 'Ink tank and laser printers, scanners and POS', '/category/printers-office', 'sand', $rail('printers-office')],
+            ['printers', 'Printers & Office Essentials', 'Ink tank and laser printers, scanners and POS', '/category/printers-office', 'sand', $rail('printers-office')],
             ['displays', 'Monitors & TVs', 'Office and 4K monitors, smart TVs and projectors', '/category/monitors-displays', 'sky', $rail('monitors-displays')],
             ['security', 'CCTV & Security', 'Cameras, DVRs, NVRs and Wi-Fi cameras', '/category/cctv-security', 'slate', $rail('cctv-security')],
-            ['audio', 'Audio & Video', 'Headphones, speakers, webcams and microphones', '/category/audio-entertainment', 'rose', $rail('audio-entertainment')],
-            ['accessories', 'Computer Accessories', 'Keyboards, mice, bags, hubs, webcams and cables', '/category/accessories-peripherals', 'sand', Products::rail(['categories' => $ids('accessories-peripherals', 'laptop-accessories', 'webcams')], 14)],
-            ['value', 'Great Value Under KSh 10,000', 'Useful tech that does not break the bank', '/shop?max=10000&sort=price_asc', 'warm', Products::rail(['priced' => true, 'pmax' => 10000], 14)],
-            ['power', 'Power & UPS', 'UPS units and portable power stations for outages', '/category/ups-power', 'lime', $rail('ups-power')],
-            ['smart', 'Smart Home', 'Smart speakers, plugs, bulbs and sensors', '/category/smart-home', 'mint', $rail('smart-home')],
+            ['audio', 'Sound & Vision', 'Headphones, speakers, webcams and microphones', '/category/audio-entertainment', 'rose', $rail('audio-entertainment')],
+            ['accessories', 'Accessories You Will Love', 'Keyboards, mice, bags, hubs, webcams and cables', '/category/accessories-peripherals', 'sand', Products::rail(['categories' => $ids('accessories-peripherals', 'laptop-accessories', 'webcams')], 14)],
+            ['value', 'Best Value Under KSh 10,000', 'Useful tech that does not break the bank', '/shop?max=10000&sort=price_asc', 'warm', Products::rail(['priced' => true, 'pmax' => 10000], 14)],
+            ['power', 'Power Through Outages', 'UPS units and portable power stations for outages', '/category/ups-power', 'lime', $rail('ups-power')],
+            ['smart', 'Discover Smart Devices', 'Smart speakers, plugs, bulbs and sensors', '/category/smart-home', 'mint', $rail('smart-home')],
             ['cameras', 'Cameras & Drones', 'Mirrorless, action cameras, drones and gimbals', '/category/cameras-photography', 'peach', $rail('cameras-photography')],
         ];
         View::render('pages/home', [
@@ -53,25 +54,17 @@ final class StoreController
                 'canonical' => '/',
             ],
             'tree' => Catalog::tree(),
-            'slides' => Catalog::heroSlides('hero'),
-            'sideTiles' => Catalog::heroSlides('side', 2),
-            'strips' => Catalog::heroSlides('strip', 4),
+            'heroAds' => \App\Repositories\Banners::hero(),
+            'catAds' => \App\Repositories\Banners::categoryAds(),
+            'productAds' => \App\Repositories\Banners::productAds(),
             'promotions' => $promotions,
             'deals' => $promotions ? Products::rail(['flag' => 'offers'], 12) : [],
             'featured' => Products::rail(['flag' => 'featured'], 14),
             'newArrivals' => Products::rail(['flag' => 'new', 'sort' => 'newest'], 14),
-            'inShop' => $this->inShop(),
             'sections' => array_values(array_filter($sections, fn ($s) => count($s[5]) >= 4)),
             'brands' => array_slice(Products::brands(), 0, 24),
             'recent' => Products::byIdsOrdered(array_slice($_SESSION['recent'] ?? [], 0, 12)),
         ]);
-    }
-
-    /** Products confirmed on AutoCom's own shelves (listing_type = stock). */
-    private function inShop(): array
-    {
-        $ids = array_column(DB::all("SELECT p.id FROM products p WHERE p.listing_type = 'stock' AND " . Products::visibleWhere() . ' ORDER BY p.is_featured DESC, p.created_at DESC LIMIT 12'), 'id');
-        return Products::byIdsOrdered($ids);
     }
 
     public function allCategories(): void
@@ -274,7 +267,7 @@ final class StoreController
         }
         $prods = array_map(fn ($p) => [
             'name' => $p['name'], 'url' => '/product/' . $p['slug'], 'brand' => $p['brand'],
-            'thumb' => $p['thumb'] ? '/' . $p['thumb'] : null, 'price' => $p['price'] !== null ? format_kes($p['price']) : null,
+            'thumb' => $p['thumb'] ? '/' . $p['thumb'] : null, 'price' => ($sp = shown_price($p)) !== null ? format_kes($sp) : null,
             'category' => $p['category_name'],
         ], Products::suggest($q, 7));
         echo json_encode(['products' => $prods, 'categories' => array_slice($cats, 0, 4)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -285,6 +278,16 @@ final class StoreController
         View::render('pages/about', [
             'meta' => ['title' => 'About ' . brand_name(), 'description' => 'About ' . brand_name() . ', our Nakuru shop, opening hours and what we do.', 'canonical' => '/about'],
             'breadcrumbs' => [['Home', '/'], ['About us', null]],
+        ]);
+    }
+
+    /** Who took the photographs used in the site's banners and adverts. */
+    public function credits(): void
+    {
+        View::render('pages/image-credits', [
+            'meta' => ['title' => 'Image credits | ' . brand_name(), 'description' => 'Credits and licences for the photographs used in ' . brand_name() . ' banners.', 'canonical' => '/image-credits'],
+            'credits' => require BASE_PATH . '/app/Banners/credits.php',
+            'breadcrumbs' => [['Home', '/'], ['Image credits', null]],
         ]);
     }
 

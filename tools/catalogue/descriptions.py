@@ -85,5 +85,5 @@ def describe(name, brand, model, sub, short, specs):
         parts.append(f"At a glance — {glance}.")
     if USES.get(sub):
         parts.append(USES[sub])
-    parts.append('When you order, AutoCom calls you to confirm the exact configuration, colour, price and availability before anything is charged. Collect from our Nakuru shop or ask about delivery.')
+    parts.append('When you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online.')
     return '\n\n'.join(parts)

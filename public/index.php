@@ -58,6 +58,7 @@ $r->get('/offers', [StoreController::class, 'offers']);
 $r->get('/product/{slug}', [StoreController::class, 'product']);
 $r->get('/api/suggest', [StoreController::class, 'suggest']);
 $r->get('/about', [StoreController::class, 'about']);
+$r->get('/image-credits', [StoreController::class, 'credits']);
 $r->get('/support', [StoreController::class, 'support']);
 $r->get('/privacy', [StoreController::class, 'privacy']);
 $r->get('/robots.txt', [StoreController::class, 'robots']);

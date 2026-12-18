@@ -99,7 +99,7 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
 
         <?php if ($hasPrices && $facets['price_max']): ?>
         <fieldset class="fbox">
-          <legend>Price (KES)</legend>
+          <legend>Price (KSh)</legend>
           <div class="price-row">
             <label><span class="sr-only">Minimum price</span><input type="number" name="min" min="0" step="100" inputmode="numeric" placeholder="<?= (int) $facets['price_min'] ?>" value="<?= $f['min'] !== null ? (int) $f['min'] : '' ?>"></label>
             <span>–</span>
@@ -152,6 +152,7 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
         <div class="promo-note"><?= icon('bolt', 18) ?> <?php foreach ($promotions as $pr): ?><strong><?= e($pr['title']) ?></strong><?= $pr['ends_at'] ? ' — ends ' . e(date('j M Y', strtotime($pr['ends_at']))) : '' ?> <?php endforeach; ?></div>
       <?php endif; ?>
 
+      <?php if ($path === '/deals' && ($season = \App\Repositories\Banners::season())): ?><?= \App\Core\View::partial('partials/ad', ['b' => $season, 'as' => 'season']) ?><?php endif; ?>
       <?php if ($items): ?>
         <div class="grid-p">
           <?php foreach ($items as $p): ?><?= \App\Core\View::partial('partials/product-card', ['p' => $p, 'wish' => $wish]) ?><?php endforeach; ?>
@@ -165,6 +166,17 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
           <p><a class="btn btn-primary" href="/contact?type=availability">Ask us to source it</a> <a class="btn btn-ghost" href="/categories">Browse categories</a></p>
         </div>
       <?php endif; ?>
+      <?php
+      // Adverts after the results: the matching product advert, then other departments.
+      $adFor = \App\Repositories\Banners::chain($category['slug'] ?? null);
+      $pAd = $adFor ? \App\Repositories\Banners::productAd($adFor) : null;
+      $pAds = $pAd ? [$pAd] : ($adFor ? [] : array_slice(\App\Repositories\Banners::productAds(), 0, 2));
+      ?>
+      <?php if ($pAds): ?><div class="<?= count($pAds) > 1 ? 'ad-prods' : '' ?> ad-after"><?php foreach ($pAds as $x): ?><?= \App\Core\View::partial('partials/ad', ['b' => $x, 'as' => 'product']) ?><?php endforeach; ?></div><?php endif; ?>
+      <section class="ad-cats ad-after" aria-labelledby="more-dept-h">
+        <header class="ad-cats-head"><h2 id="more-dept-h"><?= $category ? 'Explore More Departments' : 'Shop By Department' ?></h2></header>
+        <div class="ad-cats-grid ad-cats-3"><?php foreach (\App\Repositories\Banners::categoryAds($deptSlug ?? null, 6) as $c): ?><?= \App\Core\View::partial('partials/ad', ['b' => $c, 'as' => 'category']) ?><?php endforeach; ?></div>
+      </section>
     </section>
   </div>
 </div>

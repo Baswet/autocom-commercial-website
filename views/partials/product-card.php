@@ -3,12 +3,12 @@
 $img = $p['thumb'] ?? null;
 $icon = $p['category_icon'] ?? 'grid';
 $href = '/product/' . $p['slug'];
+// A previous price only shows when staff set one on AutoCom's own price (a real promotion); no invented discounts.
 $off = (!empty($p['previous_price']) && $p['price'] !== null && (float) $p['previous_price'] > (float) $p['price'])
     ? (int) round(100 - ((float) $p['price'] / (float) $p['previous_price']) * 100) : 0;
 $wished = isset($wish) ? in_array((int) $p['id'], $wish, true) : false;
 $canBuy = $p['availability'] !== 'out_of_stock';
 $shown = shown_price($p);
-$ind = price_is_indicative($p);
 ?>
 <article class="card-p">
   <a class="card-p-media" href="<?= e($href) ?>" tabindex="-1" aria-hidden="true">
@@ -20,7 +20,6 @@ $ind = price_is_indicative($p);
     <span class="card-p-tags">
       <?php if (!empty($p['is_demo']) && !is_prod()): ?><span class="tag tag-demo">Demo</span><?php endif; ?>
       <?php if (!empty($p['is_new'])): ?><span class="tag tag-new">New</span><?php endif; ?>
-      <?php if (($p['listing_type'] ?? 'stock') === 'stock'): ?><span class="tag tag-shop">In shop</span><?php endif; ?>
     </span>
   </a>
   <form class="card-p-wish" method="post" action="/wishlist/toggle" data-wish>
@@ -36,14 +35,9 @@ $ind = price_is_indicative($p);
   <div class="card-p-body">
     <h3 class="card-p-name"><a href="<?= e($href) ?>"><?= e($p['name']) ?></a></h3>
     <p class="card-p-price">
-      <?php if ($shown !== null): ?>
-        <strong><?= e(format_kes($shown)) ?></strong>
-      <?php else: ?>
-        <strong class="por">Price on request</strong>
-      <?php endif; ?>
+      <strong><?= $shown !== null ? e(format_kes($shown)) : '' ?></strong>
     </p>
     <?php if ($off > 0): ?><p class="card-p-was"><s><?= e(format_kes($p['previous_price'])) ?></s> <span class="badge-off">-<?= $off ?>%</span></p><?php endif; ?>
-    <?php if ($ind): ?><p class="card-p-ind" title="Researched Kenyan market price. AutoCom confirms the final price when we call you.">Indicative market price</p><?php endif; ?>
-    <p class="card-p-stock st-<?= e($p['availability']) ?>"><?= e(availability_label($p['availability'])) ?></p>
+    <?php if (in_array($p['availability'], ['in_stock', 'limited', 'out_of_stock'], true)): ?><p class="card-p-stock st-<?= e($p['availability']) ?>"><?= e(availability_label($p['availability'])) ?></p><?php endif; ?>
   </div>
 </article>

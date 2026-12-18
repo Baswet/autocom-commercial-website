@@ -15,7 +15,6 @@ $deptUrl = fn ($d) => $d['slug'] === 'gaming' ? '/gaming' : '/category/' . $d['s
 </div>
 <div class="substrip">
   <div class="wrap substrip-in">
-    <a href="/quote"><?= icon('quote', 14) ?> Business quotations</a>
     <span class="substrip-mid"><a href="/gaming">Gaming</a><a href="/deals">Deals</a><a href="/new-arrivals">New arrivals</a><a href="/warranty">Repairs &amp; warranty</a></span>
     <?php if (biz('address_line')): ?><span class="substrip-loc"><?= icon('pin', 14) ?> <?= e(biz('address_line')) ?><?= biz('city') ? ', ' . e(biz('city')) : '' ?></span><?php endif; ?>
   </div>

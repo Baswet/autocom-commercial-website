@@ -43,7 +43,6 @@ $warranty = $p['warranty'] ?: biz('warranty_policy');
         <div class="pdp-tags">
           <?php if (!empty($p['is_demo']) && !is_prod()): ?><span class="tag tag-demo">Demo item</span><?php endif; ?>
           <?php if ($p['is_new']): ?><span class="tag tag-new">New arrival</span><?php endif; ?>
-          <?php if (!$isCatalogue): ?><span class="tag tag-shop">In our shop</span><?php endif; ?>
           <?php if (!empty($p['item_condition']) && $p['item_condition'] !== 'New'): ?><span class="tag"><?= e($p['item_condition']) ?></span><?php endif; ?>
         </div>
         <h1 class="pdp-title"><?= e($p['name']) ?></h1>
@@ -54,20 +53,10 @@ $warranty = $p['warranty'] ?: biz('warranty_policy');
         </p>
         <hr>
         <div class="pdp-price">
-          <?php if ($p['price'] !== null): ?>
-            <strong><?= e(format_kes($p['price'])) ?></strong>
-            <?php if ($off > 0): ?><s><?= e(format_kes($p['previous_price'])) ?></s> <span class="badge-off badge-inline">-<?= $off ?>%</span><?php endif; ?>
-          <?php else: ?>
-            <?php if ($p['market_price'] !== null): ?>
-              <strong><?= e(format_kes($p['market_price'])) ?></strong>
-              <p class="pdp-ind"><?= icon('alert', 16) ?><span><strong>Indicative market price</strong> — researched from <?= e($p['market_price_source'] ?: 'a Kenyan retailer') ?><?= $p['market_price_date'] ? ' on ' . e(date('j M Y', strtotime($p['market_price_date']))) : '' ?>. Prices vary by configuration; AutoCom confirms its own price and stock when we call you.</span></p>
-            <?php else: ?>
-              <strong class="por">Price on request</strong>
-              <p class="muted small">Add it to your cart and send the order — we call you with today’s price before anything is confirmed.</p>
-            <?php endif; ?>
-          <?php endif; ?>
+          <strong><?= ($sp = shown_price($p)) !== null ? e(format_kes($sp)) : '' ?></strong>
+          <?php if ($off > 0): ?><s><?= e(format_kes($p['previous_price'])) ?></s> <span class="badge-off badge-inline">-<?= $off ?>%</span><?php endif; ?>
         </div>
-        <p class="pdp-stock st-<?= e($p['availability']) ?>"><?= icon($canBuy ? 'check' : 'alert', 16) ?> <?= e(availability_label($p['availability'])) ?><?= $isCatalogue && $canBuy ? ' · stock confirmed when you order' : '' ?></p>
+        <?php if ($canBuy): ?><p class="pdp-stock st-ok"><?= icon('check', 16) ?> <?= $p['availability'] === 'on_request' ? 'Order online · collect in Nakuru or get it delivered' : e(availability_label($p['availability'])) . ' · collect in Nakuru or get it delivered' ?></p><?php else: ?><p class="pdp-stock st-out_of_stock"><?= icon('alert', 16) ?> <?= e(availability_label($p['availability'])) ?></p><?php endif; ?>
         <?php if ($p['short_description']): ?><p class="pdp-short"><?= e($p['short_description']) ?></p><?php endif; ?>
 
         <?php if ($canBuy): ?>
@@ -92,7 +81,6 @@ $warranty = $p['warranty'] ?: biz('warranty_policy');
             <button class="btn btn-ghost wish-btn wish-text" type="submit" aria-pressed="<?= $inWishlist ? 'true' : 'false' ?>"><?= icon('heart', 18) ?> <span><?= $inWishlist ? 'Saved' : 'Save for later' ?></span></button>
           </form>
           <?php if ($wa): ?><a class="btn btn-wa" href="<?= e($wa) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', 18) ?> Order on WhatsApp</a><?php endif; ?>
-          <form method="post" action="/quote/add"><?= csrf_field() ?><input type="hidden" name="product_id" value="<?= (int) $p['id'] ?>"><button class="btn btn-ghost" type="submit"><?= icon('quote', 18) ?> Add to quotation</button></form>
         </div>
       </div>
     </section>
@@ -144,7 +132,7 @@ $warranty = $p['warranty'] ?: biz('warranty_policy');
       <h2>How to order</h2>
       <ol class="steps">
         <li><strong>Add to cart</strong> and send your order — no payment online.</li>
-        <li><strong>We call you</strong> to confirm price, stock and delivery or collection.</li>
+        <li><strong>We call you</strong> to confirm your order and arrange delivery or collection.</li>
         <li><strong>Pay on collection or delivery</strong> once you have checked the item.</li>
       </ol>
     </section>
@@ -154,6 +142,12 @@ $warranty = $p['warranty'] ?: biz('warranty_policy');
   </div>
 
   <?= \App\Core\View::partial('partials/rail', ['title' => 'You may also like', 'items' => $related, 'link' => $p['category_slug'] ? '/category/' . $p['category_slug'] : null, 'theme' => 'plain', 'wish' => $wish]) ?>
+  <?php $chain = \App\Repositories\Banners::chain($p['category_slug'] ?? null); $pAd = \App\Repositories\Banners::productAd($chain);
+  if ($pAd && $pAd['p']['slug'] !== $p['slug']): ?><?= \App\Core\View::partial('partials/ad', ['b' => $pAd, 'as' => 'product']) ?><?php endif; ?>
   <?= \App\Core\View::partial('partials/rail', ['title' => 'More in this department', 'items' => $also, 'link' => null, 'theme' => 'plain', 'wish' => $wish]) ?>
+  <section class="ad-cats" aria-labelledby="pdp-dept-h">
+    <header class="ad-cats-head"><h2 id="pdp-dept-h">Explore More Departments</h2><a class="see-all" href="/categories">All categories <?= icon('arrow-right', 16) ?></a></header>
+    <div class="ad-cats-grid"><?php foreach (\App\Repositories\Banners::categoryAds(end($chain) ?: null, 6) as $c): ?><?= \App\Core\View::partial('partials/ad', ['b' => $c, 'as' => 'category']) ?><?php endforeach; ?></div>
+  </section>
   <?= \App\Core\View::partial('partials/rail', ['title' => 'Recently viewed', 'items' => $recent, 'link' => null, 'theme' => 'plain', 'wish' => $wish]) ?>
 </div>

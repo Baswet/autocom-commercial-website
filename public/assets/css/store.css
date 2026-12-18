@@ -825,3 +825,8 @@ body { background: #f1f1f2; }
   .cat-banner-intro { font-size: .875rem; }
   .cat-banner-img { width: 86px; height: 86px; border-width: 3px; }
 }
+
+/* Premium dark rail (Trending Technology) */
+.rail-midnight { background: radial-gradient(120% 140% at 0% 0%, #1d2b52 0%, #0b1020 55%, #05070f 100%); }
+.rail-midnight .rail-head h2 { color: #fff; } .rail-midnight .rail-head p { color: #b9c4e6; }
+.rail-midnight .see-all { background: linear-gradient(90deg, #f6c453, #f09a3e); color: #1a1205; }

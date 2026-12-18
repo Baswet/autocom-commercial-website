@@ -30,7 +30,7 @@ final class EnquiryController
             $product = Products::findPublic((string) $_GET['product']);
         }
         View::render('pages/contact', [
-            'meta' => ['title' => 'Contact us | ' . brand_name(), 'description' => 'Send ' . brand_name() . ' an enquiry, request a quotation or find our shop.', 'canonical' => '/contact'],
+            'meta' => ['title' => 'Contact us | ' . brand_name(), 'description' => 'Send ' . brand_name() . ' a message or find our shop.', 'canonical' => '/contact'],
             'types' => self::TYPES,
             'product' => $product,
             'mode' => 'contact',

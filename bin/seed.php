@@ -56,7 +56,7 @@ $settings = [
     'why_shop' => ["Visit and test before you buy | See and try laptops, desktops and accessories in person at our Highway Towers shop.\nOne shop for your IT needs | Computers, screens, printers, CCTV, networking, UPS and accessories under one roof.\nSales, service & repair | We sell, repair and maintain computers and set up networks.\nQuick answers on WhatsApp | Send us a product link and we’ll confirm price and availability.", false],
     'about_text' => ["AutoCom (Autocom Systems & Solutions) is a computer and electronics shop on the first floor of Highway Towers in Nakuru.\n\nWe deal in the sale of laptops, desktops, screens and accessories, CCTV and networking equipment, together with computer service, repair, maintenance and networking.", false],
     'seo_home_title' => ['AutoCom Nakuru — Laptops, Computers, CCTV & Accessories at Highway Towers', false],
-    'seo_home_description' => ['Computer shop at Highway Towers, Nakuru: laptops, desktops, screens, printers, CCTV, networking, UPS and accessories. Enquire on WhatsApp or request a quotation.', false],
+    'seo_home_description' => ['Computer shop at Highway Towers, Nakuru: laptops, desktops, screens, printers, CCTV, networking, UPS and accessories. Order online, on WhatsApp or in the shop.', false],
 ];
 foreach ($settings as $k => [$v, $ok]) {
     if (Settings::get($k) === null) {

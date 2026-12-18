@@ -10,7 +10,7 @@ $wa = whatsapp_link('Hello ' . brand_name() . ', I have an enquiry from your web
   <?= \App\Core\View::partial('partials/breadcrumbs', ['breadcrumbs' => $breadcrumbs]) ?>
   <header class="page-head">
     <h1><?= $isW ? 'Warranty claims &amp; repair requests' : 'Contact ' . e(brand_name()) ?></h1>
-    <p class="muted"><?= $isW ? 'Tell us what is wrong with your device. Include the model, when and where you bought it, and your order or receipt reference if you have one. We will call you with the next steps.' : 'Ask about a product, check availability or request a quotation. We’ll reply by phone, WhatsApp or email.' ?></p>
+    <p class="muted"><?= $isW ? 'Tell us what is wrong with your device. Include the model, when and where you bought it, and your order or receipt reference if you have one. We will call you with the next steps.' : 'Ask about a product, an order, delivery or collection. We’ll reply by phone, WhatsApp or email.' ?></p>
   </header>
 
   <div class="contact-layout">

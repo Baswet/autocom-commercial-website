@@ -83,7 +83,7 @@
             html += '<p class="sg-h">Categories</p>' + d.categories.map((c) => `<a role="option" href="${esc(c.url)}"><span class="sg-ph">▦</span><span>${esc(c.name)}<small>${c.count} products</small></span></a>`).join('');
           }
           if (d.products.length) {
-            html += '<p class="sg-h">Products</p>' + d.products.map((p) => `<a role="option" href="${esc(p.url)}">${p.thumb ? `<img src="${esc(p.thumb)}" alt="" width="40" height="40">` : '<span class="sg-ph">•</span>'}<span>${esc(p.name)}<small>${esc(p.price || 'Price on request')}${p.category ? ' · ' + esc(p.category) : ''}</small></span></a>`).join('');
+            html += '<p class="sg-h">Products</p>' + d.products.map((p) => `<a role="option" href="${esc(p.url)}">${p.thumb ? `<img src="${esc(p.thumb)}" alt="" width="40" height="40">` : '<span class="sg-ph">•</span>'}<span>${esc(p.name)}<small>${esc(p.price || '')}${p.price && p.category ? ' · ' : ''}${p.category ? esc(p.category) : ''}</small></span></a>`).join('');
           }
           html += `<a class="sg-all" role="option" href="/shop?q=${encodeURIComponent(q)}">See all results for “${esc(q)}”</a>`;
           box.innerHTML = html;
@@ -115,18 +115,35 @@
     const dots = $$('.car-dots button', car);
     if (slides.length < 2) return;
     let i = 0; let timer;
+    const sliding = car.classList.contains('hero-x');
+    const track = $('.carousel-track', car);
+    const bar = $('.car-progress', car);
     const show = (n) => {
       i = (n + slides.length) % slides.length;
-      slides.forEach((s, k) => { s.hidden = k !== i; });
+      if (sliding) {
+        track.style.transform = `translateX(${-100 * i}%)`;
+        slides.forEach((s, k) => { s.hidden = false; s.inert = k !== i; s.setAttribute('aria-hidden', String(k !== i)); });
+      } else {
+        slides.forEach((s, k) => { s.hidden = k !== i; });
+      }
       dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
     };
-    const play = () => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { clearInterval(timer); timer = setInterval(() => show(i + 1), 6000); } };
+    const runBar = () => { if (bar) { bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); } };
+    const stopBar = () => { if (bar) bar.classList.remove('run'); };
+    const play = () => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { clearInterval(timer); runBar(); timer = setInterval(() => { show(i + 1); runBar(); }, 6000); } };
+    if (sliding) {
+      show(0);
+      let x0 = null;
+      car.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; clearInterval(timer); stopBar(); }, { passive: true });
+      car.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; play(); });
+      car.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { show(i + 1); play(); } if (e.key === 'ArrowLeft') { show(i - 1); play(); } });
+    }
     $('.car-prev', car).addEventListener('click', () => { show(i - 1); play(); });
     $('.car-next', car).addEventListener('click', () => { show(i + 1); play(); });
     dots.forEach((d, k) => d.addEventListener('click', () => { show(k); play(); }));
-    car.addEventListener('mouseenter', () => clearInterval(timer));
+    car.addEventListener('mouseenter', () => { clearInterval(timer); stopBar(); });
     car.addEventListener('mouseleave', play);
-    car.addEventListener('focusin', () => clearInterval(timer));
+    car.addEventListener('focusin', () => { clearInterval(timer); stopBar(); });
     play();
   });
 

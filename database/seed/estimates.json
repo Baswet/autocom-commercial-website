@@ -1,0 +1,1987 @@
+{
+ "huawei-b311-4g-lte-router": {
+  "price": 6500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "huawei-b535-4g-router": {
+  "price": 11500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-archer-mr600-4g-router": {
+  "price": 14500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-m7350-4g-mobile-wi-fi": {
+  "price": 7999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "ajax-starterkit-wireless-alarm-kit": {
+  "price": 42000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hikvision-ds-k1t804amf-access-control-terminal": {
+  "price": 16500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "zkteco-fingerprint-access-control-time-attendance-terminal": {
+  "price": 14500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "zkteco-k40-fingerprint-time-attendance-terminal": {
+  "price": 11999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "zkteco-speedface-v5l-face-recognition-terminal": {
+  "price": 38500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "ubiquiti-unifi-u6-lite-access-point": {
+  "price": 17500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "ubiquiti-unifi-u6-lite-wi-fi-6-access-point": {
+  "price": 17500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-usb-optical-mouse": {
+  "price": 950,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dji-mini-4-pro-drone": {
+  "price": 125000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "gopro-hero12-black-action-camera": {
+  "price": 52000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-inspiron-24-5420-all-in-one-pc": {
+  "price": 115000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-optiplex-3000-micro-desktop": {
+  "price": 62000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-24-cr0000-all-in-one-pc": {
+  "price": 89999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-24-inch-all-in-one-pc-24-cb1000": {
+  "price": 84999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-pro-mini-400-g9-desktop": {
+  "price": 68500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-ideacentre-aio-3-all-in-one-pc": {
+  "price": 82000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-thinkcentre-m70q-gen-4-tiny-pc": {
+  "price": 79999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "raspberry-pi-5-8gb": {
+  "price": 14500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-expertbook-b1-b1502-laptop": {
+  "price": 72000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-latitude-3540-laptop": {
+  "price": 84999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-latitude-7440-laptop": {
+  "price": 165000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-precision-3580-mobile-workstation": {
+  "price": 215000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-elitebook-640-g10-laptop": {
+  "price": 118000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-elitebook-860-g10-laptop": {
+  "price": 158000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-probook-450-g10-laptop": {
+  "price": 92000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-zbook-firefly-14-g10-mobile-workstation": {
+  "price": 210000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-thinkpad-t14-gen-4-laptop": {
+  "price": 149999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-thinkpad-t14s-gen-4-laptop": {
+  "price": 175000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "anker-313-usb-c-to-usb-c-cable-1-8m": {
+  "price": 1200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "anker-341-usb-c-hub-7-in-1": {
+  "price": 4500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-archer-t3u-plus-wi-fi-adapter": {
+  "price": 2800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-ue300-usb-3-0-to-gigabit-ethernet-adapter": {
+  "price": 2200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "ugreen-4k-hdmi-2-0-cable-2m": {
+  "price": 1300,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "ugreen-6-in-1-usb-c-hub": {
+  "price": 4200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "ugreen-displayport-to-hdmi-cable-1-5m": {
+  "price": 1800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "ugreen-usb-c-to-hdmi-adapter": {
+  "price": 2300,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "24-port-cat6-patch-panel": {
+  "price": 3800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "6u-wall-mount-network-cabinet": {
+  "price": 8500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "cat6-utp-network-cable-305m-box": {
+  "price": 14500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "rj45-cat6-connectors-100-pack": {
+  "price": 1500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dahua-hac-hfw1200t-2mp-bullet-camera": {
+  "price": 3200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dahua-ipc-hdw1431s-4mp-ip-dome-camera": {
+  "price": 6800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hikvision-2mp-turbo-hd-bullet-camera-ds-2ce16d0t-irf": {
+  "price": 2800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hikvision-2mp-turbo-hd-dome-camera-ds-2ce56d0t-irpf": {
+  "price": 2700,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hikvision-4mp-ip-bullet-camera-ds-2cd1043g0-i": {
+  "price": 6500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hikvision-colorvu-2mp-bullet-camera-ds-2ce10df3t-f": {
+  "price": 4500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hikvision-ds-2cd1023g0e-i-2mp-ip-bullet-camera": {
+  "price": 5200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hikvision-ds-2cd1043g2-i-4mp-ip-bullet-camera": {
+  "price": 6800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hikvision-ds-2ce76d0t-itpf-2mp-dome-camera": {
+  "price": 2600,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hikvision-turbo-hd-cctv-cameras": {
+  "price": 2800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "acer-chromebook-314": {
+  "price": 38000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-chromebook-11-g9-ee": {
+  "price": 29999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-chromebook-14a": {
+  "price": 36500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-300e-chromebook-2nd-gen": {
+  "price": 27500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-rog-ally-z1-extreme-handheld": {
+  "price": 95000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "microsoft-xbox-series-s-1tb-console": {
+  "price": 62000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "microsoft-xbox-series-s-console-512gb": {
+  "price": 54999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "microsoft-xbox-series-x-console": {
+  "price": 89999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "nintendo-switch-2-console": {
+  "price": 72000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "sony-playstation-5-slim-console-digital-edition": {
+  "price": 72500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "sony-playstation-5-slim-console-disc-edition": {
+  "price": 84999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "valve-steam-deck-oled-512gb": {
+  "price": 92000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "8bitdo-ultimate-wireless-controller": {
+  "price": 7500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "microsoft-xbox-wireless-controller": {
+  "price": 8000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "nintendo-joy-con-pair-l-r": {
+  "price": 12500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "nintendo-switch-pro-controller-standard": {
+  "price": 11000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "seagate-game-drive-for-ps5-2tb": {
+  "price": 14500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "sony-dualsense-edge-wireless-controller": {
+  "price": 29999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "sony-dualsense-wireless-controller": {
+  "price": 9500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "sony-dualsense-wireless-controller-midnight-black": {
+  "price": 9800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-optiplex-7010-small-form-factor-desktop": {
+  "price": 92000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-optiplex-7010-tower-desktop": {
+  "price": 98000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-precision-3660-tower-workstation": {
+  "price": 185000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-elite-tower-800-g9-desktop": {
+  "price": 125000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-elitedesk-800-g3-tower-desktop": {
+  "price": 32000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-prodesk-400-g9-sff-desktop": {
+  "price": 79999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-z2-tower-g9-workstation": {
+  "price": 198000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-thinkcentre-m70s-gen-4-desktop": {
+  "price": 88000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-thinkstation-p360-tower-workstation": {
+  "price": 175000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "nikon-d7500-dslr-body": {
+  "price": 115000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "nikon-z50-mirrorless-camera-with-16-50mm-lens": {
+  "price": 118000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "sony-alpha-7-iv-full-frame-mirrorless-camera": {
+  "price": 295000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "sony-alpha-a6400-mirrorless-camera-body": {
+  "price": 99999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "sony-zv-e10-mirrorless-vlog-camera": {
+  "price": 89000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dahua-xvr1b08-i-8-channel-dvr": {
+  "price": 7800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hikvision-4-camera-2mp-cctv-kit": {
+  "price": 24500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hikvision-4-channel-poe-nvr-ds-7604ni-k1-4p": {
+  "price": 14500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hikvision-8-channel-turbo-hd-dvr-ds-7208hghi-k1": {
+  "price": 8500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hikvision-ds-7104hghi-k1-4-channel-dvr": {
+  "price": 5200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hikvision-ds-7108ni-q1-8p-8-channel-poe-nvr": {
+  "price": 18500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "oraimo-freepods-4-anc-earbuds": {
+  "price": 4500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "kingston-datatraveler-exodia-128gb-flash-drive": {
+  "price": 1500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-t7-1tb-portable-ssd": {
+  "price": 16500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "sandisk-extreme-128gb-microsdxc-card": {
+  "price": 3200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "sandisk-extreme-portable-ssd-1tb": {
+  "price": 17500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "sandisk-ultra-64gb-usb-3-0-flash-drive": {
+  "price": 950,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "sandisk-ultra-flair-64gb-usb-3-0-flash-drive": {
+  "price": 1100,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "seagate-expansion-2tb-portable-hard-drive": {
+  "price": 10500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "wd-my-passport-2tb-portable-hard-drive": {
+  "price": 11500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "wd-my-passport-4tb-portable-hard-drive": {
+  "price": 17999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "nokia-110-4g-2023-feature-phone": {
+  "price": 4200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "cougar-armor-one-gaming-chair": {
+  "price": 32000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-rog-strix-g16ch-gaming-desktop": {
+  "price": 245000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-omen-40l-gaming-desktop": {
+  "price": 265000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-victus-15l-gaming-desktop": {
+  "price": 145000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-legion-tower-5-gaming-desktop": {
+  "price": 210000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-legion-tower-5i-gaming-desktop": {
+  "price": 215000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "corsair-hs55-stereo-gaming-headset": {
+  "price": 7500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hyperx-cloud-stinger-2-gaming-headset": {
+  "price": 6500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "razer-blackshark-v2-x-gaming-headset": {
+  "price": 7200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "sony-pulse-3d-wireless-headset": {
+  "price": 14500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "steelseries-arctis-nova-1-gaming-headset": {
+  "price": 8500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "corsair-k55-rgb-pro-gaming-keyboard": {
+  "price": 7800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "corsair-k70-rgb-pro-mechanical-gaming-keyboard": {
+  "price": 22500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hyperx-alloy-origins-core-tkl-mechanical-gaming-keyboard": {
+  "price": 12500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "logitech-g213-prodigy-rgb-gaming-keyboard": {
+  "price": 7500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "logitech-g413-se-mechanical-gaming-keyboard": {
+  "price": 9500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "razer-blackwidow-v4-mechanical-gaming-keyboard": {
+  "price": 24500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "redragon-k552-kumara-mechanical-gaming-keyboard": {
+  "price": 4800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "steelseries-apex-3-gaming-keyboard": {
+  "price": 9800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-rog-strix-g16-gaming-laptop": {
+  "price": 245000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-tuf-gaming-a15-fa507-gaming-laptop": {
+  "price": 149999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "acer-nitro-v-15-gaming-laptop": {
+  "price": 129999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "alienware-m16-r2-gaming-laptop": {
+  "price": 325000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-g15-5530-gaming-laptop": {
+  "price": 165000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-victus-15-gaming-laptop": {
+  "price": 125000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-loq-15-gaming-laptop": {
+  "price": 139999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-legion-5-gen-9-gaming-laptop": {
+  "price": 225000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "msi-katana-15-gaming-laptop": {
+  "price": 159999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hyperx-pulsefire-haste-2-gaming-mouse": {
+  "price": 6500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "logitech-g-pro-x-superlight-2-wireless-mouse": {
+  "price": 22500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "logitech-g502-x-gaming-mouse": {
+  "price": 9800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "razer-basilisk-v3-gaming-mouse": {
+  "price": 8500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "razer-deathadder-essential-gaming-mouse": {
+  "price": 3800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "razer-deathadder-v3-ergonomic-gaming-mouse": {
+  "price": 11500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "redragon-m711-cobra-gaming-mouse": {
+  "price": 2500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "steelseries-rival-3-gaming-mouse": {
+  "price": 5200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "aoc-24g2sp-24-inch-165hz-ips-gaming-monitor": {
+  "price": 24500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-tuf-gaming-vg249q1a-24-inch-165hz-gaming-monitor": {
+  "price": 26500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "gigabyte-m27q-27-inch-170hz-gaming-monitor": {
+  "price": 42000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lg-ultragear-27gp850-b-27-inch-qhd-nano-ips-gaming-monitor": {
+  "price": 52000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lg-ultragear-27gr75q-27-inch-qhd-monitor": {
+  "price": 39999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "msi-g2412-24-inch-170hz-gaming-monitor": {
+  "price": 22999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-odyssey-g5-27-inch-qhd-gaming-monitor": {
+  "price": 31999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "amd-radeon-rx-7600-8gb-graphics-card": {
+  "price": 45000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-dual-geforce-rtx-4060-oc-8gb-graphics-card": {
+  "price": 52000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-dual-geforce-rtx-4070-super-12gb": {
+  "price": 98000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "gigabyte-geforce-rtx-3050-6gb-graphics-card": {
+  "price": 29999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "nvidia-geforce-rtx-4060-8gb-graphics-card": {
+  "price": 49999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "nvidia-geforce-rtx-4060-ti-8gb-graphics-card": {
+  "price": 62000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "nvidia-geforce-rtx-4070-super-12gb-graphics-card": {
+  "price": 95000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "nvidia-geforce-rtx-5070-12gb-graphics-card": {
+  "price": 110000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "seagate-barracuda-2tb-3-5-inch-hard-drive": {
+  "price": 8500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "seagate-skyhawk-2tb-surveillance-hard-drive": {
+  "price": 9500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "wd-purple-4tb-surveillance-hard-drive": {
+  "price": 15500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apple-airpods-max": {
+  "price": 79999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "brother-tn-2420-black-toner-cartridge": {
+  "price": 9800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "canon-725-black-toner-cartridge": {
+  "price": 8500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "double-a-a4-copy-paper-80gsm-500-sheets": {
+  "price": 850,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "epson-003-ink-bottle-set-black-cyan-magenta-yellow": {
+  "price": 3600,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "epson-103-ecotank-ink-bottle-set-4-colours": {
+  "price": 4200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-912-black-ink-cartridge": {
+  "price": 3500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "crucial-bx500-480gb-2-5-inch-sata-ssd": {
+  "price": 4500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "crucial-p3-plus-1tb-nvme-ssd": {
+  "price": 9500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "kingston-a400-480gb-sata-ssd": {
+  "price": 4200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "kingston-nv2-500gb-nvme-ssd": {
+  "price": 5200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-870-evo-500gb-sata-ssd": {
+  "price": 8500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-990-pro-1tb-nvme-ssd": {
+  "price": 17500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "wd-blue-sn580-1tb-nvme-ssd": {
+  "price": 10500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apple-iphone-15-pro-256gb": {
+  "price": 155000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apple-iphone-15-pro-max-256gb": {
+  "price": 175000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "a4tech-kr-85-wired-keyboard": {
+  "price": 1200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-150-wired-mouse-and-keyboard-combo": {
+  "price": 2200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "logitech-k380-multi-device-bluetooth-keyboard": {
+  "price": 5500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "logitech-mx-keys-s-keyboard": {
+  "price": 17500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "logitech-pebble-mouse-2-m350s": {
+  "price": 3200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-essential-15-6-inch-backpack": {
+  "price": 3500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-wd19s-usb-c-docking-station": {
+  "price": 28500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-65w-smart-ac-adapter-4-5mm": {
+  "price": 3800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-prelude-15-6-inch-backpack": {
+  "price": 3200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-renew-business-15-6-inch-laptop-backpack": {
+  "price": 5500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-usb-c-dock-g5": {
+  "price": 26500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "havit-f2056-laptop-cooling-pad": {
+  "price": 2500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "kensington-laptop-lock-combination": {
+  "price": 3500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-65w-usb-c-laptop-charger": {
+  "price": 4200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-65w-usb-c-laptop-power-adapter": {
+  "price": 4200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "targus-classic-15-6-inch-laptop-backpack": {
+  "price": 4500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "ugreen-foldable-aluminium-laptop-stand": {
+  "price": 3200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-vivobook-15-x1504-laptop": {
+  "price": 62000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-vivobook-16-x1605-laptop": {
+  "price": 74999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-vivobook-go-15-e1504f-laptop": {
+  "price": 45000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-zenbook-14-oled-ux3405-laptop": {
+  "price": 145000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "acer-aspire-3-a315-59-laptop": {
+  "price": 55000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "acer-aspire-5-a515-58-laptop": {
+  "price": 79999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "acer-aspire-lite-al15-laptop": {
+  "price": 52000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "acer-swift-go-14-laptop": {
+  "price": 105000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-inspiron-14-5440-laptop": {
+  "price": 89999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-inspiron-15-3520-laptop": {
+  "price": 62000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-inspiron-15-3530-laptop": {
+  "price": 69999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-inspiron-16-5630-laptop": {
+  "price": 115000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-14-inch-laptop-14-ep0000": {
+  "price": 59999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-15-fd0000-15-6-inch-laptop": {
+  "price": 64999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-240-g9-14-inch-laptop": {
+  "price": 52000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-255-g10-laptop": {
+  "price": 54999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-elitebook-folio-laptop": {
+  "price": 28500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-pavilion-15-eg3000-laptop": {
+  "price": 85000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "huawei-matebook-d-15-laptop": {
+  "price": 72000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-ideapad-1-15alc7-laptop": {
+  "price": 49999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-ideapad-slim-3-15iru8-laptop": {
+  "price": 64999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-ideapad-slim-5-14-laptop": {
+  "price": 92000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-v15-g4-laptop": {
+  "price": 52500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "microsoft-surface-laptop-go-3": {
+  "price": 99999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-galaxy-book4-laptop": {
+  "price": 89999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "sigma-18-50mm-f2-8-dc-dn-lens-sony-e": {
+  "price": 72000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "sony-e-50mm-f-1-8-oss-lens": {
+  "price": 36500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apple-macbook-air-13-inch-m2": {
+  "price": 102499,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apple-macbook-air-13-inch-m3": {
+  "price": 135000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apple-macbook-air-15-inch-m3": {
+  "price": 165000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apple-macbook-pro-14-inch-m3": {
+  "price": 215000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apple-macbook-pro-16-inch-m3-pro": {
+  "price": 365000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apple-imac-24-inch-m3": {
+  "price": 195000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "corsair-vengeance-32gb-2-16gb-ddr5-6000-desktop-ram": {
+  "price": 16500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "corsair-vengeance-32gb-2x16gb-ddr5-5600mhz-ram": {
+  "price": 14999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "crucial-16gb-ddr4-3200-laptop-ram-sodimm": {
+  "price": 5200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "crucial-8gb-ddr4-3200mhz-laptop-ram": {
+  "price": 2800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "kingston-fury-beast-16gb-2-8gb-ddr4-3200-desktop-ram": {
+  "price": 6200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "kingston-fury-beast-16gb-ddr4-3200mhz-ram": {
+  "price": 5800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "kingston-fury-beast-8gb-ddr5-5600mhz-ram": {
+  "price": 4200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-deco-m4-ac1200-mesh-wi-fi-system-3-pack": {
+  "price": 17500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-deco-x20-ax1800-mesh-wi-fi-6-system-2-pack": {
+  "price": 19500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-deco-x20-wi-fi-6-mesh-2-pack": {
+  "price": 19500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tenda-nova-mw6-mesh-wi-fi-3-pack": {
+  "price": 12500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "boya-by-m1-lavalier-microphone": {
+  "price": 1500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "fifine-k669b-usb-microphone": {
+  "price": 5200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "shure-mv7-podcast-microphone": {
+  "price": 42000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "shure-sm58-dynamic-vocal-microphone": {
+  "price": 16500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apple-20w-usb-c-power-adapter": {
+  "price": 3500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apple-usb-c-to-lightning-cable-1m": {
+  "price": 3200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "oraimo-20w-pd-fast-charger": {
+  "price": 1400,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "oraimo-traveler-20000mah-power-bank": {
+  "price": 3200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-25w-super-fast-charger": {
+  "price": 2500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "xiaomi-redmi-20000mah-18w-power-bank": {
+  "price": 3500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-prime-b760m-a-wifi-d4-motherboard": {
+  "price": 21500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-prime-b760m-a-wifi-motherboard": {
+  "price": 22500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "gigabyte-b550m-ds3h-motherboard": {
+  "price": 13500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "gigabyte-b650-gaming-x-ax-motherboard": {
+  "price": 27500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "msi-b550m-pro-vdh-wifi-motherboard": {
+  "price": 15500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "msi-b650-gaming-plus-wifi-motherboard": {
+  "price": 28500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "cisco-cbs110-24t-24-port-gigabit-switch": {
+  "price": 28500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "cisco-catalyst-1000-24t-4g-l-switch": {
+  "price": 85000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "mikrotik-crs326-24g-2s-rm-cloud-router-switch": {
+  "price": 32000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "mikrotik-hex-rb750gr3-router": {
+  "price": 8500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-tl-sg1008d-8-port-gigabit-switch": {
+  "price": 3200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-tl-sg1008p-8-port-poe-switch": {
+  "price": 7500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-tl-sg1016d-16-port-gigabit-switch": {
+  "price": 7800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-tl-sg108-8-port-gigabit-desktop-switch": {
+  "price": 3800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-tl-sg108e-8-port-smart-switch": {
+  "price": 4800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "ubiquiti-unifi-switch-lite-8-poe": {
+  "price": 19500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-300mbps-wireless-n-router": {
+  "price": 2600,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-5-port-10-100mbps-desktop-switch": {
+  "price": 1200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "adobe-acrobat-pro-1-year": {
+  "price": 32000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "microsoft-365-family-1-year-subscription": {
+  "price": 14500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "microsoft-365-personal-1-year-subscription": {
+  "price": 9500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "microsoft-office-home-2024": {
+  "price": 22500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "microsoft-windows-11-home-retail-licence": {
+  "price": 18500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-cpe210-2-4ghz-outdoor-cpe": {
+  "price": 5200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "cooler-master-hyper-212-cpu-cooler": {
+  "price": 5200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "corsair-4000d-airflow-mid-tower-case": {
+  "price": 14500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "deepcool-ak400-cpu-air-cooler": {
+  "price": 4800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lian-li-lancool-216-mid-tower-case": {
+  "price": 15500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "nzxt-h5-flow-mid-tower-case": {
+  "price": 13500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "epson-tm-t20iii-thermal-receipt-printer": {
+  "price": 24500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "xprinter-xp-58iih-thermal-receipt-printer": {
+  "price": 4500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "zebra-ds2208-1d-2d-barcode-scanner": {
+  "price": 18500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "zebra-zd220-desktop-label-printer": {
+  "price": 32000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-zenscreen-mb16acv-15-6-inch-portable-monitor": {
+  "price": 32000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-zenscreen-mb16acv-portable-monitor": {
+  "price": 32000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-thinkvision-m14-14-inch-portable-monitor": {
+  "price": 36500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "ecoflow-110w-portable-solar-panel": {
+  "price": 32000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "ecoflow-delta-2-portable-power-station": {
+  "price": 145000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "ecoflow-river-2-portable-power-station": {
+  "price": 45000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "jackery-explorer-300-plus-portable-power-station": {
+  "price": 52000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "cooler-master-mwe-650-bronze-v2-power-supply": {
+  "price": 9500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "cooler-master-mwe-750-bronze-v2-power-supply": {
+  "price": 11500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "corsair-cv650-650w-power-supply": {
+  "price": 9800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "corsair-rm750e-750w-80-plus-gold-power-supply": {
+  "price": 16500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "brother-hl-l2350dw-wireless-mono-laser-printer": {
+  "price": 29999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "canon-pixma-e414-ink-efficient-printer": {
+  "price": 9500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "canon-pixma-g3411-ink-tank-printer": {
+  "price": 24500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "canon-i-sensys-lbp6030-mono-laser-printer": {
+  "price": 19500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "epson-ecotank-l18050-a3-photo-printer": {
+  "price": 92000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-color-laserjet-pro-m255dw-printer": {
+  "price": 62000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-deskjet-2720e-all-in-one-printer": {
+  "price": 9800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-laserjet-pro-4003dn-printer": {
+  "price": 52000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-laserjet-pro-m404dn-printer": {
+  "price": 48000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-smart-tank-515-wireless-all-in-one-printer": {
+  "price": 27500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "kyocera-ecosys-m2040dn-mono-laser-mfp": {
+  "price": 58000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "amd-ryzen-5-5600-desktop-processor": {
+  "price": 15500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "amd-ryzen-5-7600x-desktop-processor": {
+  "price": 29500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "amd-ryzen-7-7800x3d-desktop-processor": {
+  "price": 62000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "intel-core-i3-12100f-processor": {
+  "price": 11500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "intel-core-i5-13400-processor": {
+  "price": 29500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "intel-core-i5-14400f-desktop-processor": {
+  "price": 27500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "intel-core-i7-14700k-desktop-processor": {
+  "price": 58000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "100-inch-tripod-projector-screen": {
+  "price": 9500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "benq-ms560-svga-projector": {
+  "price": 52000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "benq-mw560-wxga-dlp-projector": {
+  "price": 65000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "xgimi-mogo-2-pro-portable-projector": {
+  "price": 78000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "epson-workforce-ds-530-ii-document-scanner": {
+  "price": 89000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "fujitsu-scansnap-ix1600-document-scanner": {
+  "price": 72000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "bitdefender-total-security-5-devices-1-year": {
+  "price": 6500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "eset-home-security-essential-1-device-1-year": {
+  "price": 3500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "eset-nod32-antivirus-1-device-1-year": {
+  "price": 2800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "kaspersky-standard-3-devices-1-year": {
+  "price": 4500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "norton-360-deluxe-5-devices-1-year": {
+  "price": 7500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-poweredge-r250-rack-server": {
+  "price": 245000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-poweredge-t150-tower-server": {
+  "price": 215000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hpe-proliant-ml30-gen11-tower-server": {
+  "price": 265000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "synology-diskstation-ds224-2-bay-nas": {
+  "price": 58000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "philips-hue-white-and-colour-ambiance-e27-bulb": {
+  "price": 8500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "philips-hue-white-and-colour-ambiance-starter-kit": {
+  "price": 32000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-tapo-l530e-multicolour-smart-bulb": {
+  "price": 2200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "aqara-door-and-window-sensor": {
+  "price": 2800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "aqara-motion-sensor-p1": {
+  "price": 4500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "sonoff-basicr2-wi-fi-smart-switch": {
+  "price": 1200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-tapo-h100-smart-hub-with-t110-contact-sensor": {
+  "price": 5500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "xiaomi-mi-temperature-and-humidity-monitor-2": {
+  "price": 1500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "amazon-echo-show-5-3rd-gen": {
+  "price": 14500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "google-nest-hub-2nd-gen-smart-display": {
+  "price": 15500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "infinix-note-40-256gb": {
+  "price": 29999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-galaxy-a55-5g-256gb": {
+  "price": 54999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-galaxy-s24-256gb": {
+  "price": 115000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-galaxy-z-flip6-256gb": {
+  "price": 145000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-galaxy-watch6-40mm": {
+  "price": 29999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-galaxy-watch7-40mm": {
+  "price": 36500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "xiaomi-redmi-watch-4": {
+  "price": 12500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "vitron-v528-2-1-multimedia-speaker": {
+  "price": 3800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "elgato-facecam-webcam": {
+  "price": 24500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "elgato-hd60-x-capture-card": {
+  "price": 26500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "elgato-stream-deck-mk-2": {
+  "price": 24500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "elgato-stream-deck-neo": {
+  "price": 15500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hyperx-quadcast-s-usb-microphone": {
+  "price": 22500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "razer-kiyo-streaming-webcam": {
+  "price": 12500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "amazon-fire-tv-stick-4k": {
+  "price": 8500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "xiaomi-tv-box-s-2nd-gen-4k-google-tv": {
+  "price": 8999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apc-essential-surgearrest-5-outlet-surge-protector": {
+  "price": 2800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apc-surgearrest-8-way-surge-protector": {
+  "price": 4800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apple-ipad-air-11-inch-m2-128gb": {
+  "price": 95000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-tab-m10-3rd-gen": {
+  "price": 22500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "modio-m129-8-inch-5g-wi-fi-android-tablet-with-keyboard": {
+  "price": 9500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-galaxy-tab-a9-11-inch-64gb": {
+  "price": 27500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-galaxy-tab-s6-lite-2024": {
+  "price": 42000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lg-43-inch-uhd-4k-smart-tv-ur78": {
+  "price": 45000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lg-55-inch-oled-evo-c3-4k-smart-tv": {
+  "price": 185000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-55-inch-crystal-uhd-cu7000-4k-smart-tv": {
+  "price": 68000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-65-inch-crystal-uhd-4k-smart-tv-du7000": {
+  "price": 99999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-p2422h-24-inch-full-hd-ips-monitor": {
+  "price": 26500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-se2225h-22-inch-monitor": {
+  "price": 17500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "dell-ultrasharp-u2723qe-27-inch-4k-usb-c-hub-monitor": {
+  "price": 95000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "hp-m24f-24-inch-full-hd-ips-monitor": {
+  "price": 22500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lg-27up850-w-27-inch-4k-usb-c-monitor": {
+  "price": 62000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "lenovo-thinkvision-e24-30-24-inch-monitor": {
+  "price": 22999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-24-inch-s3-essential-monitor-s33a": {
+  "price": 16500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-27-inch-essential-s3-full-hd-monitor": {
+  "price": 21500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "samsung-27-inch-s36c-curved-monitor": {
+  "price": 22999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "godox-sl60w-led-video-light": {
+  "price": 18500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "manfrotto-compact-action-tripod": {
+  "price": 8500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "neewer-18-inch-ring-light-with-stand": {
+  "price": 7500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apc-back-ups-1200va-bx1200mi-ms": {
+  "price": 24500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apc-back-ups-1200va-bx1200mi": {
+  "price": 24500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apc-back-ups-650va-bx650li-ms": {
+  "price": 11500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apc-easy-ups-3s-1000va-bvx1000li-gr": {
+  "price": 18500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apc-easy-ups-650va-bv650i": {
+  "price": 10500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apc-smart-ups-1500va-smt1500ic": {
+  "price": 95000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "apc-smart-ups-srt-1000va-online-ups": {
+  "price": 125000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "mercury-elite-1000va-pro-ups": {
+  "price": 12500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "mercury-maverick-850-line-interactive-ups": {
+  "price": 8500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "meta-quest-3-512gb-mixed-reality-headset": {
+  "price": 89999,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "meta-quest-3s-128gb-mixed-reality-headset": {
+  "price": 58000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "logitech-brio-4k-webcam": {
+  "price": 28500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "logitech-c920-hd-pro-webcam": {
+  "price": 11500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "logitech-meetup-conference-camera": {
+  "price": 145000,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "ezviz-c6n-wi-fi-camera": {
+  "price": 4200,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "imou-ranger-2-wi-fi-camera": {
+  "price": 4500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "ring-video-doorbell-2nd-gen": {
+  "price": 14500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-tapo-c310-outdoor-wi-fi-camera": {
+  "price": 6500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "asus-rt-ax58u-ax3000-wi-fi-6-router": {
+  "price": 24500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "mikrotik-hap-ax2-wi-fi-6-router": {
+  "price": 14500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "mikrotik-hex-rb750gr3-gigabit-router": {
+  "price": 8500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "mikrotik-hap-ax2-router": {
+  "price": 14500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-archer-ax55-ax3000-wi-fi-6-router": {
+  "price": 12500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tp-link-tl-wr840n-300mbps-wi-fi-router": {
+  "price": 2500,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ },
+ "tenda-ac10-ac1200-gigabit-router": {
+  "price": 4800,
+  "source": "AutoCom estimate (comparable products)",
+  "date": "2026-12-18"
+ }
+}

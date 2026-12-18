@@ -24,13 +24,8 @@
 
   <?= \App\Core\View::partial('partials/rail', ['title' => 'Top gaming picks', 'icon' => 'fire', 'items' => $featured, 'link' => null, 'theme' => 'gaming', 'wish' => $wish]) ?>
 
-  <?php foreach ($strips as $s): ?>
-    <a class="strip slide-gaming" href="<?= e($s['primary_url'] ?: '/gaming') ?>">
-      <?php if ($s['image_path']): ?><img src="/<?= e($s['image_path']) ?>" alt="" width="1200" height="200" loading="lazy"><?php endif; ?>
-      <span class="strip-copy"><strong><?= e($s['headline']) ?></strong><?php if ($s['body']): ?><span><?= e($s['body']) ?></span><?php endif; ?></span>
-      <span class="btn btn-accent btn-sm"><?= e($s['primary_label'] ?: 'Shop now') ?></span>
-    </a>
-  <?php endforeach; ?>
+  <?php if ($gAd = \App\Repositories\Banners::productAd(['gaming', 'consoles'])): ?><?= \App\Core\View::partial('partials/ad', ['b' => $gAd, 'as' => 'product']) ?><?php endif; ?>
+  <?php if (($season = \App\Repositories\Banners::season()) && in_array($season['key'], ['s-christmas', 's-weekend', 's-blackfriday'], true)): ?><?= \App\Core\View::partial('partials/ad', ['b' => $season, 'as' => 'season']) ?><?php endif; ?>
 
   <?php foreach ($rails as [$c, $items]): ?>
     <?= \App\Core\View::partial('partials/rail', ['title' => $c['name'], 'sub' => $c['description'] ?? '', 'items' => $items, 'link' => '/category/' . $c['slug'], 'theme' => 'gaming', 'wish' => $wish]) ?>
@@ -47,7 +42,7 @@
 
   <section class="box gaming-help">
     <h2>Not sure which console or gaming laptop to choose?</h2>
-    <p>Tell us your budget and the games you play — we will suggest a setup and confirm prices and stock before you commit.</p>
+    <p>Tell us your budget and the games you play — we will suggest a setup that fits.</p>
     <p><a class="btn btn-primary" href="/contact?type=product">Ask for advice</a></p>
   </section>
 </div>

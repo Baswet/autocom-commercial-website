@@ -33,3 +33,15 @@ Generic-brand items (cables, tools, racks) are not priced: there is no specific 
 - Admin → Products → edit. Set **Price** to AutoCom's own confirmed price; that always overrides the indicative price.
 - Or edit the "Indicative market price" fields: price, source, link and date.
 - The seed refreshes or withdraws only prices it wrote itself. Once a product is saved in the admin, the seed never changes its price again.
+
+## Update — 18 Dec 2026: every product priced (demonstration prices)
+
+On the owner's instruction every published product now shows a KSh price and no estimate label.
+
+* 145 products keep their researched retailer price (`database/seed/prices.json`, evidence in `PRICE_RESEARCH.csv`).
+* 397 products (389 catalogue + 8 shop items) carry an **AutoCom estimate from comparable products**
+  (`tools/catalogue/estimates.tsv` → `database/seed/estimates.json`). Each is stored with
+  `market_price_source = 'AutoCom estimate (comparable products)'`, visible to staff in the admin only.
+* These are demonstration prices for the frontend stage. They must be confirmed by AutoCom before they are
+  treated as final selling prices. A price saved by staff in the admin is never overwritten by the seed.
+* No previous prices or discounts were created.

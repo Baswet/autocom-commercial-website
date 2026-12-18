@@ -60,7 +60,7 @@ final class Cart
 
     /**
      * Lines with live product data and totals. Products no longer visible are dropped.
-     * @return array{lines:array,subtotal:float,unpriced:int,estimate:float,count:int}  estimate = indicative market value of unpriced lines
+     * @return array{lines:array,subtotal:float,unpriced:int,estimate:float,count:int}  estimate is kept for compatibility (always 0)
      */
     public static function summary(): array
     {
@@ -73,17 +73,15 @@ final class Cart
         $estimate = 0.0;
         foreach ($_SESSION['cart'] as $id => $qty) {
             $p = $items[$id];
-            $line = $p['price'] !== null ? (float) $p['price'] * $qty : null;
+            // The price on the card, product page and cart is the same: AutoCom's price, else the catalogue display price.
+            $unit = shown_price($p);
+            $line = $unit !== null ? $unit * $qty : null;
             if ($line === null) {
                 $unpriced++;
-                if ($p['market_price'] !== null) {
-                    $estimate += (float) $p['market_price'] * $qty;
-                }
             } else {
                 $subtotal += $line;
             }
-            $lines[] = ['p' => $p, 'qty' => $qty, 'line' => $line,
-                'indicative' => $line === null && $p['market_price'] !== null ? (float) $p['market_price'] * $qty : null];
+            $lines[] = ['p' => $p, 'qty' => $qty, 'unit' => $unit, 'line' => $line];
         }
         return ['lines' => $lines, 'subtotal' => $subtotal, 'unpriced' => $unpriced, 'estimate' => $estimate, 'count' => array_sum($_SESSION['cart'])];
     }

@@ -53,7 +53,7 @@ function format_kes(mixed $amount): string
     if ($amount === null || $amount === '') {
         return '';
     }
-    return 'KES ' . number_format((float) $amount, 0, '.', ',');
+    return 'KSh ' . number_format((float) $amount, 0, '.', ',');
 }
 
 function availability_label(string $a): string
@@ -62,7 +62,7 @@ function availability_label(string $a): string
         'in_stock' => 'In stock',
         'limited' => 'Limited stock',
         'out_of_stock' => 'Out of stock',
-        'on_request' => 'Available on request',
+        'on_request' => 'Ready to order',
         'preorder' => 'Available to order',
     ][$a] ?? 'Ask for availability';
 }

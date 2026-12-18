@@ -113,6 +113,14 @@ foreach ($data['products'] as $p) {
 }
 echo "$described descriptions added.\n";
 
+/* ---------- Wording updates to seeded text (only exact seeded sentences; edited text is left alone) ---------- */
+$reworded = DB::exec("UPDATE products SET description = REPLACE(description, ?, ?) WHERE listing_type = 'catalogue' AND description LIKE ?",
+    ['When you order, AutoCom calls you to confirm the exact configuration, colour, price and availability before anything is charged. Collect from our Nakuru shop or ask about delivery.', 'When you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online.', '%confirm the exact configuration, colour, price and availability%']);
+$reworded += DB::exec("UPDATE settings SET setting_value = ? WHERE setting_key = 'seo_home_description' AND setting_value = ?",
+    ['Computer shop at Highway Towers, Nakuru: laptops, desktops, screens, printers, CCTV, networking, UPS and accessories. Order online, on WhatsApp or in the shop.',
+     'Computer shop at Highway Towers, Nakuru: laptops, desktops, screens, printers, CCTV, networking, UPS and accessories. Enquire on WhatsApp or request a quotation.']);
+echo "$reworded seeded texts reworded.\n";
+
 /* ---------- Similar-model photos where no photo of the exact model exists ---------- */
 $repFile = BASE_PATH . '/database/seed/rep_images.json';
 $repped = 0;
@@ -136,30 +144,38 @@ if (is_file($repFile)) {
 }
 echo "$repped similar-model photos set.\n";
 
-/* ---------- Indicative market prices (researched; never overwrites AutoCom's own price) ---------- */
-$pricesFile = BASE_PATH . '/database/seed/prices.json';
+/* ---------- Display prices: researched retailer prices first, then estimates from comparable products ----------
+   Stored in market_price (with source/date for the admin); never overwrites AutoCom's own price or a staff-saved value. */
 $priced = $withdrawn = 0;
-if (is_file($pricesFile)) {
-    $keep = [];
-    foreach (json_decode((string) file_get_contents($pricesFile), true) ?: [] as $slug => $mp) {
-        if (in_array($mp['confidence'] ?? '', ['high', 'medium'], true)) {
-            $keep[] = $slug;
-            // Only fills empty prices or refreshes ones this seed wrote; staff-entered prices are never touched.
-            $priced += DB::exec("UPDATE products SET market_price = ?, market_price_source = ?, market_price_url = ?, market_price_date = ?, market_price_seeded = 1
-                WHERE slug = ? AND listing_type = 'catalogue' AND price IS NULL AND (market_price IS NULL OR market_price_seeded = 1)
-                AND NOT (market_price IS ? AND market_price_url IS ?)",
-                [$mp['price'], $mp['source'], mb_substr((string) $mp['url'], 0, 500), $mp['date'], $slug, $mp['price'], mb_substr((string) $mp['url'], 0, 500)]);
-        }
-    }
-    // A seeded price whose match was rejected on review is withdrawn (the product shows "Price on request").
-    if ($keep) {
-        $ph = implode(',', array_fill(0, count($keep), '?'));
-        $withdrawn = DB::exec("UPDATE products SET market_price = NULL, market_price_source = NULL, market_price_url = NULL, market_price_date = NULL, market_price_seeded = 0
-            WHERE listing_type = 'catalogue' AND market_price_seeded = 1 AND slug NOT IN ($ph)", $keep);
+$priceSets = [];
+foreach (['prices.json', 'estimates.json'] as $f) {
+    if (is_file(BASE_PATH . '/database/seed/' . $f)) {
+        $priceSets[] = json_decode((string) file_get_contents(BASE_PATH . '/database/seed/' . $f), true) ?: [];
     }
 }
-echo "$withdrawn indicative prices withdrawn after review.\n";
-echo "$priced indicative market prices added or refreshed.\n";
+if ($priceSets) {
+    $want = [];
+    foreach ($priceSets as $set) {
+        foreach ($set as $slug => $mp) {
+            if (!isset($want[$slug]) && (!isset($mp['confidence']) || in_array($mp['confidence'], ['high', 'medium'], true)) && $mp['price'] > 0) {
+                $want[$slug] = $mp;
+            }
+        }
+    }
+    foreach ($want as $slug => $mp) {
+        $url = isset($mp['url']) ? mb_substr((string) $mp['url'], 0, 500) : null;
+        $priced += DB::exec("UPDATE products SET market_price = ?, market_price_source = ?, market_price_url = ?, market_price_date = ?, market_price_seeded = 1
+            WHERE slug = ? AND price IS NULL AND (market_price IS NULL OR market_price_seeded = 1)
+            AND NOT (market_price IS ? AND market_price_source IS ?)",
+            [$mp['price'], $mp['source'], $url, $mp['date'], $slug, $mp['price'], $mp['source']]);
+    }
+    // A seeded price whose match was rejected on review (and has no estimate) is withdrawn.
+    $ph = implode(',', array_fill(0, count($want), '?'));
+    $withdrawn = DB::exec("UPDATE products SET market_price = NULL, market_price_source = NULL, market_price_url = NULL, market_price_date = NULL, market_price_seeded = 0
+        WHERE market_price_seeded = 1 AND slug NOT IN ($ph)", array_keys($want));
+}
+echo "$withdrawn seeded prices withdrawn after review.\n";
+echo "$priced display prices added or refreshed.\n";
 
 /* ---------- Category images (only where none is set) ---------- */
 $deptImages = [

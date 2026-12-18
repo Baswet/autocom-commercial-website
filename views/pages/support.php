@@ -16,9 +16,9 @@
     <section class="box" id="ordering">
       <h2>How ordering works</h2>
       <ol class="steps">
-        <li><strong>Choose your items.</strong> Add products to your cart. Items marked “Price on request” can be added too.</li>
+        <li><strong>Choose your items.</strong> Add products to your cart.</li>
         <li><strong>Send your order.</strong> Checkout asks for your name, phone and whether you will collect or want delivery. No card or M-Pesa details are taken online.</li>
-        <li><strong>We call you.</strong> We confirm the price, stock, warranty and timing. Your order is only final once you agree.</li>
+        <li><strong>We call you.</strong> We confirm your order, warranty and collection or delivery time.</li>
         <li><strong>Collect or receive it</strong> and pay as agreed.</li>
       </ol>
       <p class="muted small">Catalogue items show manufacturer specifications. Exact stock, colours and configurations are confirmed when we call you.</p>
@@ -43,7 +43,7 @@
       <h2>Talk to us</h2>
       <?php if (biz('phone')): ?><p><?= icon('phone', 16) ?> <a href="<?= e(tel_link(biz('phone'))) ?>"><?= e(biz('phone')) ?></a><?= biz('phone_secondary') ? ' · <a href="' . e(tel_link(biz('phone_secondary'))) . '">' . e(biz('phone_secondary')) . '</a>' : '' ?></p><?php endif; ?>
       <?php if ($wa): ?><p><a class="btn btn-wa" href="<?= e($wa) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', 18) ?> Chat on WhatsApp</a></p><?php endif; ?>
-      <p><a href="/contact">Send us a message</a> · <a href="/quote">Request a business quotation</a></p>
+      <p><a href="/contact">Send us a message</a></p>
     </section>
   </div>
 </div>

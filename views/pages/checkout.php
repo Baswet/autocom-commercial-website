@@ -57,7 +57,7 @@ $pay = old('payment_method', 'pay_on_collection');
         <div class="field"><label class="check"><input type="checkbox" name="consent" value="1"<?= old('consent') ? ' checked' : '' ?><?= $aria('consent') ?>> I agree that <?= e(brand_name()) ?> may contact me about this order. See the <a href="/privacy">privacy notice</a>.</label><?= $err('consent') ?></div>
         <?php if (biz('order_note')): ?><p class="note"><?= biz_html('order_note') ?></p><?php endif; ?>
         <button class="btn btn-primary btn-lg btn-block" type="submit">Send order request</button>
-        <p class="muted small center">We will call you to confirm the price, stock and timing. Your order is not final until confirmed.</p>
+        <p class="muted small center">We will call you to confirm your order and arrange collection or delivery.</p>
       </section>
     </form>
 
@@ -65,11 +65,10 @@ $pay = old('payment_method', 'pay_on_collection');
       <h2 id="os-h" class="box-h">Order summary</h2>
       <ul class="mini-lines">
         <?php foreach ($cart['lines'] as $l): $p = $l['p']; ?>
-          <li><span class="mini-thumb"><?php if (!empty($p['thumb'])): ?><img src="/<?= e($p['thumb']) ?>" alt="" width="48" height="48"><?php else: ?><?= icon($p['category_icon'] ?? 'grid', 22) ?><?php endif; ?></span><span class="mini-name"><?= e($p['name']) ?> <small>× <?= (int) $l['qty'] ?></small></span><strong><?= $l['line'] !== null ? e(format_kes($l['line'])) : 'To confirm' ?></strong></li>
+          <li><span class="mini-thumb"><?php if (!empty($p['thumb'])): ?><img src="/<?= e($p['thumb']) ?>" alt="" width="48" height="48"><?php else: ?><?= icon($p['category_icon'] ?? 'grid', 22) ?><?php endif; ?></span><span class="mini-name"><?= e($p['name']) ?> <small>× <?= (int) $l['qty'] ?></small></span><strong><?= $l['line'] !== null ? e(format_kes($l['line'])) : '' ?></strong></li>
         <?php endforeach; ?>
       </ul>
       <p class="sum-row"><span>Items subtotal</span><strong><?= e(format_kes($cart['subtotal'])) ?></strong></p>
-      <?php if ($cart['unpriced']): ?><p class="sum-row"><span>Items priced on request</span><strong><?= (int) $cart['unpriced'] ?></strong></p><?php endif; ?>
       <p class="sum-row"><span>Delivery</span><strong data-fee><?= $deliveryFee !== null ? 'Pickup free / delivery ' . e(format_kes($deliveryFee)) : 'Confirmed by phone' ?></strong></p>
       <p class="small"><a href="/cart">Modify cart</a></p>
     </aside>

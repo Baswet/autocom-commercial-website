@@ -198,6 +198,7 @@ final class Products
         $order = match ($f['sort'] ?? 'popular') {
             'newest' => 'p.created_at DESC, p.id DESC',
             'price_asc' => 'COALESCE(p.price, p.market_price) ASC, p.id',
+            'price_desc' => "$hasPhoto, COALESCE(p.price, p.market_price) DESC, p.id",
             default => "$hasPrice, $hasPhoto, p.is_featured DESC, p.created_at DESC, p.id DESC",
         };
         return DB::all(self::selectSql() . " WHERE $w ORDER BY $order LIMIT " . (int) $limit, $params + self::nowParams());

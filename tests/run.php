@@ -113,13 +113,36 @@ try {
     t('Unknown page → 404 with search box', ($r = $c->get('/no-such-page'))['code'] === 404 && str_contains($r['body'], 'type="search"'));
     t('Trailing slash redirects to canonical', $c->get('/shop/')['code'] === 301);
     $home = $c->get('/')['body'];
-    t('Homepage hero headline present', str_contains($home, 'Technology That Moves You Forward.'));
+    t('Homepage hero campaigns present', str_contains($home, 'class="carousel hero-x"') && str_contains($home, 'Discover the Latest Technology') && str_contains($home, 'Power Your Gaming Experience') && substr_count($home, 'class="slide hx') >= 6);
     t('Homepage shows categories', substr_count($home, 'class="circle-l"') >= 8);
     t('Product cards have quick-add button', str_contains($home, 'class="plus-btn"'));
     $ip = $c->get('/product/apple-iphone-15-128gb')['body'];
-    t('Researched price is labelled indicative', str_contains($ip, 'Indicative market price') && str_contains($ip, 'KES'));
+    t('Product price shown in KSh with no estimate label', str_contains($ip, 'KSh ') && !preg_match('/indicative|estimated market|research(ed)? price/i', $ip));
     $lowHigh = $c->get('/category/iphones?sort=price_asc')['body'];
-    t('Price sort uses indicative prices', preg_match_all('/KES ([\d,]+)/', $lowHigh, $mm) >= 2);
+    t('Price sort uses shown prices', preg_match_all('/KSh ([\d,]+)/', $lowHigh, $mm) >= 2);
+    // Storefront wording clean-up: no shelf sections, price disclaimers or price-request wording anywhere customers look.
+    $bad = '/on our shel|our shelves|indicative|estimated market price|research(ed)? price|price on request|available on request|request a (formal )?quot|contact (us )?for pric|enquire for pric|priced on request|to be priced/i';
+    $dirty = [];
+    foreach (['/', '/shop', '/shop?q=laptop', '/deals', '/gaming', '/new-arrivals', '/categories', '/category/laptops', '/category/phones-tablets', '/product/apple-iphone-15-128gb', '/product/hp-elitebook-folio-laptop', '/cart', '/support', '/contact', '/about'] as $u) {
+        if (preg_match($bad, strip_tags($c->get($u)['body']), $m)) $dirty[] = "$u ($m[0])";
+    }
+    t('No shelf/estimate/price-request wording on storefront pages' . ($dirty ? ': ' . implode(', ', $dirty) : ''), !$dirty);
+    $cardsAll = $c->get('/shop?page=1')['body'] . $home;
+    t('Every product card shows a KSh price', substr_count($cardsAll, 'class="card-p-price"') > 10 && !str_contains($cardsAll, '<strong></strong>'));
+    $bp = proc_open(array_merge($phpCmd, ['tests/banner-check.php']), [['pipe', 'r'], ['pipe', 'w'], ['file', $root . '/storage/logs/test-setup.log', 'a']], $bpipes, $root, ['APP_ENV' => 'development'] + $envArr);
+    $bc = json_decode((string) stream_get_contents($bpipes[1]), true) ?: [];
+    proc_close($bp);
+    t('Every published product has a display price', ($bc['unpriced'] ?? 1) === 0);
+    t('Banner library images all exist' . (!empty($bc['missing']) ? ': ' . implode(', ', $bc['missing']) : ''), isset($bc['missing']) && !$bc['missing']);
+    t('Banner library has 6 hero, 7 seasonal, 4 strip, 12 category and 5 product adverts', ($bc['counts'] ?? []) === ['hero' => 6, 'season' => 7, 'strip' => 4, 'category' => 12, 'product' => 5]);
+    t('Category adverts point at real categories', isset($bc['badCat']) && !$bc['badCat']);
+    $adOk = count($bc['ads'] ?? []) === 5;
+    foreach ($bc['ads'] ?? [] as $x) {
+        $adOk = $adOk && str_contains($c->get('/product/' . $x['slug'])['body'], $x['price']);
+    }
+    t('Product advert prices match the product page', $adOk);
+    t('Seasonal banners follow their dates', ($bc['season'] ?? []) === ['s-christmas', 's-valentine', 's-blackfriday', 's-newyear', 's-month-end', 's-weekend', null]);
+    t('Category and search pages carry adverts', str_contains($c->get('/category/laptops')['body'], 'class="ad-prod ') && str_contains($c->get('/shop?q=router')['body'], 'class="ad-cat '));
     t('/offers redirects to /deals', $c->get('/offers')['code'] === 301);
     t('Unique <title> + meta description + canonical', str_contains($home, '<title>') && str_contains($home, 'name="description"') && str_contains($home, 'rel="canonical"'));
     t('Open Graph tags present', str_contains($home, 'property="og:title"') && str_contains($home, 'property="og:image"'));
@@ -141,7 +164,7 @@ try {
     t('Pagination param out of range is clamped', $c->get('/shop?page=999')['code'] === 200);
     $pdp = $c->get('/product/modio-m129-8-inch-5g-wi-fi-android-tablet-with-keyboard')['body'];
     t('Product page shows specs table', str_contains($pdp, 'spec-table') && str_contains($pdp, 'Dual SIM') === false && str_contains($pdp, 'dual SIM'));
-    t('Product page shows Price on request (no invented price)', str_contains($pdp, 'Price on request'));
+    t('Product page shows a KSh price', str_contains($pdp, 'KSh ') && !str_contains($pdp, 'Price on request'));
     t('Product JSON-LD present without offers when no price', str_contains($pdp, '"@type":"Product"') && !str_contains($pdp, '"@type":"Offer"'));
     t('No review/rating structured data anywhere', !str_contains($home . $pdp, 'aggregateRating') && !str_contains($home . $pdp, '"review"'));
     preg_match_all('/href="(https:\/\/wa\.me\/[^"]+)"/', $pdp, $wa);
@@ -156,12 +179,12 @@ try {
     t('Reviews section is an honest empty state (no invented ratings)', str_contains($sw, 'id="reviews"') && str_contains($sw, 'No ratings yet') && !str_contains($sw, 'aggregateRating'));
     t('No placeholder disclaimers shown to customers', !preg_match('/Illustrat(ion|ive) (image|only)|photo to be added|Placeholder image/i', $home . $sw));
     $badCats = [];
-    foreach (\App\Core\DB::all('SELECT slug FROM categories WHERE is_published = 1') as $row) {
-        if (($code = $c->get('/category/' . $row['slug'])['code']) !== 200) {
-            $badCats[] = $row['slug'] . " ($code)";
+    foreach ($bc['cats'] ?? [] as $slug) {
+        if (($code = $c->get('/category/' . $slug)['code']) !== 200) {
+            $badCats[] = $slug . " ($code)";
         }
     }
-    t('Every category page loads (filters cannot crash a listing)', !$badCats, implode(', ', $badCats));
+    t('Every category page loads (filters cannot crash a listing)', !$badCats && count($bc['cats'] ?? []) > 50, implode(', ', $badCats));
     $cat = $c->get('/category/computing')['body'];
     t('Category page has banner with product count', str_contains($cat, 'class="cat-banner') && preg_match('/\d+ products/', $cat));
 
@@ -286,7 +309,7 @@ try {
     $tok = $a->token("/admin/products/$newId/edit");
     $a->post("/admin/products/$newId/edit", ['_csrf' => $tok, 'name' => 'Test Laptop <b>X</b>', 'brand' => 'TestBrand', 'status' => 'published', 'availability' => 'limited', 'price' => '52000', 'category_id' => '']);
     $pub = $c->get('/product/test-laptop-b-x-b');
-    t('Publish + price/stock update visible', $pub['code'] === 200 && str_contains($pub['body'], 'KES 52,000') && str_contains($pub['body'], 'Limited stock'));
+    t('Publish + price/stock update visible', $pub['code'] === 200 && str_contains($pub['body'], 'KSh 52,000') && str_contains($pub['body'], 'Limited stock'));
     t('Product name HTML-escaped', str_contains($pub['body'], 'Test Laptop &lt;b&gt;X&lt;/b&gt;'));
     t('Priced product JSON-LD includes KES offer', str_contains($pub['body'], '"priceCurrency":"KES"') && str_contains($pub['body'], '"price":"52000.00"'));
     $r = $a->post("/admin/products/$newId/edit", ['_csrf' => $a->token("/admin/products/$newId/edit"), 'name' => 'X', 'status' => 'published', 'availability' => 'in_stock', 'price' => '-5']);
