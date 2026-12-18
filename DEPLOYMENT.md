@@ -104,3 +104,14 @@ location ~ \.php$ { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $docum
 - setup.php "Run install" applied 004 and 005; added 286 catalogue products and 248 descriptions; set 501 similar-model photos; added or refreshed 126 indicative prices; withdrew 3 v1 prices rejected on review. No customer data was touched.
 - Rollback: restore the backup zip above over the folder.
 - Still to do by the owner: create the admin in setup.php, then delete `public/setup.php` and remove `SETUP_TOKEN` from `.env`.
+
+## 13. v4 deploy (pricing clean-up + banner library) — 18 Dec 2026
+- Backup taken first: `/home2/germaine/autocom-backups/autocom-2026-12-18-before-v4.zip` (68.8 MB, includes the database and .env; outside the web root).
+- Uploaded the 49 files changed since v3 (`git archive`, no .env), extracted, deleted the archive; then `views/pages/privacy.php`.
+- Setup was already locked (the owner has created the admin), so the database update ran in cPanel Terminal with
+  PHP 8.2: `bin/migrate.php`, `bin/seed.php`, `bin/seed-catalogue.php` (idempotent; only seeded prices and the exact
+  seeded description sentence are changed; staff-saved prices are never touched). No customer data was touched.
+- Live check: sitemap crawl of 640 pages, all 200; every product page shows a KSh price; no shelf, estimate or
+  price-request wording; `/.env` 403, database 404, `/setup.php` 404; no preview banner; no horizontal scroll.
+- Rollback: restore the backup zip above over the folder.
+- Still for the owner: delete `public/setup.php` and remove `SETUP_TOKEN` from `.env` (setup is locked, so it is inert).
