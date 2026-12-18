@@ -84,7 +84,7 @@ final class Facets
                 return [];
             case 'Resolution':
                 foreach (['4K' => '4K UHD', '4.5K' => '4K UHD', 'QHD' => 'QHD', '2560' => 'QHD', 'WQXGA' => 'QHD', 'WUXGA' => 'Full HD+', 'Full HD' => 'Full HD', '1080p' => 'Full HD', 'XGA' => 'XGA', 'HD' => 'HD'] as $needle => $label) {
-                    if (stripos($v, $needle) !== false) {
+                    if (stripos($v, (string) $needle) !== false) { // numeric keys such as '2560' become ints
                         return [$label];
                     }
                 }

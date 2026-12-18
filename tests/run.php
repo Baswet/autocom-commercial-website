@@ -155,6 +155,13 @@ try {
     t('Similar-model photo is captioned honestly', !str_contains($sw, 'assets/types/') || str_contains($sw, 'Photo shows a similar model; you receive the TP-Link TL-SG1016D'));
     t('Reviews section is an honest empty state (no invented ratings)', str_contains($sw, 'id="reviews"') && str_contains($sw, 'No ratings yet') && !str_contains($sw, 'aggregateRating'));
     t('No placeholder disclaimers shown to customers', !preg_match('/Illustrat(ion|ive) (image|only)|photo to be added|Placeholder image/i', $home . $sw));
+    $badCats = [];
+    foreach (\App\Core\DB::all('SELECT slug FROM categories WHERE is_published = 1') as $row) {
+        if (($code = $c->get('/category/' . $row['slug'])['code']) !== 200) {
+            $badCats[] = $row['slug'] . " ($code)";
+        }
+    }
+    t('Every category page loads (filters cannot crash a listing)', !$badCats, implode(', ', $badCats));
     $cat = $c->get('/category/computing')['body'];
     t('Category page has banner with product count', str_contains($cat, 'class="cat-banner') && preg_match('/\d+ products/', $cat));
 
