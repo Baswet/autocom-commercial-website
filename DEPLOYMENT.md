@@ -115,3 +115,12 @@ location ~ \.php$ { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $docum
   price-request wording; `/.env` 403, database 404, `/setup.php` 404; no preview banner; no horizontal scroll.
 - Rollback: restore the backup zip above over the folder.
 - Still for the owner: delete `public/setup.php` and remove `SETUP_TOKEN` from `.env` (setup is locked, so it is inert).
+
+## 14. v5 deploy (storefront experience redesign) — 18 Dec 2026
+- Commits d623ce9 (redesign) and 07c988a (overflow fix). 19 changed files, no schema change, no seed run.
+- Backup first: `/home2/germaine/autocom-backups/autocom-2026-12-18-before-v5.zip` (72.9 MB).
+- Upload via File Manager API, extract, zip removed. `.env`, database and uploads untouched.
+- Live checks: sitemap crawl 640/640 URLs return 200; every product page shows a KSh price and the
+  delivery & returns panel; no estimate/quotation wording, no PHP errors, no sample reviews on live;
+  `/.env` 403, `/setup.php` 404; no horizontal scroll.
+- Newsletter sign-ups are stored as enquiries of type "newsletter" (Admin → Enquiries).
