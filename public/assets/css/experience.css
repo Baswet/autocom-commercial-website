@@ -389,7 +389,7 @@ main { padding-bottom: 0; }
   .value-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split-half, .bw-glass, .edit-copy { padding: var(--s-4); }
 }
-body { overflow-x: clip; }
+html, body { overflow-x: clip; }
 .tile-lg .tile-media { display: flex; align-items: center; justify-content: center; }
 .tile-lg .tile-media img { height: auto; max-height: 380px; width: 100%; }
 .gz-big .tile-lg .tile-media img { max-height: 300px; }
