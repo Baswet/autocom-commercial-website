@@ -679,5 +679,52 @@
   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Logitech_K380_CJK_Keyboard.jpg/1920px-Logitech_K380_CJK_Keyboard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "page": "https://commons.wikimedia.org/wiki/File:Logitech_K380_CJK_Keyboard.jpg",
   "idx": 1
+ },
+ "sony-playstation-5-pro-console": {
+  "src": "commons",
+  "title": "File:PlayStation 5 Pro no disc drive.jpg",
+  "w": 1536,
+  "h": 2160,
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "artist": "BeatEmUps",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/PlayStation_5_Pro_no_disc_drive.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "page": "https://commons.wikimedia.org/wiki/File:PlayStation_5_Pro_no_disc_drive.jpg",
+  "idx": 1
+ },
+ "hp-victus-15-gaming-laptop": {
+  "src": "openverse:wikimedia",
+  "title": "HP Victus 15 gaming laptop side view",
+  "w": 736,
+  "h": 736,
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+  "artist": "Laziz940",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/HP_Victus_15_gaming_laptop_side_view.jpg",
+  "page": "https://commons.wikimedia.org/w/index.php?curid=181396992"
+ },
+ "acer-nitro-v-15-gaming-laptop": {
+  "src": "commons",
+  "title": "File:Acer Nitro 2026-08-15 gaming laptop.jpg",
+  "w": 3503,
+  "h": 2078,
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "artist": "P1898",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Acer_Nitro_2026-08-15_gaming_laptop.jpg/1920px-Acer_Nitro_2026-08-15_gaming_laptop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Acer_Nitro_2026-08-15_gaming_laptop.jpg",
+  "idx": 1
+ },
+ "seagate-barracuda-2tb-3-5-inch-hard-drive": {
+  "src": "commons",
+  "title": "File:Seagate BarraCuda Compute 2TB 3.5-inch SATA HDD - top view.jpg",
+  "w": 2875,
+  "h": 2875,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "ITEagle Europe - Sebastiaan Broekhoven",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Seagate_BarraCuda_Compute_2TB_3.5-inch_SATA_HDD_-_top_view.jpg/1920px-Seagate_BarraCuda_Compute_2TB_3.5-inch_SATA_HDD_-_top_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Seagate_BarraCuda_Compute_2TB_3.5-inch_SATA_HDD_-_top_view.jpg",
+  "idx": 1
  }
 }

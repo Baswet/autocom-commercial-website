@@ -1004,7 +1004,13 @@
    "keywords": "ps5 pro playstation",
    "featured": 1,
    "new": 1,
-   "image": null,
+   "image": {
+    "file": "assets/images/catalogue/sony-playstation-5-pro-console.jpg",
+    "credit": "BeatEmUps / CC BY 3.0 via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:PlayStation_5_Pro_no_disc_drive.jpg",
+    "license": "CC BY 3.0",
+    "title": "File:PlayStation 5 Pro no disc drive.jpg"
+   },
    "description": "The most powerful PlayStation, with upgraded GPU, PSSR upscaling and 2TB SSD.\n\nAt a glance — platform: PlayStation 5; storage: 2TB SSD; disc drive: none (add-on drive available); video: up to 4K, ray tracing, PlayStation Spectral Super Resolution.\n\nGreat for home entertainment: play the latest games with family and friends, stream films and enjoy online multiplayer.\n\nWhen you order, AutoCom calls you to confirm the exact configuration, colour, price and availability before anything is charged. Collect from our Nakuru shop or ask about delivery."
   },
   {
@@ -1778,7 +1784,13 @@
    "keywords": "iphone 16 apple",
    "featured": 1,
    "new": 1,
-   "image": null,
+   "image": {
+    "file": "assets/images/catalogue/apple-iphone-16-128gb.jpg",
+    "credit": "Padgriffin / CC BY 4.0 via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/w/index.php?curid=171390877",
+    "license": "CC BY 4.0",
+    "title": "IPhone 16 Ultramarine Rear"
+   },
    "description": "iPhone 16 with A18 chip, Camera Control and a 48MP Fusion camera.\n\nAt a glance — display: 6.1-inch Super Retina XDR; chip: A18; storage: 128GB; main camera: 48MP Fusion.\n\nApple's iPhone experience with iOS updates, excellent cameras and seamless use with other Apple devices.\n\nWhen you order, AutoCom calls you to confirm the exact configuration, colour, price and availability before anything is charged. Collect from our Nakuru shop or ask about delivery."
   },
   {
@@ -2340,7 +2352,13 @@
    "keywords": "seagate barracuda hdd 2tb",
    "featured": 0,
    "new": 0,
-   "image": null,
+   "image": {
+    "file": "assets/images/catalogue/seagate-barracuda-2tb-3-5-inch-hard-drive.jpg",
+    "credit": "ITEagle Europe - Sebastiaan Broekhoven / CC BY-SA 4.0 via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Seagate_BarraCuda_Compute_2TB_3.5-inch_SATA_HDD_-_top_view.jpg",
+    "license": "CC BY-SA 4.0",
+    "title": "File:Seagate BarraCuda Compute 2TB 3.5-inch SATA HDD - top view.jpg"
+   },
    "description": "2TB desktop hard drive for storage and backups.\n\nAt a glance — capacity: 2TB; form factor: 3.5-inch; interface: SATA 6Gb/s; speed: 7200 RPM.\n\nLarge-capacity storage for files, backups, media libraries and CCTV recording.\n\nWhen you order, AutoCom calls you to confirm the exact configuration, colour, price and availability before anything is charged. Collect from our Nakuru shop or ask about delivery."
   },
   {

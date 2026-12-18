@@ -13799,5 +13799,145 @@
     "page": "https://www.flickr.com/photos/16105436@N00/15544847020"
    }
   ]
+ },
+ "hp-15-fd0000-15-6-inch-laptop": {
+  "query": "HP 15-fd0000",
+  "c": []
+ },
+ "hp-255-g10-laptop": {
+  "query": "HP 255 G10",
+  "c": []
+ },
+ "hp-pavilion-15-eg3000-laptop": {
+  "query": "HP Pavilion 15-eg3000",
+  "c": []
+ },
+ "hp-envy-x360-14-2-in-1-laptop": {
+  "query": "HP Envy x360 14",
+  "c": []
+ },
+ "dell-inspiron-15-3530-laptop": {
+  "query": "Dell Inspiron 15 3530",
+  "c": []
+ },
+ "dell-inspiron-14-5440-laptop": {
+  "query": "Dell Inspiron 14 5440",
+  "c": []
+ },
+ "dell-vostro-3520-laptop": {
+  "query": "Dell Vostro 3520",
+  "c": []
+ },
+ "lenovo-ideapad-slim-3-15iru8-laptop": {
+  "query": "Lenovo IdeaPad Slim 3 15IRU8",
+  "c": []
+ },
+ "lenovo-ideapad-slim-5-14-laptop": {
+  "query": "Lenovo IdeaPad Slim 5 14",
+  "c": []
+ },
+ "lenovo-v15-g4-laptop": {
+  "query": "Lenovo V15 G4",
+  "c": []
+ },
+ "asus-vivobook-go-15-e1504f-laptop": {
+  "query": "ASUS Vivobook Go 15 E1504F",
+  "c": []
+ },
+ "asus-zenbook-14-oled-ux3405-laptop": {
+  "query": "ASUS Zenbook 14 OLED UX3405",
+  "c": []
+ },
+ "acer-aspire-lite-al15-laptop": {
+  "query": "Acer Aspire Lite AL15",
+  "c": []
+ },
+ "acer-swift-go-14-laptop": {
+  "query": "Acer Swift Go 14",
+  "c": []
+ },
+ "huawei-matebook-d-15-laptop": {
+  "query": "Huawei MateBook D 15",
+  "c": []
+ },
+ "samsung-galaxy-book4-laptop": {
+  "query": "Samsung Galaxy Book4",
+  "c": []
+ },
+ "hp-probook-440-g10-laptop": {
+  "query": "HP ProBook 440 G10",
+  "c": []
+ },
+ "hp-elitebook-640-g10-laptop": {
+  "query": "HP EliteBook 640 G10",
+  "c": []
+ },
+ "hp-elitebook-860-g10-laptop": {
+  "query": "HP EliteBook 860 G10",
+  "c": []
+ },
+ "dell-latitude-3540-laptop": {
+  "query": "Dell Latitude 3540",
+  "c": []
+ },
+ "dell-latitude-7440-laptop": {
+  "query": "Dell Latitude 7440",
+  "c": []
+ },
+ "lenovo-thinkpad-l14-gen-4-laptop": {
+  "query": "Lenovo ThinkPad L14 Gen 4",
+  "c": []
+ },
+ "lenovo-thinkpad-x1-carbon-gen-11-laptop": {
+  "query": "Lenovo ThinkPad X1 Carbon Gen 11",
+  "c": []
+ },
+ "lenovo-thinkbook-15-g4-laptop": {
+  "query": "Lenovo ThinkBook 15 G4",
+  "c": []
+ },
+ "asus-expertbook-b1-b1502-laptop": {
+  "query": "ASUS ExpertBook B1502",
+  "c": []
+ },
+ "apple-macbook-air-13-inch-m3": {
+  "query": "Apple MacBook Air 13 M3",
+  "c": []
+ },
+ "apple-macbook-air-15-inch-m3": {
+  "query": "Apple MacBook Air 15 M3",
+  "c": []
+ },
+ "apple-macbook-pro-16-inch-m3-pro": {
+  "query": "Apple MacBook Pro 16 M3 Pro",
+  "c": []
+ },
+ "acer-chromebook-314": {
+  "query": "Acer Chromebook 314",
+  "c": []
+ },
+ "hp-chromebook-14a": {
+  "query": "HP Chromebook 14a",
+  "c": []
+ },
+ "hp-pro-tower-290-g9-desktop": {
+  "query": "HP Pro Tower 290 G9",
+  "c": []
+ },
+ "hp-elite-tower-800-g9-desktop": {
+  "query": "HP Elite Tower 800 G9",
+  "c": []
+ },
+ "dell-optiplex-7010-tower-desktop": {
+  "query": "Dell OptiPlex 7010 Tower",
+  "c": []
+ },
+ "lenovo-thinkcentre-m70s-gen-4-desktop": {
+  "query": "Lenovo ThinkCentre M70s Gen 4",
+  "c": []
+ },
+ "dell-precision-3660-tower-workstation": {
+  "query": "Dell Precision 3660",
+  "c": []
  }
 }

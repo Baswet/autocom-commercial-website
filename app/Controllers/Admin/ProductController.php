@@ -155,6 +155,7 @@ final class ProductController
             'market_price' => $c['market_price'] !== null ? round((float) $c['market_price'], 2) : null,
             'market_price_source' => $c['market_price_source'], 'market_price_url' => $c['market_price_url'],
             'market_price_date' => $c['market_price_date'] ?: ($c['market_price'] !== null ? date('Y-m-d') : null),
+            'market_price_seeded' => 0, // saved by staff: the research seed must not change it again
             'availability' => $c['availability'], 'is_featured' => !empty($_POST['is_featured']) ? 1 : 0,
             'is_new' => !empty($_POST['is_new']) ? 1 : 0, 'warranty' => $c['warranty'], 'status' => $c['status'],
             'source_notes' => $c['source_notes'], 'seo_title' => $c['seo_title'], 'seo_description' => $c['seo_description'],

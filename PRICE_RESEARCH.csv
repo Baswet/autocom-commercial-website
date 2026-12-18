@@ -1,280 +1,665 @@
-Product,Model,Researched price (KES),Source,Source URL,Source listing name,Research date,Confidence,Used on site / review note
-HP 250 G9 15.6-inch Laptop,250 G9,,,,,2026-12-17,not found,
-Dell Inspiron 15 3520 Laptop,Inspiron 15 3520,,,,,2026-12-17,not found,
-Lenovo IdeaPad 1 15ALC7 Laptop,IdeaPad 1 15ALC7,,,,,2026-12-17,not found,
-ASUS Vivobook 15 X1504 Laptop,Vivobook 15 X1504,,,,,2026-12-17,not found,
-Acer Aspire 3 A315-59 Laptop,Aspire 3 A315-59,,,,,2026-12-17,not found,
-Microsoft Surface Laptop Go 3,Surface Laptop Go 3,,,,,2026-12-17,not found,
-HP EliteBook 840 G10 Laptop,EliteBook 840 G10,,,,,2026-12-17,not found,
-HP ProBook 450 G10 Laptop,ProBook 450 G10,132000,Elix Computers,https://www.elixcomputers.co.ke/product/hp-probook-450-g10-intel-core-i7-1355u-16gb-ddr4-3200-512gb-pcie-nvme-m-2-ssd/,"HP ProBook 450 G10, Intel Core i7 1355U, 16GB DDR4 3200, 512GB PCIe NVMe M.2 SSD",2026-12-17,rejected,Rejected on review: top (i7/16GB) configuration only
-Dell Latitude 5440 Laptop,Latitude 5440,,,,,2026-12-17,not found,
-Lenovo ThinkPad E14 Gen 5 Laptop,ThinkPad E14 Gen 5,,,,,2026-12-17,not found,
-Lenovo ThinkPad T14 Gen 4 Laptop,ThinkPad T14 Gen 4,,,,,2026-12-17,not found,
-Apple MacBook Air 13-inch (M2),MacBook Air M2,102499,Gadgets Leo,https://gadgetsleo.com/product/macbook-air-m2-13-inch/,MacBook Air M2 13 Inch,2026-12-17,medium,Shown as indicative price
-Apple MacBook Pro 14-inch (M3),MacBook Pro 14 M3,,,,,2026-12-17,not found,
-Apple Mac mini (M2),Mac mini M2,84000,Phone Place Kenya,https://www.phoneplacekenya.com/product/mac-mini-m2-chip/,Mac Mini M2 Chip,2026-12-17,medium,Shown as indicative price
-Apple iMac 24-inch (M3),iMac 24 M3,,,,,2026-12-17,not found,
-HP Chromebook 11 G9 EE,Chromebook 11 G9 EE,,,,,2026-12-17,not found,
-Lenovo 300e Chromebook 2nd Gen,300e Chromebook Gen 2,,,,,2026-12-17,not found,
-Dell OptiPlex 7010 Small Form Factor Desktop,OptiPlex 7010 SFF,,,,,2026-12-17,not found,
-HP ProDesk 400 G9 SFF Desktop,ProDesk 400 G9 SFF,,,,,2026-12-17,not found,
-HP Z2 Tower G9 Workstation,Z2 Tower G9,,,,,2026-12-17,not found,
-Lenovo ThinkCentre M70q Gen 4 Tiny PC,ThinkCentre M70q Gen 4,,,,,2026-12-17,not found,
-Raspberry Pi 5 (8GB),Raspberry Pi 5 8GB,,,,,2026-12-17,not found,
-Dell PowerEdge T150 Tower Server,PowerEdge T150,,,,,2026-12-17,not found,
-Synology DiskStation DS224+ 2-Bay NAS,DS224+,,,,,2026-12-17,not found,
-Dell WD19S USB-C Docking Station,WD19S,,,,,2026-12-17,not found,
-Lenovo 65W USB-C Laptop Power Adapter,65W USB-C,,,,,2026-12-17,not found,
-HP Renew Business 15.6-inch Laptop Backpack,Renew Business,,,,,2026-12-17,not found,
-UGREEN Foldable Aluminium Laptop Stand,Laptop Stand,,,,,2026-12-17,not found,
-Sony PlayStation 5 Slim Console (Disc Edition),PS5 Slim Disc,135000,Phone Place Kenya,https://www.phoneplacekenya.com/product/ps5-slim-standard/,PS5 Slim Disc 1TB,2026-12-17,rejected,Rejected on review: listing price looks like a bundle; not verified
-Sony PlayStation 5 Slim Console (Digital Edition),PS5 Slim Digital,111000,Phone Place Kenya,https://www.phoneplacekenya.com/product/ps5-slim-standard-edition-30th-anniversary-edition/,PS5 Slim Digital Edition 30th Anniversary  ,2026-12-17,rejected,Rejected on review: special 30th Anniversary edition
-Sony PlayStation 5 Pro Console,PS5 Pro,,,,,2026-12-17,not found,
-Microsoft Xbox Series X Console,Xbox Series X,135000,Phone Place Kenya,https://www.phoneplacekenya.com/product/xbox-series-x/,Xbox Series X,2026-12-17,rejected,"Rejected on review: matched a game, not the console"
-Microsoft Xbox Series X Console,Xbox Series X,8500,Gadgets Leo,https://gadgetsleo.com/product/ea-sports-fc-27-xbox-series-x/,EA SPORTS FC 27 Xbox Series X,2026-12-17,rejected,"Rejected on review: matched a game, not the console"
-Microsoft Xbox Series S Console (512GB),Xbox Series S 512GB,,,,,2026-12-17,not found,
-Nintendo Switch 2 Console,Switch 2,6500,Phone Place Kenya,https://www.phoneplacekenya.com/product/nintendo-switch-2-two-point-museum/,Nintendo Switch 2 Two Point Museum,2026-12-17,rejected,"Rejected on review: matched a game, not the console"
-Nintendo Switch 2 Console,Switch 2,7950,Gadgets Leo,https://gadgetsleo.com/product/ea-sports-fc27-nintendo-switch-2/,EA Sports FC27 Nintendo Switch 2,2026-12-17,rejected,"Rejected on review: matched a game, not the console"
-Nintendo Switch OLED Model,Switch OLED,46950,Gadgets Leo,https://gadgetsleo.com/product/nintendo-switch-oled-model/,Nintendo Switch OLED Model,2026-12-17,medium,Shown as indicative price
-Sony DualSense Wireless Controller,DualSense,,,,,2026-12-17,not found,
-Sony DualSense Edge Wireless Controller,DualSense Edge,7500,Phone Place Kenya,https://www.phoneplacekenya.com/product/ps5-dualsense-edge-stick-module/,PS5 DualSense Edge Stick Module,2026-12-17,rejected,Rejected on review: matched a spare stick module
-Sony DualSense Edge Wireless Controller,DualSense Edge,28450,Gadgets Leo,https://gadgetsleo.com/product/playstation-5-dualsense-edge-wireless-controller/,PlayStation 5 DualSense Edge Wireless Controller,2026-12-17,rejected,Rejected on review: matched a spare stick module
-Microsoft Xbox Wireless Controller,Xbox Wireless Controller,9300,Phone Place Kenya,https://www.phoneplacekenya.com/product/xbox-wireless-controller/,Xbox Wireless Controller,2026-12-17,high,Shown as indicative price
-Microsoft Xbox Wireless Controller,Xbox Wireless Controller,8000,Gadgets Leo,https://gadgetsleo.com/product/xbox-wireless-controller/,Xbox Wireless Controller,2026-12-17,high,Shown as indicative price
-Nintendo Switch Pro Controller,Switch Pro Controller,11000,Phone Place Kenya,https://www.phoneplacekenya.com/product/nintendo-switch-pro-controller/,Nintendo Switch Pro Controller,2026-12-17,medium,Shown as indicative price
-Sony PlayStation Portal Remote Player,PlayStation Portal,36500,Phone Place Kenya,https://www.phoneplacekenya.com/product/playstation-portal-remote/,PlayStation Portal Remote,2026-12-17,high,Shown as indicative price
-Sony PlayStation Portal Remote Player,PlayStation Portal,32000,Gadgets Leo,https://gadgetsleo.com/product/sony-playstation-portal-remote-player/,Sony PlayStation Portal Remote Player,2026-12-17,high,Shown as indicative price
-Meta Quest 3 512GB Mixed Reality Headset,Quest 3 512GB,,,,,2026-12-17,not found,
-Meta Quest 3S 128GB Mixed Reality Headset,Quest 3S 128GB,,,,,2026-12-17,not found,
-ASUS TUF Gaming A15 (FA507) Gaming Laptop,TUF Gaming A15 FA507,,,,,2026-12-17,not found,
-Lenovo Legion 5 Gen 9 Gaming Laptop,Legion 5 16IRX9,,,,,2026-12-17,not found,
-MSI Katana 15 Gaming Laptop,Katana 15 B13V,,,,,2026-12-17,not found,
-Acer Nitro V 15 Gaming Laptop,Nitro V 15 ANV15-51,,,,,2026-12-17,not found,
-HP Victus 15 Gaming Laptop,Victus 15-fa1,,,,,2026-12-17,not found,
-Alienware m16 R2 Gaming Laptop,m16 R2,,,,,2026-12-17,not found,
-Lenovo Legion Tower 5i Gaming Desktop,Legion Tower 5i Gen 8,,,,,2026-12-17,not found,
-HP OMEN 40L Gaming Desktop,OMEN 40L,,,,,2026-12-17,not found,
-Samsung Odyssey G5 27-inch QHD 165Hz Curved Gaming Monitor,LS27CG552,,,,,2026-12-17,not found,
-LG UltraGear 27GP850-B 27-inch QHD Nano IPS Gaming Monitor,27GP850-B,,,,,2026-12-17,not found,
-ASUS TUF Gaming VG249Q1A 24-inch 165Hz Gaming Monitor,VG249Q1A,,,,,2026-12-17,not found,
-AOC 24G2SP 24-inch 165Hz IPS Gaming Monitor,24G2SP,,,,,2026-12-17,not found,
-HyperX Alloy Origins Core TKL Mechanical Gaming Keyboard,Alloy Origins Core,,,,,2026-12-17,not found,
-Logitech G413 SE Mechanical Gaming Keyboard,G413 SE,,,,,2026-12-17,not found,
-Razer BlackWidow V4 Mechanical Gaming Keyboard,BlackWidow V4,,,,,2026-12-17,not found,
-Redragon K552 Kumara Mechanical Gaming Keyboard,K552 Kumara,,,,,2026-12-17,not found,
-Corsair K70 RGB PRO Mechanical Gaming Keyboard,K70 RGB PRO,,,,,2026-12-17,not found,
-Logitech G502 HERO Gaming Mouse,G502 HERO,,,,,2026-12-17,not found,
-Logitech G305 LIGHTSPEED Wireless Gaming Mouse,G305,,,,,2026-12-17,not found,
-Razer DeathAdder V3 Ergonomic Gaming Mouse,DeathAdder V3,,,,,2026-12-17,not found,
-SteelSeries Rival 3 Gaming Mouse,Rival 3,,,,,2026-12-17,not found,
-Redragon M711 Cobra Gaming Mouse,M711 Cobra,,,,,2026-12-17,not found,
-HyperX Cloud II Gaming Headset,Cloud II,13000,Phone Place Kenya,https://www.phoneplacekenya.com/product/hyperx-cloud-ii-gaming-headset/,HyperX Cloud II Gaming Headset,2026-12-17,medium,Shown as indicative price
-Logitech G435 LIGHTSPEED Wireless Gaming Headset,G435,13000,Gadgets Leo,https://gadgetsleo.com/product/logitech-g435-gaming-headset/,Logitech G435 Gaming Headset,2026-12-17,medium,Shown as indicative price
-SteelSeries Arctis Nova 1 Gaming Headset,Arctis Nova 1,,,,,2026-12-17,not found,
-Razer BlackShark V2 X Gaming Headset,BlackShark V2 X,,,,,2026-12-17,not found,
-Sony PULSE 3D Wireless Headset,PULSE 3D,13000,Phone Place Kenya,https://www.phoneplacekenya.com/product/pulse-3d-wireless-headset/,Pulse 3D Wireless Headset,2026-12-17,high,Shown as indicative price
-Sony PULSE 3D Wireless Headset,PULSE 3D,14000,Gadgets Leo,https://gadgetsleo.com/product/playstation-5-pulse-3d-wireless-headset/,PlayStation 5 Pulse 3D Wireless Headset,2026-12-17,high,Shown as indicative price
-Cougar Armor One Gaming Chair,Armor One,,,,,2026-12-17,not found,
-Elgato HD60 X Capture Card,HD60 X,,,,,2026-12-17,not found,
-Elgato Stream Deck MK.2,Stream Deck MK.2,,,,,2026-12-17,not found,
-HyperX QuadCast S USB Microphone,QuadCast S,,,,,2026-12-17,not found,
-Samsung Galaxy A15 (128GB),Galaxy A15,22000,Phone Place Kenya,https://www.phoneplacekenya.com/product/samsung-galaxy-a15-4g/,Samsung Galaxy A15 4G,2026-12-17,high,Shown as indicative price
-Samsung Galaxy A15 (128GB),Galaxy A15,18500,Gadgets Leo,https://gadgetsleo.com/product/samsung-galaxy-a15/,Samsung Galaxy A15,2026-12-17,high,Shown as indicative price
-Samsung Galaxy A55 5G (256GB),Galaxy A55 5G,38500,Phone Place Kenya,https://www.phoneplacekenya.com/product/samsung-galaxy-a55-5g/,Samsung Galaxy A55 5G,2026-12-17,rejected,Rejected on review: storage not stated in listing
-Samsung Galaxy S24 Ultra (256GB),Galaxy S24 Ultra,127000,Phone Place Kenya,https://www.phoneplacekenya.com/product/samsung-galaxy-s24-ultra/,Samsung Galaxy S24 Ultra,2026-12-17,medium,Shown as indicative price
-Samsung Galaxy S24 (256GB),Galaxy S24,,,,,2026-12-17,not found,
-Tecno Spark 20 (128GB),Spark 20,16500,Phone Place Kenya,https://www.phoneplacekenya.com/product/tecno-spark-20/,Tecno Spark 20,2026-12-17,medium,Shown as indicative price
-Infinix Hot 40i (128GB),Hot 40i,12700,Phone Place Kenya,https://www.phoneplacekenya.com/product/infinix-hot-40i-2/,Infinix Hot 40i,2026-12-17,medium,Shown as indicative price
-Xiaomi Redmi Note 13 (256GB),Redmi Note 13,,,,,2026-12-17,not found,
-Google Pixel 8a (128GB),Pixel 8a,49000,Phone Place Kenya,https://www.phoneplacekenya.com/product/google-pixel-8a/,Google Pixel 8a,2026-12-17,high,Shown as indicative price
-Google Pixel 8a (128GB),Pixel 8a,46950,Gadgets Leo,https://gadgetsleo.com/product/google-pixel-8a/,Google Pixel 8a,2026-12-17,high,Shown as indicative price
-Apple iPhone 16 (128GB),iPhone 16,105000,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-iphone-16/,Apple iPhone 16,2026-12-17,high,Shown as indicative price
-Apple iPhone 16 (128GB),iPhone 16,96450,Gadgets Leo,https://gadgetsleo.com/product/iphone-16/,iPhone 16,2026-12-17,high,Shown as indicative price
-Apple iPhone 15 (128GB),iPhone 15,90000,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-iphone-15/,Apple iPhone 15,2026-12-17,high,Shown as indicative price
-Apple iPhone 15 (128GB),iPhone 15,101700,Elix Computers,https://www.elixcomputers.co.ke/product/apple-iphone-15/,Apple iPhone 15,2026-12-17,high,Shown as indicative price
-Apple iPhone 15 (128GB),iPhone 15,85950,Gadgets Leo,https://gadgetsleo.com/product/iphone-15/,iPhone 15,2026-12-17,high,Shown as indicative price
-Apple iPhone 15 Pro (256GB),iPhone 15 Pro,89000,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-iphone-15-pro/,Apple iPhone 15 Pro,2026-12-17,rejected,Rejected on review: storage not stated in listing
-Apple iPhone 15 Pro (256GB),iPhone 15 Pro,111000,Gadgets Leo,https://gadgetsleo.com/product/iphone-15-pro/,iPhone 15 Pro,2026-12-17,rejected,Rejected on review: storage not stated in listing
-Apple iPhone 13 (128GB),iPhone 13,47000,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-iphone-13/,Apple iPhone 13,2026-12-17,medium,Shown as indicative price
-Apple iPhone 13 (128GB),iPhone 13,62000,Elix Computers,https://www.elixcomputers.co.ke/product/apple-iphone-13-4-gb-ram-128-gb-storage-2-years-warranty/,"Apple iPhone 13 &#8211; 4 GB RAM, 128 GB Storage &#8211; 2 years warranty",2026-12-17,medium,Shown as indicative price
-Apple iPhone 13 (128GB),iPhone 13,71500,Gadgets Leo,https://gadgetsleo.com/product/iphone-13-256gb/,iPhone 13,2026-12-17,medium,Shown as indicative price
-Nokia 105 (2023) Feature Phone,105 (2023),2500,Phone Place Kenya,https://www.phoneplacekenya.com/product/nokia-105-2023/,Nokia 105 (2023),2026-12-17,medium,Shown as indicative price
-"Apple iPad (10th generation, 64GB, Wi-Fi)",iPad 10th gen,,,,,2026-12-17,not found,
-"Apple iPad Air 11-inch (M2, 128GB)",iPad Air M2,,,,,2026-12-17,not found,
-Samsung Galaxy Tab A9+ 11-inch (64GB),Galaxy Tab A9+,,,,,2026-12-17,not found,
-Samsung Galaxy Tab S9 FE (128GB),Galaxy Tab S9 FE,55000,Phone Place Kenya,https://www.phoneplacekenya.com/product/samsung-galaxy-tab-s9-fe/,Samsung Galaxy Tab S9 FE,2026-12-17,medium,Shown as indicative price
-"Apple Watch SE (2nd generation, GPS, 40mm)",Watch SE 2,32000,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-watch-se-2/,Apple Watch SE 2,2026-12-17,high,Shown as indicative price
-"Apple Watch SE (2nd generation, GPS, 40mm)",Watch SE 2,27000,Gadgets Leo,https://gadgetsleo.com/product/apple-watch-se-2-2022/,Apple Watch SE 2,2026-12-17,high,Shown as indicative price
-Samsung Galaxy Watch6 (40mm),Galaxy Watch6,,,,,2026-12-17,not found,
-Garmin Forerunner 55 GPS Running Watch,Forerunner 55,,,,,2026-12-17,not found,
-"Apple AirPods Pro (2nd generation, USB-C)",AirPods Pro 2,26500,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-airpods-pro-2/,Apple AirPods Pro 2,2026-12-17,high,Shown as indicative price
-"Apple AirPods Pro (2nd generation, USB-C)",AirPods Pro 2,24500,Gadgets Leo,https://gadgetsleo.com/product/airpods-pro-2/,Airpods Pro 2,2026-12-17,high,Shown as indicative price
-Sony WF-1000XM5 Wireless Noise Cancelling Earbuds,WF-1000XM5,27000,Phone Place Kenya,https://www.phoneplacekenya.com/product/wf-1000xm5-tws-anc-earbuds/,Sony WF-1000XM5,2026-12-17,high,Shown as indicative price
-Sony WF-1000XM5 Wireless Noise Cancelling Earbuds,WF-1000XM5,24500,Gadgets Leo,https://gadgetsleo.com/product/sony-wf-1000xm5-earbuds/,Sony WF-1000XM5 Earbuds,2026-12-17,high,Shown as indicative price
-Samsung Galaxy Buds FE,Galaxy Buds FE,9500,Phone Place Kenya,https://www.phoneplacekenya.com/product/samsung-galaxy-buds-fe/,Samsung Galaxy Buds FE,2026-12-17,high,Shown as indicative price
-Samsung Galaxy Buds FE,Galaxy Buds FE,9999,Gadgets Leo,https://gadgetsleo.com/product/samsung-galaxy-buds-fe/,Samsung Galaxy Buds FE,2026-12-17,high,Shown as indicative price
-Anker PowerCore 10000 Power Bank,PowerCore 10000,5500,Phone Place Kenya,https://www.phoneplacekenya.com/product/anker-powercore-10000-mah-powerbank/,Anker PowerCore 10000 mAh Powerbank,2026-12-17,medium,Shown as indicative price
-Xiaomi Redmi 20000mAh 18W Power Bank,Redmi Power Bank 20000,,,,,2026-12-17,not found,
-Apple 20W USB-C Power Adapter,20W USB-C,3000,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-20w-usb-c-power-adapter/,Apple 20W USB-C Power Adapter,2026-12-17,rejected,Rejected on review: matched a UGREEN charger
-Apple 20W USB-C Power Adapter,20W USB-C,2800,Gadgets Leo,https://gadgetsleo.com/product/ugreen-cd137-apple-20w-usb-c-fast-charger/,UGREEN CD137 Apple 20W USB-C Fast Charger,2026-12-17,rejected,Rejected on review: matched a UGREEN charger
-Samsung 25W Super Fast Charger,EP-TA800,,,,,2026-12-17,not found,
-AMD Ryzen 5 7600X Desktop Processor,Ryzen 5 7600X,,,,,2026-12-17,not found,
-AMD Ryzen 7 7800X3D Desktop Processor,Ryzen 7 7800X3D,,,,,2026-12-17,not found,
-AMD Ryzen 5 5600 Desktop Processor,Ryzen 5 5600,,,,,2026-12-17,not found,
-Intel Core i5-14400F Desktop Processor,Core i5-14400F,,,,,2026-12-17,not found,
-Intel Core i7-14700K Desktop Processor,Core i7-14700K,,,,,2026-12-17,not found,
-MSI B650 GAMING PLUS WIFI Motherboard,B650 GAMING PLUS WIFI,,,,,2026-12-17,not found,
-Gigabyte B550M DS3H Motherboard,B550M DS3H,,,,,2026-12-17,not found,
-ASUS PRIME B760M-A WIFI D4 Motherboard,PRIME B760M-A WIFI D4,,,,,2026-12-17,not found,
-ASUS Dual GeForce RTX 4060 OC 8GB Graphics Card,DUAL-RTX4060-O8G,,,,,2026-12-17,not found,
-NVIDIA GeForce RTX 4070 SUPER 12GB Graphics Card,RTX 4070 SUPER,,,,,2026-12-17,not found,
-NVIDIA GeForce RTX 5070 12GB Graphics Card,RTX 5070,,,,,2026-12-17,not found,
-AMD Radeon RX 7600 8GB Graphics Card,Radeon RX 7600,,,,,2026-12-17,not found,
-Kingston FURY Beast 16GB (2 × 8GB) DDR4 3200 Desktop RAM,KF432C16BBK2/16,,,,,2026-12-17,not found,
-Corsair Vengeance 32GB (2 × 16GB) DDR5 6000 Desktop RAM,Vengeance DDR5 6000,,,,,2026-12-17,not found,
-Crucial 16GB DDR4 3200 Laptop RAM (SODIMM),CT16G4SFRA32A,,,,,2026-12-17,not found,
-Samsung 990 PRO 1TB NVMe SSD,MZ-V9P1T0,,,,,2026-12-17,not found,
-Samsung 870 EVO 500GB SATA SSD,MZ-77E500,,,,,2026-12-17,not found,
-WD Blue SN580 1TB NVMe SSD,WDS100T3B0E,,,,,2026-12-17,not found,
-Kingston A400 480GB SATA SSD,SA400S37/480G,,,,,2026-12-17,not found,
-Seagate BarraCuda 2TB 3.5-inch Hard Drive,ST2000DM008,,,,,2026-12-17,not found,
-WD Purple 4TB Surveillance Hard Drive,WD43PURZ,,,,,2026-12-17,not found,
-Corsair RM750e 750W 80 PLUS Gold Power Supply,RM750e,,,,,2026-12-17,not found,
-Cooler Master MWE 650 Bronze V2 Power Supply,MWE 650 Bronze V2,,,,,2026-12-17,not found,
-Corsair 4000D Airflow Mid-Tower Case,4000D Airflow,,,,,2026-12-17,not found,
-NZXT H5 Flow Mid-Tower Case,H5 Flow,,,,,2026-12-17,not found,
-DeepCool AK400 CPU Air Cooler,AK400,,,,,2026-12-17,not found,
-Samsung T7 1TB Portable SSD,MU-PC1T0,,,,,2026-12-17,not found,
-Seagate Expansion 2TB Portable Hard Drive,STKM2000400,,,,,2026-12-17,not found,
-WD My Passport 2TB Portable Hard Drive,My Passport 2TB,,,,,2026-12-17,not found,
-SanDisk Ultra Flair 64GB USB 3.0 Flash Drive,SDCZ73-064G,,,,,2026-12-17,not found,
-SanDisk Extreme 128GB microSDXC Card,SDSQXAA-128G,,,,,2026-12-17,not found,
-TP-Link Archer C6 AC1200 Dual-Band Wi-Fi Router,Archer C6,,,,,2026-12-17,not found,
-TP-Link Archer AX55 AX3000 Wi-Fi 6 Router,Archer AX55,,,,,2026-12-17,not found,
-MikroTik hAP ax2 Wi-Fi 6 Router,C52iG-5HaxD2HaxD-TC,,,,,2026-12-17,not found,
-MikroTik hEX RB750Gr3 Gigabit Router,RB750Gr3,,,,,2026-12-17,not found,
-TP-Link Deco X20 AX1800 Mesh Wi-Fi 6 System (2-pack),Deco X20 (2-pack),,,,,2026-12-17,not found,
-TP-Link Deco M4 AC1200 Mesh Wi-Fi System (3-pack),Deco M4 (3-pack),,,,,2026-12-17,not found,
-TP-Link TL-SG108 8-Port Gigabit Desktop Switch,TL-SG108,,,,,2026-12-17,not found,
-Ubiquiti UniFi Switch Lite 8 PoE,USW-Lite-8-PoE,,,,,2026-12-17,not found,
-MikroTik CRS326-24G-2S+RM Cloud Router Switch,CRS326-24G-2S+RM,,,,,2026-12-17,not found,
-Cisco Catalyst 1000-24T-4G-L Switch,C1000-24T-4G-L,,,,,2026-12-17,not found,
-Ubiquiti UniFi U6 Lite Wi-Fi 6 Access Point,U6-Lite,,,,,2026-12-17,not found,
-TP-Link EAP225 AC1350 Ceiling Access Point,EAP225,,,,,2026-12-17,not found,
-TP-Link TL-MR6400 4G LTE Router,TL-MR6400,,,,,2026-12-17,not found,
-Ubiquiti NanoStation 5AC Loco Outdoor CPE,Loco5AC,,,,,2026-12-17,not found,
-TP-Link CPE210 2.4GHz Outdoor CPE,CPE210,,,,,2026-12-17,not found,
-"Cat6 UTP Network Cable, 305m Box",Cat6 UTP 305m,,,,,2026-12-17,not found,
-6U Wall-Mount Network Cabinet,6U wall cabinet,,,,,2026-12-17,not found,
-Epson EcoTank L3250 Wi-Fi All-in-One Ink Tank Printer,L3250,25000,Elix Computers,https://www.elixcomputers.co.ke/product/epson-eco-tank-l3250-a4-wi-fi-all-in-one-ink-tank-printer/,Epson Eco-Tank L3250 A4 Wi-Fi All-in-One Ink Tank Printer,2026-12-17,medium,Shown as indicative price
-Epson EcoTank L3210 All-in-One Ink Tank Printer,L3210,,,,,2026-12-17,not found,
-HP Smart Tank 515 Wireless All-in-One Printer,Smart Tank 515,,,,,2026-12-17,not found,
-Canon PIXMA G3410 MegaTank Wireless Printer,PIXMA G3410,22500,Gadgets Leo,https://gadgetsleo.com/product/canon-pixma-g3410-a4-colour-multifunction-printer/,Canon PIXMA G3410 A4 Colour Multifunction Printer,2026-12-17,medium,Shown as indicative price
-HP LaserJet Pro 4003dn Printer,LaserJet Pro 4003dn,,,,,2026-12-17,not found,
-Brother HL-L2350DW Wireless Mono Laser Printer,HL-L2350DW,,,,,2026-12-17,not found,
-Canon i-SENSYS LBP6030 Mono Laser Printer,LBP6030,,,,,2026-12-17,not found,
-Kyocera ECOSYS M2040dn Mono Laser MFP,ECOSYS M2040dn,,,,,2026-12-17,not found,
-Canon CanoScan LiDE 300 Flatbed Scanner,LiDE 300,,,,,2026-12-17,not found,
-Fujitsu ScanSnap iX1600 Document Scanner,ScanSnap iX1600,,,,,2026-12-17,not found,
-"Epson 003 Ink Bottle Set (Black, Cyan, Magenta, Yellow)",003,,,,,2026-12-17,not found,
-HP 85A Black Toner Cartridge (CE285A),CE285A,,,,,2026-12-17,not found,
-Double A A4 Copy Paper 80gsm (500 sheets),A4 80gsm,,,,,2026-12-17,not found,
-Epson TM-T20III Thermal Receipt Printer,TM-T20III,,,,,2026-12-17,not found,
-Zebra ZD220 Desktop Label Printer,ZD220,,,,,2026-12-17,not found,
-Zebra DS2208 1D/2D Barcode Scanner,DS2208,,,,,2026-12-17,not found,
-Dell P2422H 24-inch Full HD IPS Monitor,P2422H,,,,,2026-12-17,not found,
-HP M24f 24-inch Full HD IPS Monitor,M24f,,,,,2026-12-17,not found,
-Samsung 27-inch Essential S3 Full HD Monitor,LS27C330,,,,,2026-12-17,not found,
-LG 27UP850-W 27-inch 4K USB-C Monitor,27UP850-W,,,,,2026-12-17,not found,
-Dell UltraSharp U2723QE 27-inch 4K USB-C Hub Monitor,U2723QE,,,,,2026-12-17,not found,
-ASUS ZenScreen MB16ACV 15.6-inch Portable Monitor,MB16ACV,,,,,2026-12-17,not found,
-Lenovo ThinkVision M14 14-inch Portable Monitor,ThinkVision M14,,,,,2026-12-17,not found,
-Samsung 55-inch Crystal UHD CU7000 4K Smart TV,UA55CU7000,,,,,2026-12-17,not found,
-Hisense 43-inch A4 Full HD Smart TV,43A4,,,,,2026-12-17,not found,
-LG 55-inch OLED evo C3 4K Smart TV,OLED55C3,,,,,2026-12-17,not found,
-Epson EB-X51 XGA 3LCD Projector,EB-X51,,,,,2026-12-17,not found,
-BenQ MW560 WXGA DLP Projector,MW560,,,,,2026-12-17,not found,
-100-inch Tripod Projector Screen,100-inch tripod,,,,,2026-12-17,not found,
-Sony WH-1000XM5 Wireless Noise Cancelling Headphones,WH-1000XM5,32500,Phone Place Kenya,https://www.phoneplacekenya.com/product/sony-wh-1000xm5-headphones/,Sony WH-1000XM5 Headphones,2026-12-17,high,Shown as indicative price
-Sony WH-1000XM5 Wireless Noise Cancelling Headphones,WH-1000XM5,30500,Gadgets Leo,https://gadgetsleo.com/product/sony-wh-1000xm5/,Sony WH-1000XM5,2026-12-17,high,Shown as indicative price
-Sony WH-CH520 Wireless Headphones,WH-CH520,8500,Phone Place Kenya,https://www.phoneplacekenya.com/product/sony-wh-ch520/,Sony WH-CH520,2026-12-17,medium,Shown as indicative price
-Sony WH-CH520 Wireless Headphones,WH-CH520,6000,Gadgets Leo,https://gadgetsleo.com/product/sony-wh-ch520/,Sony WH-CH520,2026-12-17,medium,Shown as indicative price
-JBL Tune 510BT Wireless On-Ear Headphones,Tune 510BT,6000,Phone Place Kenya,https://www.phoneplacekenya.com/product/jbl-tune-510bt/,JBL Tune 510BT,2026-12-17,medium,Shown as indicative price
-JBL Flip 6 Portable Bluetooth Speaker,Flip 6,12800,Phone Place Kenya,https://www.phoneplacekenya.com/product/jbl-flip-6/,JBL Flip 6,2026-12-17,medium,Shown as indicative price
-JBL Flip 6 Portable Bluetooth Speaker,Flip 6,62500,Gadgets Leo,https://gadgetsleo.com/product/samsung-galaxy-z-flip-6/,Samsung Galaxy Z Flip 6,2026-12-17,medium,Shown as indicative price
-JBL Charge 5 Portable Bluetooth Speaker,Charge 5,18500,Phone Place Kenya,https://www.phoneplacekenya.com/product/jbl-charge-5/,JBL Charge 5,2026-12-17,medium,Shown as indicative price
-JBL Go 3 Portable Speaker,Go 3,8000,Phone Place Kenya,https://www.phoneplacekenya.com/product/jbl-go-3/,JBL GO 3,2026-12-17,medium,Shown as indicative price
-JBL Go 3 Portable Speaker,Go 3,47000,Gadgets Leo,https://gadgetsleo.com/product/insta360-go-3/,Insta360 Go 3,2026-12-17,medium,Shown as indicative price
-JBL PartyBox 110 Party Speaker,PartyBox 110,48000,Phone Place Kenya,https://www.phoneplacekenya.com/product/jbl-partybox-club-110/,JBL PartyBox 110,2026-12-17,medium,Shown as indicative price
-JBL PartyBox 110 Party Speaker,PartyBox 110,39950,Gadgets Leo,https://gadgetsleo.com/product/jbl-partybox-110/,JBL PartyBox 110,2026-12-17,medium,Shown as indicative price
-Samsung HW-B550 2.1ch Soundbar,HW-B550,34899,Gadgets Leo,https://gadgetsleo.com/product/samsung-hw-b550-2-1ch-soundbar/,Samsung HW-B550 2.1ch Soundbar,2026-12-17,medium,Shown as indicative price
-Shure SM58 Dynamic Vocal Microphone,SM58,,,,,2026-12-17,not found,
-RØDE NT-USB Mini USB Microphone,NT-USB Mini,18950,Gadgets Leo,https://gadgetsleo.com/product/rode-nt-usb-mini-mic/,RØDE NT-USB Mini Mic,2026-12-17,medium,Shown as indicative price
-BOYA BY-M1 Lavalier Microphone,BY-M1,,,,,2026-12-17,not found,
-Logitech C920 HD Pro Webcam,C920,,,,,2026-12-17,not found,
-Logitech C270 HD Webcam,C270,3800,Gadgets Leo,https://gadgetsleo.com/product/logitech-c270-720p-webcam/,Logitech C270 720p Webcam,2026-12-17,medium,Shown as indicative price
-Logitech Brio 4K Webcam,Brio 4K,,,,,2026-12-17,not found,
-Razer Kiyo Streaming Webcam,Kiyo,,,,,2026-12-17,not found,
-Apple TV 4K (3rd generation),Apple TV 4K,39500,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-tv-4k-gen-3/,Apple TV 4K 3rd Gen,2026-12-17,medium,Shown as indicative price
-Apple TV 4K (3rd generation),Apple TV 4K,20500,Gadgets Leo,https://gadgetsleo.com/product/apple-tv-4k/,Apple TV 4K (3rd Generation),2026-12-17,medium,Shown as indicative price
-Xiaomi TV Box S (2nd Gen) 4K Google TV,TV Box S 2nd Gen,,,,,2026-12-17,not found,
-APC Back-UPS 1200VA BX1200MI,BX1200MI,,,,,2026-12-17,not found,
-APC Easy UPS 650VA BV650I,BV650I,,,,,2026-12-17,not found,
-APC Smart-UPS SRT 1000VA Online UPS,SRT1000XLI,,,,,2026-12-17,not found,
-APC Essential SurgeArrest 5-Outlet Surge Protector,PM5-UK,,,,,2026-12-17,not found,
-EcoFlow RIVER 2 Portable Power Station,RIVER 2,,,,,2026-12-17,not found,
-EcoFlow DELTA 2 Portable Power Station,DELTA 2,,,,,2026-12-17,not found,
-Jackery Explorer 300 Plus Portable Power Station,Explorer 300 Plus,,,,,2026-12-17,not found,
-EcoFlow 110W Portable Solar Panel,110W Solar Panel,,,,,2026-12-17,not found,
-Hikvision 2MP Turbo HD Bullet Camera DS-2CE16D0T-IRF,DS-2CE16D0T-IRF,,,,,2026-12-17,not found,
-Hikvision 2MP Turbo HD Dome Camera DS-2CE56D0T-IRPF,DS-2CE56D0T-IRPF,,,,,2026-12-17,not found,
-Hikvision 4MP IP Bullet Camera DS-2CD1043G0-I,DS-2CD1043G0-I,,,,,2026-12-17,not found,
-Hikvision 8-Channel Turbo HD DVR DS-7208HGHI-K1,DS-7208HGHI-K1,,,,,2026-12-17,not found,
-Hikvision 4-Channel PoE NVR DS-7604NI-K1/4P,DS-7604NI-K1/4P,,,,,2026-12-17,not found,
-TP-Link Tapo C200 Pan/Tilt Wi-Fi Camera,Tapo C200,,,,,2026-12-17,not found,
-TP-Link Tapo C310 Outdoor Wi-Fi Camera,Tapo C310,,,,,2026-12-17,not found,
-Ring Video Doorbell (2nd Gen),Video Doorbell 2nd Gen,,,,,2026-12-17,not found,
-ZKTeco Fingerprint Access Control & Time Attendance Terminal,F18,,,,,2026-12-17,not found,
-Ajax StarterKit Wireless Alarm Kit,StarterKit,,,,,2026-12-17,not found,
-Amazon Echo Dot (5th Gen) Smart Speaker,Echo Dot 5th Gen,6999,Gadgets Leo,https://gadgetsleo.com/product/amazon-echo-dot-5th-gen/,Amazon Echo Dot 5th Gen,2026-12-17,medium,Shown as indicative price
-Google Nest Mini (2nd Gen),Nest Mini,,,,,2026-12-17,not found,
-Google Nest Hub (2nd Gen) Smart Display,Nest Hub 2nd Gen,,,,,2026-12-17,not found,
-TP-Link Tapo P100 Mini Smart Wi-Fi Plug,Tapo P100,,,,,2026-12-17,not found,
-TP-Link Tapo L530E Multicolour Smart Bulb,Tapo L530E,,,,,2026-12-17,not found,
-Philips Hue White and Colour Ambiance Starter Kit,White and Colour Ambiance E27,,,,,2026-12-17,not found,
-Sonoff BASICR2 Wi-Fi Smart Switch,BASICR2,,,,,2026-12-17,not found,
-TP-Link Tapo H100 Smart Hub with T110 Contact Sensor,Tapo H100 + T110,,,,,2026-12-17,not found,
-Canon EOS R50 Mirrorless Camera with RF-S 18-45mm Lens,EOS R50,95000,Elix Computers,https://www.elixcomputers.co.ke/product/canon-eos-r50-mirrorless-camera-with-18-45mmblack/,Canon EOS R50 Mirrorless Camera with 18-45mm(Black),2026-12-17,medium,Shown as indicative price
-Canon EOS R50 Mirrorless Camera with RF-S 18-45mm Lens,EOS R50,78000,Gadgets Leo,https://gadgetsleo.com/product/canon-eos-r50-single-lens/,Canon EOS R50 Single Lens,2026-12-17,medium,Shown as indicative price
-Canon EOS 2000D DSLR with EF-S 18-55mm Lens,EOS 2000D,50000,Elix Computers,https://www.elixcomputers.co.ke/product/canon-eos-2000d-dslr-camera-with-18-55mm-lens/,Canon EOS 2000D DSLR Camera with 18-55mm Lens,2026-12-17,high,Shown as indicative price
-Canon EOS 2000D DSLR with EF-S 18-55mm Lens,EOS 2000D,49000,Gadgets Leo,https://gadgetsleo.com/product/canon-eos-2000d-dslr-camera-with-18-55mm-iii-lens-kit/,Canon EOS 2000D DSLR Camera With 18-55mm III lens kit,2026-12-17,high,Shown as indicative price
-Sony ZV-E10 Mirrorless Vlog Camera,ZV-E10,,,,,2026-12-17,not found,
-Sony Alpha 7 IV Full-Frame Mirrorless Camera,ILCE-7M4,,,,,2026-12-17,not found,
-Nikon D7500 DSLR Body,D7500,,,,,2026-12-17,not found,
-GoPro HERO12 Black Action Camera,HERO12 Black,,,,,2026-12-17,not found,
-DJI Osmo Action 4 Action Camera,Osmo Action 4,58500,Phone Place Kenya,https://www.phoneplacekenya.com/product/dji-osmo-action-4-standard-combo/,DJI Osmo Action 4 Standard Combo,2026-12-17,medium,Shown as indicative price
-DJI Osmo Action 4 Action Camera,Osmo Action 4,44000,Gadgets Leo,https://gadgetsleo.com/product/dji-osmo-action-4-standard-combo/,DJI Osmo Action 4 Standard Combo,2026-12-17,medium,Shown as indicative price
-DJI Osmo Pocket 3 Gimbal Camera,Osmo Pocket 3,57500,Phone Place Kenya,https://www.phoneplacekenya.com/product/dji-osmo-pocket-3-creator-combo/,DJI Osmo Pocket 3 Creator Combo,2026-12-17,medium,Shown as indicative price
-DJI Osmo Pocket 3 Gimbal Camera,Osmo Pocket 3,75000,Elix Computers,https://www.elixcomputers.co.ke/product/dji-osmo-pocket-3-creator-combo/,Dji osmo pocket 3 creator combo,2026-12-17,medium,Shown as indicative price
-DJI Osmo Pocket 3 Gimbal Camera,Osmo Pocket 3,46500,Gadgets Leo,https://gadgetsleo.com/product/dji-osmo-pocket-3-camera/,DJI OSMO POCKET 3 Camera,2026-12-17,medium,Shown as indicative price
-DJI Mini 4 Pro Drone,Mini 4 Pro,,,,,2026-12-17,not found,
-DJI Osmo Mobile 6 Smartphone Gimbal,Osmo Mobile 6,14000,Phone Place Kenya,https://www.phoneplacekenya.com/product/dji-osmo-mobile-6/,DJI Osmo Mobile 6,2026-12-17,high,Shown as indicative price
-DJI Osmo Mobile 6 Smartphone Gimbal,Osmo Mobile 6,13999,Gadgets Leo,https://gadgetsleo.com/product/dji-osmo-mobile-6/,DJI Osmo Mobile 6,2026-12-17,high,Shown as indicative price
-Canon EF 50mm f/1.8 STM Lens,EF 50mm f/1.8 STM,,,,,2026-12-17,not found,
-Canon RF 50mm f/1.8 STM Lens,RF 50mm f/1.8 STM,31500,Elix Computers,https://www.elixcomputers.co.ke/product/canon-rf-50mm-f-1-8-stm-lens/,Canon RF 50mm f/1.8 STM Lens,2026-12-17,medium,Shown as indicative price
-Godox SL60W LED Video Light,SL60W,,,,,2026-12-17,not found,
-Manfrotto Compact Action Tripod,Compact Action,,,,,2026-12-17,not found,
-Microsoft 365 Personal (1-year subscription),Microsoft 365 Personal,,,,,2026-12-17,not found,
-Microsoft 365 Family (1-year subscription),Microsoft 365 Family,,,,,2026-12-17,not found,
-Microsoft Office Home 2024,Office Home 2024,,,,,2026-12-17,not found,
-Microsoft Windows 11 Pro (Retail Licence),Windows 11 Pro,,,,,2026-12-17,not found,
-Microsoft Windows 11 Home (Retail Licence),Windows 11 Home,,,,,2026-12-17,not found,
-"Bitdefender Total Security (5 devices, 1 year)",Total Security,,,,,2026-12-17,not found,
-"Norton 360 Deluxe (5 devices, 1 year)",360 Deluxe,,,,,2026-12-17,not found,
-"ESET HOME Security Essential (1 device, 1 year)",HOME Security Essential,,,,,2026-12-17,not found,
-Logitech MK270 Wireless Keyboard and Mouse Combo,MK270,,,,,2026-12-17,not found,
-Logitech MX Master 3S Wireless Mouse,MX Master 3S,13999,Gadgets Leo,https://gadgetsleo.com/product/logitech-mx-master-3s-graphite/,Logitech MX Master 3s Graphite,2026-12-17,medium,Shown as indicative price
-Logitech M185 Wireless Mouse,M185,1700,Gadgets Leo,https://gadgetsleo.com/product/logitech-m185-wireless-mouse/,Logitech M185 Wireless Mouse,2026-12-17,medium,Shown as indicative price
-Logitech K380 Multi-Device Bluetooth Keyboard,K380,6500,Gadgets Leo,https://gadgetsleo.com/product/logitech-k380s-bluetooth-keyboard/,Logitech K380S Bluetooth Keyboard,2026-12-17,rejected,Rejected on review: matched the newer K380s
-Anker 341 USB-C Hub (7-in-1),341 USB-C Hub,,,,,2026-12-17,not found,
-UGREEN 4K HDMI 2.0 Cable (2m),HDMI 2.0 2m,,,,,2026-12-17,not found,
+Product,Model,Researched price (KES),Source,Source URL,Source listing name,Research date,Confidence
+HP 250 G9 15.6-inch Laptop,250 G9,54999,Laptops Kenya,https://laptopskenya.co.ke/product/hp-250-g9-core-i3-12th-gen-8gb-ddr4-ram-512gb-ssd-14-display/,HP 250 G9 Core i3 12th Gen 8GB DDR4 RAM 512GB SSD 14&#8243; Display,2026-12-18,medium
+Dell Inspiron 15 3520 Laptop,Inspiron 15 3520,,,,,2026-12-18,not found
+Lenovo IdeaPad 1 15ALC7 Laptop,IdeaPad 1 15ALC7,,,,,2026-12-18,not found
+ASUS Vivobook 15 X1504 Laptop,Vivobook 15 X1504,,,,,2026-12-18,not found
+Acer Aspire 3 A315-59 Laptop,Aspire 3 A315-59,,,,,2026-12-18,not found
+Microsoft Surface Laptop Go 3,Surface Laptop Go 3,,,,,2026-12-18,not found
+HP EliteBook 840 G10 Laptop,EliteBook 840 G10,129495,Laptops Kenya,https://laptopskenya.co.ke/product/hp-elitebook-840-g10-core-i7-1355u16gb512ssddosfp14/,HP ELITEBOOK 840 G10 CORE I7-1355U|16GB|512SSD|DOS|FP|14,2026-12-18,medium
+HP ProBook 450 G10 Laptop,ProBook 450 G10,,,,,2026-12-18,not found
+Dell Latitude 5440 Laptop,Latitude 5440,119699,Avechi,https://avechi.co.ke/product/dell-latitude-5440-14-i5-1335u-8gb-512gb-ssd-ubuntu/,Dell Latitude 5440 14&#8221; i5 1335u 8GB 512GB SSD UBUNTU,2026-12-18,medium
+Lenovo ThinkPad E14 Gen 5 Laptop,ThinkPad E14 Gen 5,116000,Laptops Kenya,https://laptopskenya.co.ke/product/lenovo-thinkpad-e14-gen-5-core-i7-13th-gen-16-gb-ram-512-gb-ssd-dos-14-screen-black/,"Lenovo Thinkpad E14 Gen 5, Core i7-13th Gen, 16 GB RAM, 512 GB SSD, DOS, 14&#8243; Screen (Black)",2026-12-18,medium
+Lenovo ThinkPad T14 Gen 4 Laptop,ThinkPad T14 Gen 4,,,,,2026-12-18,not found
+Apple MacBook Air 13-inch (M2),MacBook Air M2,,,,,2026-12-18,not found
+Apple MacBook Pro 14-inch (M3),MacBook Pro 14 M3,,,,,2026-12-18,not found
+Apple Mac mini (M2),Mac mini M2,78299,Avechi,https://avechi.co.ke/product/apple-mac-mini-m2-chip-8gb-256gb-ssd/,Apple Mac Mini M2 chip 8GB 256GB SSD,2026-12-18,medium
+Apple iMac 24-inch (M3),iMac 24 M3,,,,,2026-12-18,not found
+HP Chromebook 11 G9 EE,Chromebook 11 G9 EE,,,,,2026-12-18,not found
+Lenovo 300e Chromebook 2nd Gen,300e Chromebook Gen 2,,,,,2026-12-18,not found
+Dell OptiPlex 7010 Small Form Factor Desktop,OptiPlex 7010 SFF,,,,,2026-12-18,not found
+HP ProDesk 400 G9 SFF Desktop,ProDesk 400 G9 SFF,,,,,2026-12-18,not found
+HP Z2 Tower G9 Workstation,Z2 Tower G9,,,,,2026-12-18,not found
+Lenovo ThinkCentre M70q Gen 4 Tiny PC,ThinkCentre M70q Gen 4,,,,,2026-12-18,not found
+Raspberry Pi 5 (8GB),Raspberry Pi 5 8GB,,,,,2026-12-18,not found
+Dell PowerEdge T150 Tower Server,PowerEdge T150,,,,,2026-12-18,not found
+Synology DiskStation DS224+ 2-Bay NAS,DS224+,,,,,2026-12-18,not found
+Dell WD19S USB-C Docking Station,WD19S,,,,,2026-12-18,not found
+Lenovo 65W USB-C Laptop Power Adapter,65W USB-C,,,,,2026-12-18,not found
+HP Renew Business 15.6-inch Laptop Backpack,Renew Business,,,,,2026-12-18,not found
+UGREEN Foldable Aluminium Laptop Stand,Laptop Stand,,,,,2026-12-18,not found
+Sony PlayStation 5 Slim Console (Disc Edition),PS5 Slim Disc,,,,,2026-12-18,not found
+Sony PlayStation 5 Slim Console (Digital Edition),PS5 Slim Digital,,,,,2026-12-18,not found
+Sony PlayStation 5 Pro Console,PS5 Pro,203999,Avechi,https://avechi.co.ke/product/sony-ps5-pro/,Sony PS5 Pro,2026-12-18,medium
+Microsoft Xbox Series X Console,Xbox Series X,,,,,2026-12-18,not found
+Microsoft Xbox Series S Console (512GB),Xbox Series S 512GB,,,,,2026-12-18,not found
+Nintendo Switch 2 Console,Switch 2,,,,,2026-12-18,not found
+Nintendo Switch OLED Model,Switch OLED,46950,Gadgets Leo,https://gadgetsleo.com/product/nintendo-switch-oled-model/,Nintendo Switch OLED Model,2026-12-18,high
+Nintendo Switch OLED Model,Switch OLED,43499,Avechi,https://avechi.co.ke/product/nintendo-switch-oled/,Nintendo Switch OLED,2026-12-18,high
+Sony DualSense Wireless Controller,DualSense,5199,Avechi,https://avechi.co.ke/product/sony-ps5-dualsense-charging-station/,Sony Ps5 Dualsense Charging Station,2026-12-18,rejected on review: matched a charging station
+Sony DualSense Edge Wireless Controller,DualSense Edge,,,,,2026-12-18,not found
+Microsoft Xbox Wireless Controller,Xbox Wireless Controller,,,,,2026-12-18,not found
+Nintendo Switch Pro Controller,Switch Pro Controller,11000,Phone Place Kenya,https://www.phoneplacekenya.com/product/nintendo-switch-pro-controller/,Nintendo Switch Pro Controller,2026-12-18,medium
+Sony PlayStation Portal Remote Player,PlayStation Portal,32000,Gadgets Leo,https://gadgetsleo.com/product/sony-playstation-portal-remote-player/,Sony PlayStation Portal Remote Player,2026-12-18,high
+Sony PlayStation Portal Remote Player,PlayStation Portal,32499,Avechi,https://avechi.co.ke/product/sony-playstation-portal-remote-player/,Sony Playstation Portal Remote Player,2026-12-18,high
+Meta Quest 3 512GB Mixed Reality Headset,Quest 3 512GB,,,,,2026-12-18,not found
+Meta Quest 3S 128GB Mixed Reality Headset,Quest 3S 128GB,,,,,2026-12-18,not found
+ASUS TUF Gaming A15 (FA507) Gaming Laptop,TUF Gaming A15 FA507,,,,,2026-12-18,not found
+Lenovo Legion 5 Gen 9 Gaming Laptop,Legion 5 16IRX9,,,,,2026-12-18,not found
+MSI Katana 15 Gaming Laptop,Katana 15 B13V,,,,,2026-12-18,not found
+Acer Nitro V 15 Gaming Laptop,Nitro V 15 ANV15-51,,,,,2026-12-18,not found
+HP Victus 15 Gaming Laptop,Victus 15-fa1,,,,,2026-12-18,not found
+Alienware m16 R2 Gaming Laptop,m16 R2,,,,,2026-12-18,not found
+Lenovo Legion Tower 5i Gaming Desktop,Legion Tower 5i Gen 8,,,,,2026-12-18,not found
+HP OMEN 40L Gaming Desktop,OMEN 40L,,,,,2026-12-18,not found
+Samsung Odyssey G5 27-inch QHD 165Hz Curved Gaming Monitor,LS27CG552,31999,Avechi,https://avechi.co.ke/product/samsung-odyssey-g5-g55c-27-ls27cg552emxue-qhd-curved-gaming-monitor/,Samsung Odyssey G5 G55C 27&#8221; LS27CG552EMXUE QHD Curved Gaming Monitor,2026-12-18,medium
+LG UltraGear 27GP850-B 27-inch QHD Nano IPS Gaming Monitor,27GP850-B,,,,,2026-12-18,not found
+ASUS TUF Gaming VG249Q1A 24-inch 165Hz Gaming Monitor,VG249Q1A,,,,,2026-12-18,not found
+AOC 24G2SP 24-inch 165Hz IPS Gaming Monitor,24G2SP,,,,,2026-12-18,not found
+HyperX Alloy Origins Core TKL Mechanical Gaming Keyboard,Alloy Origins Core,,,,,2026-12-18,not found
+Logitech G413 SE Mechanical Gaming Keyboard,G413 SE,,,,,2026-12-18,not found
+Razer BlackWidow V4 Mechanical Gaming Keyboard,BlackWidow V4,,,,,2026-12-18,not found
+Redragon K552 Kumara Mechanical Gaming Keyboard,K552 Kumara,,,,,2026-12-18,not found
+Corsair K70 RGB PRO Mechanical Gaming Keyboard,K70 RGB PRO,,,,,2026-12-18,not found
+Logitech G502 HERO Gaming Mouse,G502 HERO,5799,Avechi,https://avechi.co.ke/product/logitech-g502-hero-wired-gaming-mouse/,Logitech G502 Hero Wired Gaming Mouse,2026-12-18,medium
+Logitech G305 LIGHTSPEED Wireless Gaming Mouse,G305,5299,Avechi,https://avechi.co.ke/product/logitech-g305-lightspeed-gaming-mouse/,Logitech G305 Lightspeed Gaming Mouse,2026-12-18,medium
+Razer DeathAdder V3 Ergonomic Gaming Mouse,DeathAdder V3,,,,,2026-12-18,not found
+SteelSeries Rival 3 Gaming Mouse,Rival 3,,,,,2026-12-18,not found
+Redragon M711 Cobra Gaming Mouse,M711 Cobra,,,,,2026-12-18,not found
+HyperX Cloud II Gaming Headset,Cloud II,13000,Phone Place Kenya,https://www.phoneplacekenya.com/product/hyperx-cloud-ii-gaming-headset/,HyperX Cloud II Gaming Headset,2026-12-18,medium
+Logitech G435 LIGHTSPEED Wireless Gaming Headset,G435,13000,Gadgets Leo,https://gadgetsleo.com/product/logitech-g435-gaming-headset/,Logitech G435 Gaming Headset,2026-12-18,medium
+SteelSeries Arctis Nova 1 Gaming Headset,Arctis Nova 1,,,,,2026-12-18,not found
+Razer BlackShark V2 X Gaming Headset,BlackShark V2 X,,,,,2026-12-18,not found
+Sony PULSE 3D Wireless Headset,PULSE 3D,,,,,2026-12-18,not found
+Cougar Armor One Gaming Chair,Armor One,,,,,2026-12-18,not found
+Elgato HD60 X Capture Card,HD60 X,,,,,2026-12-18,not found
+Elgato Stream Deck MK.2,Stream Deck MK.2,,,,,2026-12-18,not found
+HyperX QuadCast S USB Microphone,QuadCast S,,,,,2026-12-18,not found
+Samsung Galaxy A15 (128GB),Galaxy A15,22000,Phone Place Kenya,https://www.phoneplacekenya.com/product/samsung-galaxy-a15-4g/,Samsung Galaxy A15 4G,2026-12-18,high
+Samsung Galaxy A15 (128GB),Galaxy A15,18500,Gadgets Leo,https://gadgetsleo.com/product/samsung-galaxy-a15/,Samsung Galaxy A15,2026-12-18,high
+Samsung Galaxy A15 (128GB),Galaxy A15,18699,Avechi,https://avechi.co.ke/product/samsung-galaxy-a15/,Samsung Galaxy A15,2026-12-18,high
+Samsung Galaxy A15 (128GB),Galaxy A15,19999,Laptops Kenya,https://laptopskenya.co.ke/product/samsung-galaxy-a15-4gb-ram-128gb-5000-mah-dual-sim/,Samsung Galaxy A15 4GB RAM 128GB 5000 mAh Dual SIM,2026-12-18,high
+Samsung Galaxy A55 5G (256GB),Galaxy A55 5G,,,,,2026-12-18,not found
+Samsung Galaxy S24 Ultra (256GB),Galaxy S24 Ultra,127000,Phone Place Kenya,https://www.phoneplacekenya.com/product/samsung-galaxy-s24-ultra/,Samsung Galaxy S24 Ultra,2026-12-18,medium
+Samsung Galaxy S24 (256GB),Galaxy S24,,,,,2026-12-18,not found
+Tecno Spark 20 (128GB),Spark 20,16500,Phone Place Kenya,https://www.phoneplacekenya.com/product/tecno-spark-20/,Tecno Spark 20,2026-12-18,medium
+Tecno Spark 20 (128GB),Spark 20,14299,Avechi,https://avechi.co.ke/product/tecno-spark-20/,Tecno Spark 20,2026-12-18,medium
+Tecno Spark 20 (128GB),Spark 20,17999,Laptops Kenya,https://laptopskenya.co.ke/product/tecno-spark-20-4gb-ram-128gb-5000-mah-6-56-inch-display/,Tecno Spark 20 4GB RAM 128GB 5000 mAh 6.56-inch Display,2026-12-18,medium
+Infinix Hot 40i (128GB),Hot 40i,12700,Phone Place Kenya,https://www.phoneplacekenya.com/product/infinix-hot-40i-2/,Infinix Hot 40i,2026-12-18,medium
+Infinix Hot 40i (128GB),Hot 40i,12199,Avechi,https://avechi.co.ke/product/infinix-hot-40i-4g/,Infinix Hot 40i 4G,2026-12-18,medium
+Infinix Hot 40i (128GB),Hot 40i,14999,Laptops Kenya,https://laptopskenya.co.ke/product/infinix-hot-40i-4gb-ram-128gb-dial-sim-5000-mah-50mp-camera-32mp-selfie-6-6-display/,Infinix Hot 40i 4GB RAM 128GB Dial SIM 5000 mAh 50MP Camera 32MP Selfie 6.6&#8243; Display,2026-12-18,medium
+Xiaomi Redmi Note 13 (256GB),Redmi Note 13,18499,Avechi,https://avechi.co.ke/product/xiaomi-redmi-note-13-4g/,Xiaomi Redmi Note 13 4G,2026-12-18,medium
+Google Pixel 8a (128GB),Pixel 8a,49000,Phone Place Kenya,https://www.phoneplacekenya.com/product/google-pixel-8a/,Google Pixel 8a,2026-12-18,high
+Google Pixel 8a (128GB),Pixel 8a,46950,Gadgets Leo,https://gadgetsleo.com/product/google-pixel-8a/,Google Pixel 8a,2026-12-18,high
+Google Pixel 8a (128GB),Pixel 8a,45499,Avechi,https://avechi.co.ke/product/google-pixel-8a/,Google Pixel 8A,2026-12-18,high
+Apple iPhone 16 (128GB),iPhone 16,105000,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-iphone-16/,Apple iPhone 16,2026-12-18,high
+Apple iPhone 16 (128GB),iPhone 16,101899,Avechi,https://avechi.co.ke/product/apple-iphone-16/,Apple Iphone 16,2026-12-18,high
+Apple iPhone 15 (128GB),iPhone 15,90000,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-iphone-15/,Apple iPhone 15,2026-12-18,medium
+Apple iPhone 15 (128GB),iPhone 15,101700,Elix Computers,https://www.elixcomputers.co.ke/product/apple-iphone-15/,Apple iPhone 15,2026-12-18,medium
+Apple iPhone 15 (128GB),iPhone 15,82599,Avechi,https://avechi.co.ke/product/apple-iphone-15/,Apple Iphone 15,2026-12-18,medium
+Apple iPhone 15 (128GB),iPhone 15,94999,Laptops Kenya,https://laptopskenya.co.ke/product/apple-iphone-15-128gb-6gb-ram-6-1-inches-display/,Apple iPhone 15 128GB 6GB RAM 6.1 inches Display,2026-12-18,medium
+Apple iPhone 15 Pro (256GB),iPhone 15 Pro,,,,,2026-12-18,not found
+Apple iPhone 13 (128GB),iPhone 13,47000,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-iphone-13/,Apple iPhone 13,2026-12-18,medium
+Apple iPhone 13 (128GB),iPhone 13,62000,Elix Computers,https://www.elixcomputers.co.ke/product/apple-iphone-13-4-gb-ram-128-gb-storage-2-years-warranty/,"Apple iPhone 13 &#8211; 4 GB RAM, 128 GB Storage &#8211; 2 years warranty",2026-12-18,medium
+Apple iPhone 13 (128GB),iPhone 13,64499,Avechi,https://avechi.co.ke/product/apple-iphone-13/,Apple iPhone 13,2026-12-18,medium
+Nokia 105 (2023) Feature Phone,105 (2023),2500,Phone Place Kenya,https://www.phoneplacekenya.com/product/nokia-105-2023/,Nokia 105 (2023),2026-12-18,medium
+"Apple iPad (10th generation, 64GB, Wi-Fi)",iPad 10th gen,49499,Avechi,https://avechi.co.ke/product/apple-ipad-10th-gen-wifi/,Apple Ipad 10th Gen WIFI,2026-12-18,medium
+"Apple iPad Air 11-inch (M2, 128GB)",iPad Air M2,,,,,2026-12-18,not found
+Samsung Galaxy Tab A9+ 11-inch (64GB),Galaxy Tab A9+,,,,,2026-12-18,not found
+Samsung Galaxy Tab S9 FE (128GB),Galaxy Tab S9 FE,55000,Phone Place Kenya,https://www.phoneplacekenya.com/product/samsung-galaxy-tab-s9-fe/,Samsung Galaxy Tab S9 FE,2026-12-18,medium
+Samsung Galaxy Tab S9 FE (128GB),Galaxy Tab S9 FE,39999,Avechi,https://avechi.co.ke/product/samsung-galaxy-tab-s9-fe-wifi-6gb-128gb/,Samsung Galaxy Tab S9 Fe Wifi 6GB 128GB,2026-12-18,medium
+"Apple Watch SE (2nd generation, GPS, 40mm)",Watch SE 2,32000,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-watch-se-2/,Apple Watch SE 2,2026-12-18,high
+"Apple Watch SE (2nd generation, GPS, 40mm)",Watch SE 2,27000,Gadgets Leo,https://gadgetsleo.com/product/apple-watch-se-2-2022/,Apple Watch SE 2,2026-12-18,high
+Samsung Galaxy Watch6 (40mm),Galaxy Watch6,,,,,2026-12-18,not found
+Garmin Forerunner 55 GPS Running Watch,Forerunner 55,26000,Dukatech,https://dukatech.co.ke/garmin-forerunner-55-watch/,Garmin Forerunner 55 Watch,2026-12-18,medium
+"Apple AirPods Pro (2nd generation, USB-C)",AirPods Pro 2,26500,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-airpods-pro-2/,Apple AirPods Pro 2,2026-12-18,medium
+Sony WF-1000XM5 Wireless Noise Cancelling Earbuds,WF-1000XM5,27000,Phone Place Kenya,https://www.phoneplacekenya.com/product/wf-1000xm5-tws-anc-earbuds/,Sony WF-1000XM5,2026-12-18,high
+Sony WF-1000XM5 Wireless Noise Cancelling Earbuds,WF-1000XM5,24500,Gadgets Leo,https://gadgetsleo.com/product/sony-wf-1000xm5-earbuds/,Sony WF-1000XM5 Earbuds,2026-12-18,high
+Sony WF-1000XM5 Wireless Noise Cancelling Earbuds,WF-1000XM5,25999,Avechi,https://avechi.co.ke/product/sony-wf-1000xm5-earbuds/,Sony WF-1000XM5 Earbuds,2026-12-18,high
+Samsung Galaxy Buds FE,Galaxy Buds FE,9500,Phone Place Kenya,https://www.phoneplacekenya.com/product/samsung-galaxy-buds-fe/,Samsung Galaxy Buds FE,2026-12-18,medium
+Samsung Galaxy Buds FE,Galaxy Buds FE,9999,Gadgets Leo,https://gadgetsleo.com/product/samsung-galaxy-buds-fe/,Samsung Galaxy Buds FE,2026-12-18,medium
+Samsung Galaxy Buds FE,Galaxy Buds FE,6499,Avechi,https://avechi.co.ke/product/samsung-galaxy-buds-fe/,Samsung Galaxy Buds Fe,2026-12-18,medium
+Anker PowerCore 10000 Power Bank,PowerCore 10000,5500,Phone Place Kenya,https://www.phoneplacekenya.com/product/anker-powercore-10000-mah-powerbank/,Anker PowerCore 10000 mAh Powerbank,2026-12-18,medium
+Xiaomi Redmi 20000mAh 18W Power Bank,Redmi Power Bank 20000,,,,,2026-12-18,not found
+Apple 20W USB-C Power Adapter,20W USB-C,,,,,2026-12-18,not found
+Samsung 25W Super Fast Charger,EP-TA800,,,,,2026-12-18,not found
+AMD Ryzen 5 7600X Desktop Processor,Ryzen 5 7600X,,,,,2026-12-18,not found
+AMD Ryzen 7 7800X3D Desktop Processor,Ryzen 7 7800X3D,,,,,2026-12-18,not found
+AMD Ryzen 5 5600 Desktop Processor,Ryzen 5 5600,59999,Laptops Kenya,https://laptopskenya.co.ke/product/hp-probook-445-g8-amd-ryzen-5-5600u-8gb-ddr4-ram-256gb-ssd-14-fhd-display/,HP ProBook 445 G8 AMD Ryzen 5 5600U 8GB DDR4 RAM 256GB SSD 14&#8243; FHD Display,2026-12-18,"rejected on review: matched a laptop listing, not the CPU"
+Intel Core i5-14400F Desktop Processor,Core i5-14400F,,,,,2026-12-18,not found
+Intel Core i7-14700K Desktop Processor,Core i7-14700K,,,,,2026-12-18,not found
+MSI B650 GAMING PLUS WIFI Motherboard,B650 GAMING PLUS WIFI,,,,,2026-12-18,not found
+Gigabyte B550M DS3H Motherboard,B550M DS3H,,,,,2026-12-18,not found
+ASUS PRIME B760M-A WIFI D4 Motherboard,PRIME B760M-A WIFI D4,,,,,2026-12-18,not found
+ASUS Dual GeForce RTX 4060 OC 8GB Graphics Card,DUAL-RTX4060-O8G,,,,,2026-12-18,not found
+NVIDIA GeForce RTX 4070 SUPER 12GB Graphics Card,RTX 4070 SUPER,,,,,2026-12-18,not found
+NVIDIA GeForce RTX 5070 12GB Graphics Card,RTX 5070,,,,,2026-12-18,not found
+AMD Radeon RX 7600 8GB Graphics Card,Radeon RX 7600,,,,,2026-12-18,not found
+Kingston FURY Beast 16GB (2 × 8GB) DDR4 3200 Desktop RAM,KF432C16BBK2/16,,,,,2026-12-18,not found
+Corsair Vengeance 32GB (2 × 16GB) DDR5 6000 Desktop RAM,Vengeance DDR5 6000,,,,,2026-12-18,not found
+Crucial 16GB DDR4 3200 Laptop RAM (SODIMM),CT16G4SFRA32A,,,,,2026-12-18,not found
+Samsung 990 PRO 1TB NVMe SSD,MZ-V9P1T0,,,,,2026-12-18,not found
+Samsung 870 EVO 500GB SATA SSD,MZ-77E500,,,,,2026-12-18,not found
+WD Blue SN580 1TB NVMe SSD,WDS100T3B0E,,,,,2026-12-18,not found
+Kingston A400 480GB SATA SSD,SA400S37/480G,,,,,2026-12-18,not found
+Seagate BarraCuda 2TB 3.5-inch Hard Drive,ST2000DM008,,,,,2026-12-18,not found
+WD Purple 4TB Surveillance Hard Drive,WD43PURZ,,,,,2026-12-18,not found
+Corsair RM750e 750W 80 PLUS Gold Power Supply,RM750e,,,,,2026-12-18,not found
+Cooler Master MWE 650 Bronze V2 Power Supply,MWE 650 Bronze V2,,,,,2026-12-18,not found
+Corsair 4000D Airflow Mid-Tower Case,4000D Airflow,,,,,2026-12-18,not found
+NZXT H5 Flow Mid-Tower Case,H5 Flow,,,,,2026-12-18,not found
+DeepCool AK400 CPU Air Cooler,AK400,,,,,2026-12-18,not found
+Samsung T7 1TB Portable SSD,MU-PC1T0,,,,,2026-12-18,not found
+Seagate Expansion 2TB Portable Hard Drive,STKM2000400,,,,,2026-12-18,not found
+WD My Passport 2TB Portable Hard Drive,My Passport 2TB,,,,,2026-12-18,not found
+SanDisk Ultra Flair 64GB USB 3.0 Flash Drive,SDCZ73-064G,,,,,2026-12-18,not found
+SanDisk Extreme 128GB microSDXC Card,SDSQXAA-128G,,,,,2026-12-18,not found
+TP-Link Archer C6 AC1200 Dual-Band Wi-Fi Router,Archer C6,5500,Dukatech,https://dukatech.co.ke/tp-link-ac1200-wireless-mu-mimo-gigabit-wi-fi-5-router-tl-archer-c6/,TP-Link AC1200 Wireless MU-MIMO Gigabit Wi-Fi 5 Router – TL-ARCHER C6,2026-12-18,medium
+TP-Link Archer AX55 AX3000 Wi-Fi 6 Router,Archer AX55,,,,,2026-12-18,not found
+MikroTik hAP ax2 Wi-Fi 6 Router,C52iG-5HaxD2HaxD-TC,,,,,2026-12-18,not found
+MikroTik hEX RB750Gr3 Gigabit Router,RB750Gr3,,,,,2026-12-18,not found
+TP-Link Deco X20 AX1800 Mesh Wi-Fi 6 System (2-pack),Deco X20 (2-pack),,,,,2026-12-18,not found
+TP-Link Deco M4 AC1200 Mesh Wi-Fi System (3-pack),Deco M4 (3-pack),,,,,2026-12-18,not found
+TP-Link TL-SG108 8-Port Gigabit Desktop Switch,TL-SG108,,,,,2026-12-18,not found
+Ubiquiti UniFi Switch Lite 8 PoE,USW-Lite-8-PoE,,,,,2026-12-18,not found
+MikroTik CRS326-24G-2S+RM Cloud Router Switch,CRS326-24G-2S+RM,,,,,2026-12-18,not found
+Cisco Catalyst 1000-24T-4G-L Switch,C1000-24T-4G-L,,,,,2026-12-18,not found
+Ubiquiti UniFi U6 Lite Wi-Fi 6 Access Point,U6-Lite,,,,,2026-12-18,not found
+TP-Link EAP225 AC1350 Ceiling Access Point,EAP225,8500,Dukatech,https://dukatech.co.ke/tp-link-ac1350-wireless-mu-mimo-gigabit-ceiling-mount-access-point-tl-eap225/,TP-Link AC1350 Wireless MU-MIMO Gigabit Ceiling Mount Access Point – TL-EAP225,2026-12-18,medium
+TP-Link TL-MR6400 4G LTE Router,TL-MR6400,7899,Avechi,https://avechi.co.ke/product/tp-link-300mbps-4g-router-tl-mr6400/,TP Link 300mbps 4G Router TL-MR6400,2026-12-18,medium
+Ubiquiti NanoStation 5AC Loco Outdoor CPE,Loco5AC,10000,Dukatech,https://dukatech.co.ke/ubiquiti-airmax-nanostation-5ac-loco-loco5ac/,Ubiquiti airMAX NanoStation 5AC Loco Loco5AC,2026-12-18,medium
+TP-Link CPE210 2.4GHz Outdoor CPE,CPE210,,,,,2026-12-18,not found
+"Cat6 UTP Network Cable, 305m Box",Cat6 UTP 305m,,,,,2026-12-18,not found
+6U Wall-Mount Network Cabinet,6U wall cabinet,,,,,2026-12-18,not found
+Epson EcoTank L3250 Wi-Fi All-in-One Ink Tank Printer,L3250,25000,Elix Computers,https://www.elixcomputers.co.ke/product/epson-eco-tank-l3250-a4-wi-fi-all-in-one-ink-tank-printer/,Epson Eco-Tank L3250 A4 Wi-Fi All-in-One Ink Tank Printer,2026-12-18,high
+Epson EcoTank L3250 Wi-Fi All-in-One Ink Tank Printer,L3250,25999,Avechi,https://avechi.co.ke/product/epson-eco-tank-l3250-wi-fi-ink-tank-printer/,Epson Eco tank L3250 wi-fi Ink Tank Wireless Printer,2026-12-18,high
+Epson EcoTank L3250 Wi-Fi All-in-One Ink Tank Printer,L3250,27000,Dukatech,https://dukatech.co.ke/epson-eco-tank-l3250-a4-wi-fi-all-in-one-ink-tank-printer/,Epson Eco-Tank L3250 A4 Wi-Fi All-in-One Ink Tank Printer,2026-12-18,high
+Epson EcoTank L3250 Wi-Fi All-in-One Ink Tank Printer,L3250,29999,Laptops Kenya,https://laptopskenya.co.ke/product/epson-l3250-ecotank-all-in-one-ink-tank-printer-wireless/,Epson L3250 EcoTank All-in-One Ink Tank Printer (Wireless),2026-12-18,high
+Epson EcoTank L3210 All-in-One Ink Tank Printer,L3210,24299,Avechi,https://avechi.co.ke/product/epson-eco-tank-l3210-ink-tank-printer/,Epson L3210 Multi-function Color Inkjet Printer,2026-12-18,high
+Epson EcoTank L3210 All-in-One Ink Tank Printer,L3210,20500,Laptops Kenya,https://laptopskenya.co.ke/product/epson-ecotank-l3210-a4-all-in-one-ink-tank-printer/,Epson EcoTank L3210 A4 All-in-One Ink Tank Printer,2026-12-18,high
+HP Smart Tank 515 Wireless All-in-One Printer,Smart Tank 515,,,,,2026-12-18,not found
+Canon PIXMA G3410 MegaTank Wireless Printer,PIXMA G3410,22500,Gadgets Leo,https://gadgetsleo.com/product/canon-pixma-g3410-a4-colour-multifunction-printer/,Canon PIXMA G3410 A4 Colour Multifunction Printer,2026-12-18,high
+Canon PIXMA G3410 MegaTank Wireless Printer,PIXMA G3410,25500,Dukatech,https://dukatech.co.ke/canon-pixma-g3410-a4-color-multifunction-printer/,Canon PIXMA G3410 A4 Color Multifunction Printer,2026-12-18,high
+HP LaserJet Pro 4003dn Printer,LaserJet Pro 4003dn,,,,,2026-12-18,not found
+Brother HL-L2350DW Wireless Mono Laser Printer,HL-L2350DW,,,,,2026-12-18,not found
+Canon i-SENSYS LBP6030 Mono Laser Printer,LBP6030,,,,,2026-12-18,not found
+Kyocera ECOSYS M2040dn Mono Laser MFP,ECOSYS M2040dn,,,,,2026-12-18,not found
+Canon CanoScan LiDE 300 Flatbed Scanner,LiDE 300,17500,Laptops Kenya,https://laptopskenya.co.ke/product/canon-scanner-lide-300/,Canon Scanner Lide 300,2026-12-18,medium
+Fujitsu ScanSnap iX1600 Document Scanner,ScanSnap iX1600,,,,,2026-12-18,not found
+"Epson 003 Ink Bottle Set (Black, Cyan, Magenta, Yellow)",003,,,,,2026-12-18,not found
+HP 85A Black Toner Cartridge (CE285A),CE285A,9500,Dukatech,https://dukatech.co.ke/hp-85a-black-original-laserjet-toner-cartridge-ce285a/,HP 85A Black Original LaserJet Toner Cartridge – CE285A,2026-12-18,medium
+Double A A4 Copy Paper 80gsm (500 sheets),A4 80gsm,,,,,2026-12-18,not found
+Epson TM-T20III Thermal Receipt Printer,TM-T20III,,,,,2026-12-18,not found
+Zebra ZD220 Desktop Label Printer,ZD220,,,,,2026-12-18,not found
+Zebra DS2208 1D/2D Barcode Scanner,DS2208,,,,,2026-12-18,not found
+Dell P2422H 24-inch Full HD IPS Monitor,P2422H,,,,,2026-12-18,not found
+HP M24f 24-inch Full HD IPS Monitor,M24f,23499,Avechi,https://avechi.co.ke/product/hp-m24fe-24-full-hd-monitor/,HP M24Fe 24&#8221; Full HD Monitor,2026-12-18,"rejected on review: listing is the M24fe, a different model"
+Samsung 27-inch Essential S3 Full HD Monitor,LS27C330,,,,,2026-12-18,not found
+LG 27UP850-W 27-inch 4K USB-C Monitor,27UP850-W,,,,,2026-12-18,not found
+Dell UltraSharp U2723QE 27-inch 4K USB-C Hub Monitor,U2723QE,,,,,2026-12-18,not found
+ASUS ZenScreen MB16ACV 15.6-inch Portable Monitor,MB16ACV,,,,,2026-12-18,not found
+Lenovo ThinkVision M14 14-inch Portable Monitor,ThinkVision M14,,,,,2026-12-18,not found
+Samsung 55-inch Crystal UHD CU7000 4K Smart TV,UA55CU7000,,,,,2026-12-18,not found
+Hisense 43-inch A4 Full HD Smart TV,43A4,24299,Avechi,https://avechi.co.ke/product/hisense-43a4ken-43-inch-fhd-smart-tv/,Hisense 43A4KEN 43 inch Smart TV,2026-12-18,medium
+Hisense 43-inch A4 Full HD Smart TV,43A4,28000,Dukatech,https://dukatech.co.ke/hisense-43a4ken-43-inch-smart-fhd-tv/,Hisense 43A4KEN 43-inch Smart FHD TV,2026-12-18,medium
+Hisense 43-inch A4 Full HD Smart TV,43A4,35999,Laptops Kenya,https://laptopskenya.co.ke/product/hisense-43a4h-43inch-fhd-smart-tv/,Hisense 43A4H 43inch FHD Smart TV,2026-12-18,medium
+LG 55-inch OLED evo C3 4K Smart TV,OLED55C3,,,,,2026-12-18,not found
+Epson EB-X51 XGA 3LCD Projector,EB-X51,77999,Laptops Kenya,https://laptopskenya.co.ke/product/epson-eb-x51-xga-3lcd-projector-3800-lumens/,Epson EB-X51 XGA 3LCD Projector 3800 Lumens,2026-12-18,medium
+BenQ MW560 WXGA DLP Projector,MW560,,,,,2026-12-18,not found
+100-inch Tripod Projector Screen,100-inch tripod,,,,,2026-12-18,not found
+Sony WH-1000XM5 Wireless Noise Cancelling Headphones,WH-1000XM5,32500,Phone Place Kenya,https://www.phoneplacekenya.com/product/sony-wh-1000xm5-headphones/,Sony WH-1000XM5 Headphones,2026-12-18,high
+Sony WH-1000XM5 Wireless Noise Cancelling Headphones,WH-1000XM5,30500,Gadgets Leo,https://gadgetsleo.com/product/sony-wh-1000xm5/,Sony WH-1000XM5,2026-12-18,high
+Sony WH-1000XM5 Wireless Noise Cancelling Headphones,WH-1000XM5,29499,Avechi,https://avechi.co.ke/product/sony-wh-1000xm5-wireless-noise-cancelling-headphones/,Sony WH-1000XM5 Wireless Noise Cancelling Headphones,2026-12-18,high
+Sony WH-CH520 Wireless Headphones,WH-CH520,8500,Phone Place Kenya,https://www.phoneplacekenya.com/product/sony-wh-ch520/,Sony WH-CH520,2026-12-18,medium
+Sony WH-CH520 Wireless Headphones,WH-CH520,6000,Gadgets Leo,https://gadgetsleo.com/product/sony-wh-ch520/,Sony WH-CH520,2026-12-18,medium
+Sony WH-CH520 Wireless Headphones,WH-CH520,5199,Avechi,https://avechi.co.ke/product/sony-wh-ch520-wireless-headphones-2/,Sony WH-CH520 Wireless Headphones,2026-12-18,medium
+JBL Tune 510BT Wireless On-Ear Headphones,Tune 510BT,6000,Phone Place Kenya,https://www.phoneplacekenya.com/product/jbl-tune-510bt/,JBL Tune 510BT,2026-12-18,medium
+JBL Tune 510BT Wireless On-Ear Headphones,Tune 510BT,4499,Avechi,https://avechi.co.ke/product/jbl-tune-510bt-wireless-on-ear-headphones/,JBL Tune 510BT Wireless on ear headphones,2026-12-18,medium
+JBL Flip 6 Portable Bluetooth Speaker,Flip 6,12800,Phone Place Kenya,https://www.phoneplacekenya.com/product/jbl-flip-6/,JBL Flip 6,2026-12-18,medium
+JBL Flip 6 Portable Bluetooth Speaker,Flip 6,11999,Avechi,https://avechi.co.ke/product/jbl-flip-6-portable-waterproof-bluetooth-speaker/,JBL Flip 6 Portable Waterproof Bluetooth Speaker,2026-12-18,medium
+JBL Flip 6 Portable Bluetooth Speaker,Flip 6,15999,Laptops Kenya,https://laptopskenya.co.ke/product/jbl-flip-6/,JBL Flip 6,2026-12-18,medium
+JBL Charge 5 Portable Bluetooth Speaker,Charge 5,18500,Phone Place Kenya,https://www.phoneplacekenya.com/product/jbl-charge-5/,JBL Charge 5,2026-12-18,medium
+JBL Charge 5 Portable Bluetooth Speaker,Charge 5,14499,Avechi,https://avechi.co.ke/product/jbl-charge-5-portable-bluetooth-speaker/,JBL Charge 5 Portable Bluetooth Speaker,2026-12-18,medium
+JBL Charge 5 Portable Bluetooth Speaker,Charge 5,23999,Laptops Kenya,https://laptopskenya.co.ke/product/jbl-charge-5/,JBL Charge 5,2026-12-18,medium
+JBL Go 3 Portable Speaker,Go 3,8000,Phone Place Kenya,https://www.phoneplacekenya.com/product/jbl-go-3/,JBL GO 3,2026-12-18,medium
+JBL Go 3 Portable Speaker,Go 3,4499,Avechi,https://avechi.co.ke/product/jbl-go-3-portable-bluetooth-speaker/,JBL GO 3 Portable Bluetooth Speaker,2026-12-18,medium
+JBL PartyBox 110 Party Speaker,PartyBox 110,48000,Phone Place Kenya,https://www.phoneplacekenya.com/product/jbl-partybox-club-110/,JBL PartyBox 110,2026-12-18,medium
+JBL PartyBox 110 Party Speaker,PartyBox 110,39950,Gadgets Leo,https://gadgetsleo.com/product/jbl-partybox-110/,JBL PartyBox 110,2026-12-18,medium
+JBL PartyBox 110 Party Speaker,PartyBox 110,40899,Avechi,https://avechi.co.ke/product/jbl-partybox-110-portable-party-speaker/,JBL  Partybox 110 Portable Party Speaker,2026-12-18,medium
+JBL PartyBox 110 Party Speaker,PartyBox 110,50999,Laptops Kenya,https://laptopskenya.co.ke/product/jbl-partybox-110/,JBL PartyBox 110,2026-12-18,medium
+Samsung HW-B550 2.1ch Soundbar,HW-B550,34899,Gadgets Leo,https://gadgetsleo.com/product/samsung-hw-b550-2-1ch-soundbar/,Samsung HW-B550 2.1ch Soundbar,2026-12-18,high
+Samsung HW-B550 2.1ch Soundbar,HW-B550,34499,Avechi,https://avechi.co.ke/product/samsung-hw-b550-2-1ch-410w-soundbar/,Samsung HW-B550 2.1CH 410W Soundbar,2026-12-18,high
+Samsung HW-B550 2.1ch Soundbar,HW-B550,39999,Laptops Kenya,https://laptopskenya.co.ke/product/2-1-channel-configuration-up-to-410w-of-total-power-dolby-dts-2-channel-dts-virtualx-bluetooth-audio-streaming-external-subwoofer-hdmi-optical-inputs-hdmi-output-with-arc-usb-audio-playback-inc/,Samsung HW-B550 410W 2.1-ch Soundbar,2026-12-18,high
+Shure SM58 Dynamic Vocal Microphone,SM58,,,,,2026-12-18,not found
+RØDE NT-USB Mini USB Microphone,NT-USB Mini,18950,Gadgets Leo,https://gadgetsleo.com/product/rode-nt-usb-mini-mic/,RØDE NT-USB Mini Mic,2026-12-18,medium
+BOYA BY-M1 Lavalier Microphone,BY-M1,,,,,2026-12-18,not found
+Logitech C920 HD Pro Webcam,C920,12499,Avechi,https://avechi.co.ke/product/logitech-c920e-hd-webcam/,Logitech C920E HD Webcam,2026-12-18,rejected on review: listing is the C920e (business variant)
+Logitech C920 HD Pro Webcam,C920,13500,Dukatech,https://dukatech.co.ke/logitech-c920e-hd-pro-webcam-960-001360/,Logitech C920e HD Pro Webcam – 960-001360,2026-12-18,rejected on review: listing is the C920e (business variant)
+Logitech C270 HD Webcam,C270,3800,Gadgets Leo,https://gadgetsleo.com/product/logitech-c270-720p-webcam/,Logitech C270 720p Webcam,2026-12-18,high
+Logitech C270 HD Webcam,C270,3499,Avechi,https://avechi.co.ke/product/logitech-c270-hd-webcam/,Logitech C270 HD Webcam,2026-12-18,high
+Logitech C270 HD Webcam,C270,4000,Dukatech,https://dukatech.co.ke/logitech-c270-hd-webcam-dark-grey-960-001063/,Logitech C270 HD Webcam – Dark Grey – 960-001063,2026-12-18,high
+Logitech Brio 4K Webcam,Brio 4K,,,,,2026-12-18,not found
+Razer Kiyo Streaming Webcam,Kiyo,,,,,2026-12-18,not found
+Apple TV 4K (3rd generation),Apple TV 4K,39500,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-tv-4k-gen-3/,Apple TV 4K 3rd Gen,2026-12-18,medium
+Apple TV 4K (3rd generation),Apple TV 4K,24000,Elix Computers,https://www.elixcomputers.co.ke/product/apple-tv-4k-3rd-gen-64gb-wi-fi/,Apple TV 4K (3rd Gen) 64GB &#8211; Wi-Fi,2026-12-18,medium
+Apple TV 4K (3rd generation),Apple TV 4K,20500,Gadgets Leo,https://gadgetsleo.com/product/apple-tv-4k/,Apple TV 4K (3rd Generation),2026-12-18,medium
+Apple TV 4K (3rd generation),Apple TV 4K,19899,Avechi,https://avechi.co.ke/product/apple-tv-4k-hdr-32gb/,Apple TV 4K HDR 32GB,2026-12-18,medium
+Xiaomi TV Box S (2nd Gen) 4K Google TV,TV Box S 2nd Gen,,,,,2026-12-18,not found
+APC Back-UPS 1200VA BX1200MI,BX1200MI,,,,,2026-12-18,not found
+APC Easy UPS 650VA BV650I,BV650I,,,,,2026-12-18,not found
+APC Smart-UPS SRT 1000VA Online UPS,SRT1000XLI,,,,,2026-12-18,not found
+APC Essential SurgeArrest 5-Outlet Surge Protector,PM5-UK,,,,,2026-12-18,not found
+EcoFlow RIVER 2 Portable Power Station,RIVER 2,,,,,2026-12-18,not found
+EcoFlow DELTA 2 Portable Power Station,DELTA 2,,,,,2026-12-18,not found
+Jackery Explorer 300 Plus Portable Power Station,Explorer 300 Plus,,,,,2026-12-18,not found
+EcoFlow 110W Portable Solar Panel,110W Solar Panel,,,,,2026-12-18,not found
+Hikvision 2MP Turbo HD Bullet Camera DS-2CE16D0T-IRF,DS-2CE16D0T-IRF,,,,,2026-12-18,not found
+Hikvision 2MP Turbo HD Dome Camera DS-2CE56D0T-IRPF,DS-2CE56D0T-IRPF,,,,,2026-12-18,not found
+Hikvision 4MP IP Bullet Camera DS-2CD1043G0-I,DS-2CD1043G0-I,,,,,2026-12-18,not found
+Hikvision 8-Channel Turbo HD DVR DS-7208HGHI-K1,DS-7208HGHI-K1,,,,,2026-12-18,not found
+Hikvision 4-Channel PoE NVR DS-7604NI-K1/4P,DS-7604NI-K1/4P,,,,,2026-12-18,not found
+TP-Link Tapo C200 Pan/Tilt Wi-Fi Camera,Tapo C200,4000,Dukatech,https://dukatech.co.ke/tp-link-tapo-c200c-pan-tilt-home-security-wi-fi-camera/,TP Link Tapo C200C Pan Tilt Home Security Wi-Fi Camera,2026-12-18,medium
+TP-Link Tapo C310 Outdoor Wi-Fi Camera,Tapo C310,,,,,2026-12-18,not found
+Ring Video Doorbell (2nd Gen),Video Doorbell 2nd Gen,,,,,2026-12-18,not found
+ZKTeco Fingerprint Access Control & Time Attendance Terminal,F18,,,,,2026-12-18,not found
+Ajax StarterKit Wireless Alarm Kit,StarterKit,,,,,2026-12-18,not found
+Amazon Echo Dot (5th Gen) Smart Speaker,Echo Dot 5th Gen,6999,Gadgets Leo,https://gadgetsleo.com/product/amazon-echo-dot-5th-gen/,Amazon Echo Dot 5th Gen,2026-12-18,medium
+Amazon Echo Dot (5th Gen) Smart Speaker,Echo Dot 5th Gen,8499,Avechi,https://avechi.co.ke/product/amazon-echo-dot-5th-gen-smart-bluetooth-speaker/,Amazon Echo Dot 5th Gen Smart Bluetooth Speaker,2026-12-18,medium
+Google Nest Mini (2nd Gen),Nest Mini,7499,Avechi,https://avechi.co.ke/product/google-nest-mini-2nd-gen-smart-speaker/,Google Nest Mini (2nd Generation) Smart Speaker,2026-12-18,medium
+Google Nest Hub (2nd Gen) Smart Display,Nest Hub 2nd Gen,,,,,2026-12-18,not found
+TP-Link Tapo P100 Mini Smart Wi-Fi Plug,Tapo P100,2300,Dukatech,https://dukatech.co.ke/tp-link-tl-tapo-p100-1-mini-smart-wi-fi-socket/,TP-Link TL-TAPO P100-1 Mini Smart Wi-Fi Socket,2026-12-18,medium
+TP-Link Tapo L530E Multicolour Smart Bulb,Tapo L530E,,,,,2026-12-18,not found
+Philips Hue White and Colour Ambiance Starter Kit,White and Colour Ambiance E27,,,,,2026-12-18,not found
+Sonoff BASICR2 Wi-Fi Smart Switch,BASICR2,,,,,2026-12-18,not found
+TP-Link Tapo H100 Smart Hub with T110 Contact Sensor,Tapo H100 + T110,,,,,2026-12-18,not found
+Canon EOS R50 Mirrorless Camera with RF-S 18-45mm Lens,EOS R50,95000,Elix Computers,https://www.elixcomputers.co.ke/product/canon-eos-r50-mirrorless-camera-with-18-45mmblack/,Canon EOS R50 Mirrorless Camera with 18-45mm(Black),2026-12-18,medium
+Canon EOS R50 Mirrorless Camera with RF-S 18-45mm Lens,EOS R50,78000,Gadgets Leo,https://gadgetsleo.com/product/canon-eos-r50-single-lens/,Canon EOS R50 Single Lens,2026-12-18,medium
+Canon EOS R50 Mirrorless Camera with RF-S 18-45mm Lens,EOS R50,95199,Avechi,https://avechi.co.ke/product/canon-eos-r50-content-creator-kit/,Canon EOS R50 Content Creator Kit,2026-12-18,medium
+Canon EOS R50 Mirrorless Camera with RF-S 18-45mm Lens,EOS R50,96000,Dukatech,https://dukatech.co.ke/canon-eos-r50-content-creator-kit/,Canon EOS R50 Content Creator Kit,2026-12-18,medium
+Canon EOS 2000D DSLR with EF-S 18-55mm Lens,EOS 2000D,50000,Elix Computers,https://www.elixcomputers.co.ke/product/canon-eos-2000d-dslr-camera-with-18-55mm-lens/,Canon EOS 2000D DSLR Camera with 18-55mm Lens,2026-12-18,high
+Canon EOS 2000D DSLR with EF-S 18-55mm Lens,EOS 2000D,49000,Gadgets Leo,https://gadgetsleo.com/product/canon-eos-2000d-dslr-camera-with-18-55mm-iii-lens-kit/,Canon EOS 2000D DSLR Camera With 18-55mm III lens kit,2026-12-18,high
+Canon EOS 2000D DSLR with EF-S 18-55mm Lens,EOS 2000D,48399,Avechi,https://avechi.co.ke/product/canon-eos-2000d-ef-s-18-55-is-iii-kit-dslr-camera/,Canon EOS 2000D EF-S 18-55 IS III KIT DSLR Camera,2026-12-18,high
+Canon EOS 2000D DSLR with EF-S 18-55mm Lens,EOS 2000D,55000,Laptops Kenya,https://laptopskenya.co.ke/product/canon-eos-2000d-dslr-camera-with-18-55mm-lens/,Canon EOS 2000D DSLR Camera with 18-55mm Lens,2026-12-18,high
+Sony ZV-E10 Mirrorless Vlog Camera,ZV-E10,,,,,2026-12-18,not found
+Sony Alpha 7 IV Full-Frame Mirrorless Camera,ILCE-7M4,,,,,2026-12-18,not found
+Nikon D7500 DSLR Body,D7500,,,,,2026-12-18,not found
+GoPro HERO12 Black Action Camera,HERO12 Black,,,,,2026-12-18,not found
+DJI Osmo Action 4 Action Camera,Osmo Action 4,58500,Phone Place Kenya,https://www.phoneplacekenya.com/product/dji-osmo-action-4-standard-combo/,DJI Osmo Action 4 Standard Combo,2026-12-18,medium
+DJI Osmo Action 4 Action Camera,Osmo Action 4,44000,Gadgets Leo,https://gadgetsleo.com/product/dji-osmo-action-4-standard-combo/,DJI Osmo Action 4 Standard Combo,2026-12-18,medium
+DJI Osmo Action 4 Action Camera,Osmo Action 4,35999,Avechi,https://avechi.co.ke/product/dji-osmo-action-4-action-camera-standard-combo/,DJI OSMO Action 4 Action Camera Standard Combo,2026-12-18,medium
+DJI Osmo Pocket 3 Gimbal Camera,Osmo Pocket 3,57500,Phone Place Kenya,https://www.phoneplacekenya.com/product/dji-osmo-pocket-3-creator-combo/,DJI Osmo Pocket 3 Creator Combo,2026-12-18,medium
+DJI Osmo Pocket 3 Gimbal Camera,Osmo Pocket 3,75000,Elix Computers,https://www.elixcomputers.co.ke/product/dji-osmo-pocket-3-creator-combo/,Dji osmo pocket 3 creator combo,2026-12-18,medium
+DJI Osmo Pocket 3 Gimbal Camera,Osmo Pocket 3,46500,Gadgets Leo,https://gadgetsleo.com/product/dji-osmo-pocket-3-camera/,DJI OSMO POCKET 3 Camera,2026-12-18,medium
+DJI Osmo Pocket 3 Gimbal Camera,Osmo Pocket 3,48999,Avechi,https://avechi.co.ke/product/dji-osmo-pocket-3-standard-camera/,DJI OSMO Pocket 3 Standard Camera,2026-12-18,medium
+DJI Mini 4 Pro Drone,Mini 4 Pro,,,,,2026-12-18,not found
+DJI Osmo Mobile 6 Smartphone Gimbal,Osmo Mobile 6,14000,Phone Place Kenya,https://www.phoneplacekenya.com/product/dji-osmo-mobile-6/,DJI Osmo Mobile 6,2026-12-18,high
+DJI Osmo Mobile 6 Smartphone Gimbal,Osmo Mobile 6,13999,Gadgets Leo,https://gadgetsleo.com/product/dji-osmo-mobile-6/,DJI Osmo Mobile 6,2026-12-18,high
+DJI Osmo Mobile 6 Smartphone Gimbal,Osmo Mobile 6,13799,Avechi,https://avechi.co.ke/product/dji-osmo-mobile-6-gimbal/,DJI OSMO Mobile 6 Gimbal,2026-12-18,high
+Canon EF 50mm f/1.8 STM Lens,EF 50mm f/1.8 STM,22599,Avechi,https://avechi.co.ke/product/canon-lens-ef-50mm-f-1-8-stm/,Canon LENS EF 50MM F/1.8 STM,2026-12-18,medium
+Canon RF 50mm f/1.8 STM Lens,RF 50mm f/1.8 STM,31500,Elix Computers,https://www.elixcomputers.co.ke/product/canon-rf-50mm-f-1-8-stm-lens/,Canon RF 50mm f/1.8 STM Lens,2026-12-18,medium
+Godox SL60W LED Video Light,SL60W,,,,,2026-12-18,not found
+Manfrotto Compact Action Tripod,Compact Action,,,,,2026-12-18,not found
+Microsoft 365 Personal (1-year subscription),Microsoft 365 Personal,,,,,2026-12-18,not found
+Microsoft 365 Family (1-year subscription),Microsoft 365 Family,,,,,2026-12-18,not found
+Microsoft Office Home 2024,Office Home 2024,,,,,2026-12-18,not found
+Microsoft Windows 11 Pro (Retail Licence),Windows 11 Pro,8499,Laptops Kenya,https://laptopskenya.co.ke/product/microsoft-windows-11-pro-usb-flash-drive-license-key/,Microsoft Windows 11 Pro USB Flash Drive License Key,2026-12-18,medium
+Microsoft Windows 11 Home (Retail Licence),Windows 11 Home,,,,,2026-12-18,not found
+"Bitdefender Total Security (5 devices, 1 year)",Total Security,,,,,2026-12-18,not found
+"Norton 360 Deluxe (5 devices, 1 year)",360 Deluxe,,,,,2026-12-18,not found
+"ESET HOME Security Essential (1 device, 1 year)",HOME Security Essential,,,,,2026-12-18,not found
+Logitech MK270 Wireless Keyboard and Mouse Combo,MK270,3199,Avechi,https://avechi.co.ke/product/logitech-mk270-wireless-keyboard-and-mouse-combo-2/,Logitech MK270 Wireless Keyboard And Mouse Combo,2026-12-18,medium
+Logitech MK270 Wireless Keyboard and Mouse Combo,MK270,3900,Dukatech,https://dukatech.co.ke/logitech-mk270-wireless-keyboard-and-mouse-combo/,Logitech MK270 Wireless Keyboard and Mouse Combo,2026-12-18,medium
+Logitech MX Master 3S Wireless Mouse,MX Master 3S,13999,Gadgets Leo,https://gadgetsleo.com/product/logitech-mx-master-3s-graphite/,Logitech MX Master 3s Graphite,2026-12-18,high
+Logitech MX Master 3S Wireless Mouse,MX Master 3S,13799,Avechi,https://avechi.co.ke/product/logitech-mx-master-3s-wireless-mouse/,Logitech MX Master 3s Wireless Mouse,2026-12-18,high
+Logitech M185 Wireless Mouse,M185,1700,Gadgets Leo,https://gadgetsleo.com/product/logitech-m185-wireless-mouse/,Logitech M185 Wireless Mouse,2026-12-18,medium
+Logitech M185 Wireless Mouse,M185,1699,Avechi,https://avechi.co.ke/product/logitech-m185-compact-wireless-mouse/,Logitech M185 Compact Wireless Mouse,2026-12-18,medium
+Logitech M185 Wireless Mouse,M185,2200,Dukatech,https://dukatech.co.ke/logitech-m185-wireless-mouse/,Logitech M185 Wireless Mouse,2026-12-18,medium
+Logitech M185 Wireless Mouse,M185,2000,Laptops Kenya,https://laptopskenya.co.ke/product/logitech-m185-wireless-mouse-2/,LOGITECH M185 Wireless Mouse,2026-12-18,medium
+Logitech K380 Multi-Device Bluetooth Keyboard,K380,,,,,2026-12-18,not found
+Anker 341 USB-C Hub (7-in-1),341 USB-C Hub,,,,,2026-12-18,not found
+UGREEN 4K HDMI 2.0 Cable (2m),HDMI 2.0 2m,,,,,2026-12-18,not found
+HP 15-fd0000 15.6-inch Laptop,15-fd0000,,,,,2026-12-18,not found
+HP 255 G10 Laptop,255 G10,,,,,2026-12-18,not found
+HP Pavilion 15-eg3000 Laptop,Pavilion 15-eg3000,,,,,2026-12-18,not found
+HP Envy x360 14 2-in-1 Laptop,Envy x360 14,114995,Laptops Kenya,https://laptopskenya.co.ke/product/hp-envy-x360-14-es1023dx-core-7-150u-16gb-ram-512gb-ssd-win-11-home-14-inch-fhd-touch-natural-silver-fingerprint-backlit/,"HP Envy X360 14-ES1023dx Core 7-150U, 16GB Ram, 512GB SSD, Win 11 Home, 14-inch FHD Touch, Natural Silver, Fingerprint, Backlit",2026-12-18,medium
+Dell Inspiron 15 3530 Laptop,Inspiron 15 3530,,,,,2026-12-18,not found
+Dell Inspiron 14 5440 Laptop,Inspiron 14 5440,,,,,2026-12-18,not found
+Dell Vostro 3520 Laptop,Vostro 3520,99950,Gadgets Leo,https://gadgetsleo.com/product/dell-vostro-3520-core-i7-1255u-16gb-ram-512gb-ssd-ubuntu/,Dell Vostro 3520 | Core i7 (1255u) | 16GB RAM | 512GB SSD | 15.6 Inch | Ubuntu,2026-12-18,medium
+Lenovo IdeaPad Slim 3 15IRU8 Laptop,IdeaPad Slim 3 15IRU8,,,,,2026-12-18,not found
+Lenovo IdeaPad Slim 5 14 Laptop,IdeaPad Slim 5 14,,,,,2026-12-18,not found
+Lenovo V15 G4 Laptop,V15 G4,,,,,2026-12-18,not found
+ASUS Vivobook Go 15 E1504F Laptop,Vivobook Go 15 E1504F,,,,,2026-12-18,not found
+ASUS Zenbook 14 OLED UX3405 Laptop,Zenbook 14 OLED UX3405,,,,,2026-12-18,not found
+Acer Aspire Lite AL15 Laptop,Aspire Lite AL15,,,,,2026-12-18,not found
+Acer Swift Go 14 Laptop,Swift Go 14,,,,,2026-12-18,not found
+Huawei MateBook D 15 Laptop,MateBook D 15,,,,,2026-12-18,not found
+Samsung Galaxy Book4 Laptop,Galaxy Book4,,,,,2026-12-18,not found
+HP ProBook 440 G10 Laptop,ProBook 440 G10,90999,Avechi,https://avechi.co.ke/product/hp-probook-440-g10-14-i5-13th-gen-8gb-512gb-ssd-dos/,Hp Probook 440 G10 14&#8221; i5 13th Gen 8GB 512GB SSD DOS,2026-12-18,medium
+HP ProBook 440 G10 Laptop,ProBook 440 G10,134999,Laptops Kenya,https://laptopskenya.co.ke/product/hp-probook-440-g10-14inch-core-i7-13th-gen-8gb-ram-512gb-ssd/,HP ProBook 440 G10 Core i7 13th Gen 8GB RAM 512GB SSD,2026-12-18,medium
+HP EliteBook 640 G10 Laptop,EliteBook 640 G10,,,,,2026-12-18,not found
+HP EliteBook 860 G10 Laptop,EliteBook 860 G10,,,,,2026-12-18,not found
+Dell Latitude 3540 Laptop,Latitude 3540,,,,,2026-12-18,not found
+Dell Latitude 7440 Laptop,Latitude 7440,,,,,2026-12-18,not found
+Lenovo ThinkPad L14 Gen 4 Laptop,ThinkPad L14 Gen 4,168999,Gadgets Leo,https://gadgetsleo.com/product/lenovo-thinkpad-l14-gen-4/,"Lenovo ThinkPad L14 Gen 4 U7(255u) 14 &#8220;, DOS, 16GB RAM, 512GB SSD",2026-12-18,medium
+Lenovo ThinkPad X1 Carbon Gen 11 Laptop,ThinkPad X1 Carbon Gen 11,219995,Laptops Kenya,https://laptopskenya.co.ke/product/lenovo-thinkpad-x1-carbon-gen-11-core-i7-13th-gen-16-gb-ram-512-gb-ssd-14-screen/,"Lenovo Thinkpad x1 Carbon Gen 11, Core i7-13th Gen, 16 GB RAM, 512 GB SSD, 14&#8243; Screen",2026-12-18,medium
+Lenovo ThinkBook 15 G4 Laptop,ThinkBook 15 G4,72995,Laptops Kenya,https://laptopskenya.co.ke/product/lenovo-thinkbook-15-g4-core-i5-1235u8gb512ssddos15-6%e2%80%b3/,LENOVO THINKBOOK 15 G4 CORE I5-1235U|8GB|512SSD|DOS|15.6″,2026-12-18,medium
+ASUS ExpertBook B1 B1502 Laptop,ExpertBook B1502,,,,,2026-12-18,not found
+Apple MacBook Air 13-inch (M3),MacBook Air 13 M3,,,,,2026-12-18,not found
+Apple MacBook Air 15-inch (M3),MacBook Air 15 M3,,,,,2026-12-18,not found
+Apple MacBook Pro 16-inch (M3 Pro),MacBook Pro 16 M3 Pro,,,,,2026-12-18,not found
+Acer Chromebook 314,Chromebook 314,,,,,2026-12-18,not found
+HP Chromebook 14a,Chromebook 14a,,,,,2026-12-18,not found
+HP Pro Tower 290 G9 Desktop,Pro Tower 290 G9,134950,Gadgets Leo,https://gadgetsleo.com/product/hp-pro-tower-290-g9/,HP Pro Tower 290 G9 | Core i7 | 8GB RAM | 512GB SSD | 21.45 Inch Monitor,2026-12-18,medium
+HP Pro Tower 290 G9 Desktop,Pro Tower 290 G9,69495,Laptops Kenya,https://laptopskenya.co.ke/product/hp-pro-tower-290-g9-core-i5-135008gb512ssddoscpu-only/,"HP PRO TOWER 290 G9 CORE I5-13500,8GB,512SSD,DOS,CPU ONLY",2026-12-18,medium
+HP Elite Tower 800 G9 Desktop,Elite Tower 800 G9,,,,,2026-12-18,not found
+Dell OptiPlex 7010 Tower Desktop,OptiPlex 7010 Tower,,,,,2026-12-18,not found
+Lenovo ThinkCentre M70s Gen 4 Desktop,ThinkCentre M70s Gen 4,,,,,2026-12-18,not found
+Dell Precision 3660 Tower Workstation,Precision 3660,,,,,2026-12-18,not found
+Lenovo ThinkStation P360 Tower Workstation,ThinkStation P360,,,,,2026-12-18,not found
+HP 24-cr0000 All-in-One PC,24-cr0000 AIO,,,,,2026-12-18,not found
+Dell Inspiron 24 5420 All-in-One PC,Inspiron 24 5420,,,,,2026-12-18,not found
+Lenovo IdeaCentre AIO 3 All-in-One PC,IdeaCentre AIO 3,,,,,2026-12-18,not found
+HPE ProLiant ML30 Gen11 Tower Server,ProLiant ML30 Gen11,,,,,2026-12-18,not found
+HP Prelude 15.6-inch Backpack,Prelude 15.6 Backpack,,,,,2026-12-18,not found
+Targus Classic 15.6-inch Laptop Backpack,Classic 15.6 Backpack,,,,,2026-12-18,not found
+Havit F2056 Laptop Cooling Pad,F2056,,,,,2026-12-18,not found
+HP USB-C Dock G5,USB-C Dock G5,,,,,2026-12-18,not found
+Microsoft Xbox Series S 1TB Console,Xbox Series S 1TB,,,,,2026-12-18,not found
+Nintendo Joy-Con Pair (L/R),Joy-Con Pair,,,,,2026-12-18,not found
+8BitDo Ultimate Wireless Controller,Ultimate Wireless,,,,,2026-12-18,not found
+Sony DualSense Charging Station,DualSense Charging Station,5199,Avechi,https://avechi.co.ke/product/sony-ps5-dualsense-charging-station/,Sony Ps5 Dualsense Charging Station,2026-12-18,medium
+ASUS TUF Gaming F15 Laptop,TUF Gaming F15,160000,Laptops Kenya,https://laptopskenya.co.ke/product/asus-tuf-gaming-f15-fx506lh-hn129t-core-i7-16gb-512gb-ssd-4gb-graphics-windows-10-home-15-6inch-fhd-laptop/,ASUS TUF Gaming F15 FX506LH Core i7 11th gen 16GB 512GB SSD 4GB Graphics Windows 10 Home 15.6inch FHD Laptop,2026-12-18,medium
+ASUS ROG Strix G16 Gaming Laptop,ROG Strix G16,,,,,2026-12-18,not found
+Lenovo LOQ 15 Gaming Laptop,LOQ 15IRH8,,,,,2026-12-18,not found
+HP OMEN 16 Gaming Laptop,OMEN 16,225000,Elix Computers,https://www.elixcomputers.co.ke/product/hp-omen-16-gaming-laptop-core-i7-16gb-ram-1tb-ssd-rtx-4050-6gb-graphics/,HP Omen 16 Gaming Laptop – Core i7 | 16GB RAM | 1TB SSD | RTX 4050 6GB Graphics,2026-12-18,medium
+Dell G15 5530 Gaming Laptop,G15 5530,,,,,2026-12-18,not found
+HP Victus 15L Gaming Desktop,Victus 15L,,,,,2026-12-18,not found
+Lenovo Legion Tower 5 Gaming Desktop,Legion Tower 5,,,,,2026-12-18,not found
+ASUS ROG Strix G16CH Gaming Desktop,ROG Strix G16CH,,,,,2026-12-18,not found
+Samsung Odyssey G5 27-inch QHD Gaming Monitor,Odyssey G5 27,,,,,2026-12-18,not found
+LG UltraGear 27GR75Q 27-inch QHD Monitor,27GR75Q,,,,,2026-12-18,not found
+Logitech G213 Prodigy RGB Gaming Keyboard,G213 Prodigy,,,,,2026-12-18,not found
+SteelSeries Apex 3 Gaming Keyboard,Apex 3,,,,,2026-12-18,not found
+Logitech G102 Lightsync Gaming Mouse,G102 Lightsync,3500,Dukatech,https://dukatech.co.ke/logitech-g102-lightsync-rgb-6-button-usb-gaming-mouse-black/,Logitech G102 LIGHTSYNC RGB 6 Button USB Gaming Mouse,2026-12-18,medium
+Logitech G502 X Gaming Mouse,G502 X,,,,,2026-12-18,not found
+Razer DeathAdder Essential Gaming Mouse,DeathAdder Essential,,,,,2026-12-18,not found
+Razer Basilisk V3 Gaming Mouse,Basilisk V3,,,,,2026-12-18,not found
+HyperX Pulsefire Haste 2 Gaming Mouse,Pulsefire Haste 2,,,,,2026-12-18,not found
+HyperX Cloud Stinger 2 Gaming Headset,Cloud Stinger 2,,,,,2026-12-18,not found
+Elgato Facecam Webcam,Facecam,,,,,2026-12-18,not found
+Meta Quest 3S VR Headset,Quest 3S,58000,Phone Place Kenya,https://www.phoneplacekenya.com/product/meta-quest-3s/,Meta Quest 3S,2026-12-18,medium
+Meta Quest 3S VR Headset,Quest 3S,62500,Gadgets Leo,https://gadgetsleo.com/product/meta-quest-3s/,Meta Quest 3S,2026-12-18,medium
+Meta Quest 3S VR Headset,Quest 3S,48499,Avechi,https://avechi.co.ke/product/meta-quest-3s-vr-headset-128gb/,Meta Quest 3S VR Headset 128GB,2026-12-18,medium
+Sony PlayStation VR2,PlayStation VR2,56999,Avechi,https://avechi.co.ke/product/sony-playstation-vr2/,Sony PlayStation VR2,2026-12-18,medium
+Samsung Galaxy A05s (128GB),Galaxy A05s,15200,Phone Place Kenya,https://www.phoneplacekenya.com/product/samsung-galaxy-a05s/,Samsung Galaxy A05s,2026-12-18,high
+Samsung Galaxy A05s (128GB),Galaxy A05s,13999,Gadgets Leo,https://gadgetsleo.com/product/samsung-galaxy-a05s/,Samsung Galaxy A05s,2026-12-18,high
+Samsung Galaxy A05s (128GB),Galaxy A05s,13499,Avechi,https://avechi.co.ke/product/samsung-galaxy-a05s/,Samsung Galaxy A05s,2026-12-18,high
+Samsung Galaxy A25 5G (128GB),Galaxy A25 5G,28000,Phone Place Kenya,https://www.phoneplacekenya.com/product/samsung-galaxy-a25-5g/,Samsung Galaxy A25 5G,2026-12-18,high
+Samsung Galaxy A25 5G (128GB),Galaxy A25 5G,27900,Gadgets Leo,https://gadgetsleo.com/product/samsung-galaxy-a25/,Samsung Galaxy A25 5G,2026-12-18,high
+Samsung Galaxy A25 5G (128GB),Galaxy A25 5G,25499,Avechi,https://avechi.co.ke/product/samsung-galaxy-a25-5g/,Samsung Galaxy A25 5G,2026-12-18,high
+Samsung Galaxy A35 5G (128GB),Galaxy A35 5G,32000,Phone Place Kenya,https://www.phoneplacekenya.com/product/samsung-galaxy-a35-5g/,Samsung Galaxy A35 5G,2026-12-18,high
+Samsung Galaxy A35 5G (128GB),Galaxy A35 5G,27499,Gadgets Leo,https://gadgetsleo.com/product/samsung-galaxy-a35/,Samsung Galaxy A35 5G,2026-12-18,high
+Samsung Galaxy A35 5G (128GB),Galaxy A35 5G,28999,Avechi,https://avechi.co.ke/product/samsung-galaxy-a35-5g/,Samsung Galaxy A35 5G,2026-12-18,high
+Samsung Galaxy S24 FE (128GB),Galaxy S24 FE,56499,Avechi,https://avechi.co.ke/product/samsung-galaxy-s24-fe/,Samsung Galaxy S24 FE,2026-12-18,medium
+Samsung Galaxy Z Flip6 (256GB),Galaxy Z Flip6,,,,,2026-12-18,not found
+Tecno Camon 30 (256GB),Camon 30,27000,Phone Place Kenya,https://www.phoneplacekenya.com/product/tecno-camon-30/,Tecno Camon 30,2026-12-18,medium
+Tecno Camon 30 (256GB),Camon 30,26799,Avechi,https://avechi.co.ke/product/tecno-camon-20-premier-5g-8gb-512gb-2/,Tecno Camon 30 8GB 256GB,2026-12-18,medium
+Tecno Camon 30 (256GB),Camon 30,33999,Laptops Kenya,https://laptopskenya.co.ke/product/tecno-camon-30-8gb-ram-256gb-5000mah/,Tecno Camon 30 8GB RAM 256GB 5000mAh,2026-12-18,medium
+Infinix Note 40 (256GB),Note 40,14300,Phone Place Kenya,https://www.phoneplacekenya.com/product/infinix-note-40-vip/,Infinix Note 40 VIP,2026-12-18,"rejected on review: listing is the Note 40 VIP, a different model"
+Infinix Note 40 (256GB),Note 40,23500,Gadgets Leo,https://gadgetsleo.com/product/infinix-note-40/,Infinix Note 40,2026-12-18,"rejected on review: listing is the Note 40 VIP, a different model"
+Infinix Note 40 (256GB),Note 40,24299,Avechi,https://avechi.co.ke/product/infinix-note-40-8gb-256gb/,Infinix Note 40 4G 8GB 256GB,2026-12-18,"rejected on review: listing is the Note 40 VIP, a different model"
+Xiaomi Redmi 13C (128GB),Redmi 13C,12899,Avechi,https://avechi.co.ke/product/xiaomi-redmi-13c/,Xiaomi Redmi 13C,2026-12-18,medium
+Xiaomi Redmi 13C (128GB),Redmi 13C,17999,Laptops Kenya,https://laptopskenya.co.ke/product/xiaomi-redmi-13c-4gb-ram-128gb-dual-sim-5000mah/,Xiaomi Redmi 13C 4GB RAM 128GB Dual SIM 5000mAh,2026-12-18,medium
+Xiaomi 14T (256GB),14T,57500,Phone Place Kenya,https://www.phoneplacekenya.com/product/xiaomi-14t/,Xiaomi 14T,2026-12-18,high
+Xiaomi 14T (256GB),14T,53800,Gadgets Leo,https://gadgetsleo.com/product/xiaomi-14t/,Xiaomi 14T,2026-12-18,high
+itel A70 (128GB),A70,10000,Phone Place Kenya,https://www.phoneplacekenya.com/product/itel-a70/,Itel A70,2026-12-18,high
+itel A70 (128GB),A70,9399,Avechi,https://avechi.co.ke/product/itel-a70-4g/,Itel A70 4G,2026-12-18,high
+OPPO A18 (128GB),A18,15000,Phone Place Kenya,https://www.phoneplacekenya.com/product/oppo-a18/,Oppo A18,2026-12-18,medium
+OPPO A18 (128GB),A18,13699,Avechi,https://avechi.co.ke/product/oppo-a18/,Oppo A18,2026-12-18,medium
+OPPO A18 (128GB),A18,19999,Laptops Kenya,https://laptopskenya.co.ke/product/oppo-a18-4gb-ram-128gb-5000-mah-6-56-inch-display/,"Oppo A18 4GB RAM 128GB 5,000 mAh 6.56 inch Display",2026-12-18,medium
+Apple iPhone 14 (128GB),iPhone 14,52000,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-iphone-14/,Apple iPhone 14,2026-12-18,medium
+Apple iPhone 14 (128GB),iPhone 14,72000,Elix Computers,https://www.elixcomputers.co.ke/product/apple-iphone-14-6-gb-ram-128-gb-storage-2-years-warranty/,"Apple iPhone 14 6 GB RAM, 128 GB -Storage &#8211; 2 years warranty",2026-12-18,medium
+Apple iPhone 14 (128GB),iPhone 14,80499,Avechi,https://avechi.co.ke/product/apple-iphone-14/,Apple Iphone 14,2026-12-18,medium
+Apple iPhone 15 Pro Max (256GB),iPhone 15 Pro Max,95000,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-iphone-15-pro-max/,Apple iPhone 15 Pro Max,2026-12-18,rejected on review: price inconsistent with new-unit pricing; unverified condition
+Apple iPhone 15 Pro Max (256GB),iPhone 15 Pro Max,146999,Avechi,https://avechi.co.ke/product/apple-iphone-15-pro-max/,Apple Iphone 15 Pro Max,2026-12-18,rejected on review: price inconsistent with new-unit pricing; unverified condition
+Apple iPhone 16 Pro (128GB),iPhone 16 Pro,112000,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-iphone-16-pro/,Apple iPhone 16 Pro,2026-12-18,medium
+Apple iPhone 16 Pro (128GB),iPhone 16 Pro,191000,Elix Computers,https://www.elixcomputers.co.ke/product/apple-iphone-16-pro-1-tb-2-years-warranty/,Apple iPhone 16 Pro 1 TB &#8211; 2 years warranty,2026-12-18,medium
+Apple iPhone 16 Pro (128GB),iPhone 16 Pro,144399,Avechi,https://avechi.co.ke/product/apple-iphone-16-pro/,Apple Iphone 16 Pro,2026-12-18,medium
+Nokia 110 4G (2023) Feature Phone,110 4G,,,,,2026-12-18,not found
+Samsung Galaxy Tab S9 (128GB),Galaxy Tab S9,78000,Phone Place Kenya,https://www.phoneplacekenya.com/product/samsung-galaxy-tab-s9/,Samsung Galaxy Tab S9,2026-12-18,medium
+"Apple iPad mini (A17 Pro, 128GB)",iPad mini A17 Pro,84799,Avechi,https://avechi.co.ke/product/apple-ipad-mini-a17-pro-wifi-8gb-128gb/,Apple Ipad Mini A17 Pro WIFI 8GB 128GB,2026-12-18,medium
+"Apple iPad Pro 11-inch (M4, 256GB)",iPad Pro 11 M4,143000,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-ipad-pro-11-m4-2024/,Apple iPad Pro 11 M4 (2024),2026-12-18,medium
+Lenovo Tab M10 (3rd Gen),Tab M10 3rd Gen,,,,,2026-12-18,not found
+Xiaomi Redmi Pad SE (128GB),Redmi Pad SE,18999,Avechi,https://avechi.co.ke/product/xiaomi-redmi-pad-se-6gb-128gb-wifi/,Xiaomi Redmi Pad SE 6GB 128GB Wifi,2026-12-18,medium
+"Apple Watch Series 10 (GPS, 42mm)",Watch Series 10,46500,Phone Place Kenya,https://www.phoneplacekenya.com/product/apple-watch-series-10/,Apple Watch Series 10,2026-12-18,high
+"Apple Watch Series 10 (GPS, 42mm)",Watch Series 10,41950,Gadgets Leo,https://gadgetsleo.com/product/apple-watch-series-10/,Apple Watch Series 10,2026-12-18,high
+"Apple Watch Series 10 (GPS, 42mm)",Watch Series 10,45499,Avechi,https://avechi.co.ke/product/apple-watch-series-10-42mm/,Apple Watch Series 10 42MM,2026-12-18,high
+Samsung Galaxy Watch7 (40mm),Galaxy Watch7,,,,,2026-12-18,not found
+Huawei Watch Fit 3,Watch Fit 3,18000,Phone Place Kenya,https://www.phoneplacekenya.com/product/huawei-watch-fit-3/,Huawei Watch Fit 3,2026-12-18,medium
+Huawei Watch Fit 3,Watch Fit 3,11999,Avechi,https://avechi.co.ke/product/huawei-watch-fit-3/,Huawei Watch Fit 3,2026-12-18,medium
+Xiaomi Redmi Watch 4,Redmi Watch 4,,,,,2026-12-18,not found
+Amazfit Bip 5 Smartwatch,Bip 5,10000,Phone Place Kenya,https://www.phoneplacekenya.com/product/amazfit-bip-5-2/,Amazfit Bip 5,2026-12-18,medium
+Amazfit Bip 5 Smartwatch,Bip 5,6499,Avechi,https://avechi.co.ke/product/amazfit-bip-5-unity-smart-watch/,Amazfit Bip 5 Unity Smart Watch,2026-12-18,medium
+Apple AirPods 4,AirPods 4,17500,Phone Place Kenya,https://www.phoneplacekenya.com/product/aapple-airpods-4/,Apple AirPods 4,2026-12-18,high
+Apple AirPods 4,AirPods 4,15999,Avechi,https://avechi.co.ke/product/apple-airpods-4-wireless-earbuds/,Apple Airpods 4 Wireless Earbuds,2026-12-18,high
+Samsung Galaxy Buds3 Pro,Galaxy Buds3 Pro,18500,Phone Place Kenya,https://www.phoneplacekenya.com/product/samsung-galaxy-buds3-pro/,Samsung Galaxy Buds3 Pro,2026-12-18,medium
+Oraimo FreePods 4 ANC Earbuds,FreePods 4,,,,,2026-12-18,not found
+JBL Tune 230NC TWS Earbuds,Tune 230NC,7699,Avechi,https://avechi.co.ke/product/jbl-tune-230nc-tws-wireless-earbuds/,JBL Tune 230NC TWS wireless earbuds,2026-12-18,medium
+Apple USB-C to Lightning Cable (1m),USB-C to Lightning 1m,,,,,2026-12-18,not found
+Apple MagSafe Charger,MagSafe Charger,6499,Avechi,https://avechi.co.ke/product/apple-magsaf-charger/,Apple MagSafe Charger,2026-12-18,medium
+Intel Core i3-12100F Processor,Core i3-12100F,,,,,2026-12-18,not found
+Intel Core i5-13400 Processor,Core i5-13400,,,,,2026-12-18,not found
+ASUS PRIME B760M-A WiFi Motherboard,PRIME B760M-A WIFI,,,,,2026-12-18,not found
+MSI B550M PRO-VDH WiFi Motherboard,B550M PRO-VDH WIFI,,,,,2026-12-18,not found
+Gigabyte B650 GAMING X AX Motherboard,B650 GAMING X AX,,,,,2026-12-18,not found
+NVIDIA GeForce RTX 4060 8GB Graphics Card,GeForce RTX 4060,,,,,2026-12-18,not found
+NVIDIA GeForce RTX 4060 Ti 8GB Graphics Card,GeForce RTX 4060 Ti,,,,,2026-12-18,not found
+Kingston FURY Beast 16GB DDR4 3200MHz RAM,FURY Beast DDR4 16GB,,,,,2026-12-18,not found
+Corsair Vengeance 32GB (2x16GB) DDR5 5600MHz RAM,Vengeance DDR5 32GB,,,,,2026-12-18,not found
+Crucial 8GB DDR4 3200MHz Laptop RAM,8GB DDR4 SODIMM,,,,,2026-12-18,not found
+Kingston NV2 500GB NVMe SSD,NV2 500GB,,,,,2026-12-18,not found
+Crucial BX500 480GB 2.5-inch SATA SSD,BX500 480GB,,,,,2026-12-18,not found
+Seagate SkyHawk 2TB Surveillance Hard Drive,SkyHawk 2TB,,,,,2026-12-18,not found
+Corsair CV650 650W Power Supply,CV650,,,,,2026-12-18,not found
+Cooler Master MWE 750 Bronze V2 Power Supply,MWE 750 Bronze V2,,,,,2026-12-18,not found
+Cooler Master Hyper 212 CPU Cooler,Hyper 212,,,,,2026-12-18,not found
+SanDisk Ultra 64GB USB 3.0 Flash Drive,Ultra USB 3.0 64GB,,,,,2026-12-18,not found
+Kingston DataTraveler Exodia 128GB Flash Drive,DataTraveler Exodia 128GB,,,,,2026-12-18,not found
+WD My Passport 4TB Portable Hard Drive,My Passport 4TB,,,,,2026-12-18,not found
+SanDisk Extreme Portable SSD 1TB,Extreme Portable SSD 1TB,,,,,2026-12-18,not found
+TP-Link TL-WR840N 300Mbps Wi-Fi Router,TL-WR840N,,,,,2026-12-18,not found
+ASUS RT-AX58U AX3000 Wi-Fi 6 Router,RT-AX58U,,,,,2026-12-18,not found
+Tenda AC10 AC1200 Gigabit Router,AC10,,,,,2026-12-18,not found
+TP-Link Deco X20 Wi-Fi 6 Mesh (2-pack),Deco X20,,,,,2026-12-18,not found
+Tenda Nova MW6 Mesh Wi-Fi (3-pack),Nova MW6,,,,,2026-12-18,not found
+TP-Link TL-SG1008D 8-Port Gigabit Switch,TL-SG1008D,,,,,2026-12-18,not found
+TP-Link TL-SG1016D 16-Port Gigabit Switch,TL-SG1016D,,,,,2026-12-18,not found
+Cisco CBS110-24T 24-Port Gigabit Switch,CBS110-24T,,,,,2026-12-18,not found
+D-Link DES-1005C 5-Port Switch,DES-1005C,1399,Avechi,https://avechi.co.ke/product/d-link-desktop-switch-5-port-10-100-mbps-des-1005c/,D-LINK Desktop Switch 5 Port 10/100 Mbps DES-1005C,2026-12-18,medium
+D-Link DES-1005C 5-Port Switch,DES-1005C,1800,Dukatech,https://dukatech.co.ke/d-link-des-1005cb-5-port-10100base-t-unmanaged-switch/,D-Link DES-1005C/B 5 port 10/100Base-T Unmanaged Switch,2026-12-18,medium
+TP-Link TL-SG1008P 8-Port PoE Switch,TL-SG1008P,,,,,2026-12-18,not found
+Ubiquiti UniFi U6 Lite Access Point,UniFi U6 Lite,,,,,2026-12-18,not found
+Huawei B311 4G LTE Router,B311,,,,,2026-12-18,not found
+TP-Link M7350 4G Mobile Wi-Fi,M7350,,,,,2026-12-18,not found
+Ubiquiti LiteBeam 5AC Gen2,LiteBeam 5AC Gen2,13000,Dukatech,https://dukatech.co.ke/ubiquiti-litebeam-5ac-gen2-lbe-5ac-gen2/,Ubiquiti LiteBeam 5AC Gen2 – LBE-5AC-Gen2,2026-12-18,medium
+24-Port Cat6 Patch Panel,Cat6 Patch Panel 24-Port,,,,,2026-12-18,not found
+HP LaserJet Pro M404dn Printer,LaserJet Pro M404dn,,,,,2026-12-18,not found
+HP LaserJet MFP M141w Printer,LaserJet MFP M141w,22999,Gadgets Leo,https://gadgetsleo.com/product/hp-laserjet-mfp-m141w-printer/,HP LaserJet MFP M141w Printer,2026-12-18,high
+HP LaserJet MFP M141w Printer,LaserJet MFP M141w,26500,Dukatech,https://dukatech.co.ke/hp-laserjet-mfp-m141w-printer-7md74a/,HP LaserJet MFP M141w Printer (7MD74A),2026-12-18,high
+HP Smart Tank 580 All-in-One Printer,Smart Tank 580,20000,Dukatech,https://dukatech.co.ke/hp-smart-tank-580-all-in-one-printer-1f3y2a/,HP Smart Tank 580 All-in-One Printer (1F3Y2A),2026-12-18,medium
+HP DeskJet 2720e All-in-One Printer,DeskJet 2720e,,,,,2026-12-18,not found
+Canon PIXMA G3411 Ink Tank Printer,PIXMA G3411,,,,,2026-12-18,not found
+Canon i-SENSYS MF3010 Laser Printer,i-SENSYS MF3010,57000,Laptops Kenya,https://laptopskenya.co.ke/product/canon-i-sensys-mf3010-mfp-all-in-one-laser-printer/,Canon i-Sensys MF3010 MFP All-in-One Laser Printer,2026-12-18,medium
+Epson EcoTank L3250 Printer,EcoTank L3250,29999,Laptops Kenya,https://laptopskenya.co.ke/product/epson-ecotank-l3250-a4-wi-fi-all-in-one-ink-tank-printer-3/,Epson EcoTank L3250 A4 Wi-Fi All-in-One Ink Tank Printer,2026-12-18,medium
+Epson EcoTank L18050 A3 Photo Printer,EcoTank L18050,,,,,2026-12-18,not found
+Brother DCP-T420W Ink Tank Printer,DCP-T420W,20500,Dukatech,https://dukatech.co.ke/brother-dcp-t420w-all-in-one-ink-tank-printer-2/,Brother DCP-T420W All in One Ink Tank Printer,2026-12-18,medium
+Epson WorkForce DS-530 II Document Scanner,WorkForce DS-530 II,,,,,2026-12-18,not found
+HP 26A Black LaserJet Toner (CF226A),CF226A,17000,Elix Computers,https://www.elixcomputers.co.ke/product/hp-26a-black-original-laserjet-toner-cartridge-cf226a/,HP 26A Black Original LaserJet Toner Cartridge (CF226A),2026-12-18,medium
+Canon 725 Black Toner Cartridge,Cartridge 725,,,,,2026-12-18,not found
+Epson 103 EcoTank Ink Bottle Set (4 colours),103 Ink Set,,,,,2026-12-18,not found
+Samsung 27-inch S36C Curved Monitor,S36C 27,,,,,2026-12-18,not found
+Lenovo ThinkVision E24-30 24-inch Monitor,ThinkVision E24-30,,,,,2026-12-18,not found
+ASUS ZenScreen MB16ACV Portable Monitor,ZenScreen MB16ACV,,,,,2026-12-18,not found
+LG 43-inch UHD 4K Smart TV (UR78),43UR78,,,,,2026-12-18,not found
+Hisense 32-inch HD Smart TV (A4),32A4,18999,Avechi,https://avechi.co.ke/product/hisense-32a4ken-32-inch-fhd-smart-tv/,Hisense 32A4KEN 32 inch Smart TV,2026-12-18,high
+Hisense 32-inch HD Smart TV (A4),32A4,16500,Dukatech,https://dukatech.co.ke/hisense-32a4ken-32-inch-smart-tv/,Hisense 32A4KEN 32 inch Smart TV,2026-12-18,high
+TCL 65-inch QLED 4K Google TV (C655),65C655,97999,Laptops Kenya,https://laptopskenya.co.ke/product/tcl-65%e2%80%b3-65c655-qled-smart-google-tv/,TCL 65″ 65C655 QLED Smart Google TV,2026-12-18,medium
+Epson EB-E01 XGA Projector,EB-E01,51499,Avechi,https://avechi.co.ke/product/epson-projector-eb-e01-3300-lumens/,Epson Projector Eb-E01 3300 Lumens,2026-12-18,high
+Epson EB-E01 XGA Projector,EB-E01,60000,Laptops Kenya,https://laptopskenya.co.ke/product/epson-eb-e01-xga-3lcd-projector-2/,Epson EB-E01 XGA 3LCD Projector 3300 Lumens Easy Alignment Portable XGA Projector HDMI VGA Button Control High Quality Bright Images Up to 18 years Lamp Life,2026-12-18,high
+BenQ MS560 SVGA Projector,MS560,,,,,2026-12-18,not found
+JBL Tune 520BT Wireless Headphones,Tune 520BT,6000,Phone Place Kenya,https://www.phoneplacekenya.com/product/jbl-tune-520bt/,JBL Tune 520BT,2026-12-18,medium
+JBL Tune 520BT Wireless Headphones,Tune 520BT,8500,Elix Computers,https://www.elixcomputers.co.ke/product/jbl-tune-520bt/,JBL Tune 520BT,2026-12-18,medium
+JBL Tune 520BT Wireless Headphones,Tune 520BT,5000,Gadgets Leo,https://gadgetsleo.com/product/jbl-tune520bt/,JBL TUNE 520BT,2026-12-18,medium
+JBL Tune 520BT Wireless Headphones,Tune 520BT,5999,Avechi,https://avechi.co.ke/product/jbl-tune-520bt-wireless-on-ear-headphones-2/,JBL Tune 520BT Wireless on ear headphones,2026-12-18,medium
+Apple AirPods Max,AirPods Max,61499,Avechi,https://avechi.co.ke/product/apple-airpods-max-2/,Apple AirPods Max 2,2026-12-18,rejected on review: listing names a model Apple does not sell
+JBL Go 4 Portable Speaker,Go 4,7700,Phone Place Kenya,https://www.phoneplacekenya.com/product/jbl-go-4/,JBL Go 4,2026-12-18,medium
+JBL Go 4 Portable Speaker,Go 4,5500,Gadgets Leo,https://gadgetsleo.com/product/jbl-go-4/,JBL Go 4,2026-12-18,medium
+JBL Go 4 Portable Speaker,Go 4,5199,Avechi,https://avechi.co.ke/product/jbl-go-4-portable-bluetooth-speaker/,JBL GO 4 Portable Bluetooth Speaker,2026-12-18,medium
+Sony SRS-XB100 Portable Speaker,SRS-XB100,9500,Phone Place Kenya,https://www.phoneplacekenya.com/product/sony-srs-zb100-wireless-speaker/,Sony SRS-XB100 Wireless Speaker,2026-12-18,medium
+Samsung HW-C450 2.1 Soundbar,HW-C450,31000,Gadgets Leo,https://gadgetsleo.com/product/samsung-hw-c450-2-1ch-soundbar/,Samsung HW-C450 2.1ch Soundbar,2026-12-18,high
+Samsung HW-C450 2.1 Soundbar,HW-C450,26499,Avechi,https://avechi.co.ke/product/samsung-hw-c450-2-1ch-300w-soundbar/,Samsung HW-C450 2.1CH 300W Soundbar,2026-12-18,high
+Vitron V528 2.1 Multimedia Speaker,V528,,,,,2026-12-18,not found
+Shure MV7+ Podcast Microphone,MV7+,,,,,2026-12-18,not found
+Logitech C922 Pro Stream Webcam,C922 Pro,11999,Gadgets Leo,https://gadgetsleo.com/product/logitech-c922-pro-stream-webcam/,Logitech C922 Pro Stream Webcam,2026-12-18,high
+Logitech C922 Pro Stream Webcam,C922 Pro,12499,Avechi,https://avechi.co.ke/product/logitech-c922-pro-stream-hd-webcam/,Logitech C922 Pro Stream HD Webcam,2026-12-18,high
+Amazon Fire TV Stick 4K,Fire TV Stick 4K,6000,Gadgets Leo,https://gadgetsleo.com/product/amazon-fire-tv-stick-4k-select/,Amazon Fire TV Stick 4K Select,2026-12-18,"rejected on review: listing is the 4K Select, a different model"
+Amazon Fire TV Stick 4K,Fire TV Stick 4K,6499,Avechi,https://avechi.co.ke/product/amazon-fire-tv-stick-4k/,Amazon Fire TV Stick 4K,2026-12-18,"rejected on review: listing is the 4K Select, a different model"
+APC Back-UPS 650VA (BX650LI-MS),BX650LI-MS,,,,,2026-12-18,not found
+APC Back-UPS 1200VA (BX1200MI-MS),BX1200MI-MS,,,,,2026-12-18,not found
+APC Smart-UPS 1500VA (SMT1500IC),SMT1500IC,,,,,2026-12-18,not found
+Mercury Elite 1000VA Pro UPS,Elite 1000VA Pro,,,,,2026-12-18,not found
+Hikvision DS-2CE76D0T-ITPF 2MP Dome Camera,DS-2CE76D0T-ITPF,,,,,2026-12-18,not found
+Hikvision DS-2CD1043G2-I 4MP IP Bullet Camera,DS-2CD1043G2-I,,,,,2026-12-18,not found
+Dahua HAC-HFW1200T 2MP Bullet Camera,HAC-HFW1200T,,,,,2026-12-18,not found
+Dahua IPC-HDW1431S 4MP IP Dome Camera,IPC-HDW1431S,,,,,2026-12-18,not found
+Hikvision DS-7104HGHI-K1 4-Channel DVR,DS-7104HGHI-K1,,,,,2026-12-18,not found
+Hikvision DS-7108NI-Q1/8P 8-Channel PoE NVR,DS-7108NI-Q1/8P,,,,,2026-12-18,not found
+Dahua XVR1B08-I 8-Channel DVR,XVR1B08-I,,,,,2026-12-18,not found
+Hikvision 4-Camera 2MP CCTV Kit,4-Camera 2MP Kit,,,,,2026-12-18,not found
+EZVIZ C6N Wi-Fi Camera,C6N,,,,,2026-12-18,not found
+ZKTeco K40 Fingerprint Time Attendance Terminal,K40,,,,,2026-12-18,not found
+ZKTeco SpeedFace-V5L Face Recognition Terminal,SpeedFace-V5L,,,,,2026-12-18,not found
+Philips Hue White and Colour Ambiance E27 Bulb,White and Colour E27,,,,,2026-12-18,not found
+Aqara Door and Window Sensor,Door and Window Sensor,,,,,2026-12-18,not found
+Xiaomi Mi Temperature and Humidity Monitor 2,Temperature and Humidity Monitor 2,,,,,2026-12-18,not found
+Sony Alpha a6400 Mirrorless Camera Body,Alpha a6400,88500,Dukatech,https://dukatech.co.ke/sony-alpha-a6400-mirrorless-camera-with-16-50mm-lens/,Sony Alpha a6400 Mirrorless Camera with 16-50mm Lens,2026-12-18,rejected on review: listing includes a kit lens
+Nikon Z50 Mirrorless Camera with 16-50mm Lens,Z50,,,,,2026-12-18,not found
+Fujifilm Instax Mini 12 Instant Camera,Instax Mini 12,14000,Gadgets Leo,https://gadgetsleo.com/product/fujifilm-instax-mini-12/,Fujifilm Instax Mini 12,2026-12-18,medium
+Sony E 50mm f/1.8 OSS Lens,E 50mm f/1.8 OSS,,,,,2026-12-18,not found
+Neewer 18-inch Ring Light with Stand,18-inch Ring Light,,,,,2026-12-18,not found
+"Kaspersky Standard (3 Devices, 1 Year)",Standard 3 Devices,,,,,2026-12-18,not found
+"ESET NOD32 Antivirus (1 Device, 1 Year)",NOD32 Antivirus,,,,,2026-12-18,not found
+Logitech M90 Wired Mouse,M90,899,Gadgets Leo,https://gadgetsleo.com/product/logitech-m90-usb-wired-mouse/,Logitech M90 USB Wired Mouse,2026-12-18,medium
+Logitech M90 Wired Mouse,M90,899,Avechi,https://avechi.co.ke/product/logitech-m90-wired-mouse/,Logitech M90 Wired Mouse,2026-12-18,medium
+Logitech M90 Wired Mouse,M90,900,Dukatech,https://dukatech.co.ke/logitech-m90-usb-optical-mouse/,Logitech M90 USB Optical Mouse,2026-12-18,medium
+Logitech M90 Wired Mouse,M90,1250,Laptops Kenya,https://laptopskenya.co.ke/product/logitech-m90-wired-mouse-2/,LOGITECH M90 Wired Mouse,2026-12-18,medium
+HP 150 Wired Mouse and Keyboard Combo,150 Combo,,,,,2026-12-18,not found
+Logitech Pebble Mouse 2 M350s,Pebble Mouse 2 M350s,,,,,2026-12-18,not found
+Logitech MX Keys S Keyboard,MX Keys S,28000,Gadgets Leo,https://gadgetsleo.com/product/logitech-mx-keys-s-combo/,Logitech MX Keys S Combo,2026-12-18,rejected on review: listing is the keyboard+mouse combo
+UGREEN USB-C to HDMI Adapter,USB-C to HDMI 4K,,,,,2026-12-18,not found
+UGREEN HDMI to VGA Adapter,HDMI to VGA,1500,Dukatech,https://dukatech.co.ke/ugreen-hdmi-to-vga-adapter/,UGREEN HDMI to VGA Adapter,2026-12-18,medium
+TP-Link UE300 USB 3.0 to Gigabit Ethernet Adapter,UE300,,,,,2026-12-18,not found
+TP-Link Archer T3U Plus Wi-Fi Adapter,Archer T3U Plus,,,,,2026-12-18,not found
+Anker 313 USB-C to USB-C Cable (1.8m),313 USB-C Cable,,,,,2026-12-18,not found
+HP 240 G9 14-inch Laptop,240 G9,,,,,2026-12-18,not found
+HP 14 inch Laptop 14-ep0000,14-ep0000,,,,,2026-12-18,not found
+Dell Inspiron 16 5630 Laptop,Inspiron 16 5630,,,,,2026-12-18,not found
+Lenovo IdeaPad Flex 5 14 2-in-1 Laptop,IdeaPad Flex 5 14,92299,Avechi,https://avechi.co.ke/product/lenovo-ideapad-flex-5-14i5-12th-gen-8gb-512gb-ssd-win-11-with-pen/,Lenovo Ideapad Flex 5 14&#8221;i5 12th Gen  8GB 512GB SSD Win 11 with Pen,2026-12-18,medium
+ASUS Vivobook 16 X1605 Laptop,Vivobook 16 X1605,,,,,2026-12-18,not found
+Acer Aspire 5 A515-58 Laptop,Aspire 5 A515-58,,,,,2026-12-18,not found
+HP ZBook Firefly 14 G10 Mobile Workstation,ZBook Firefly 14 G10,,,,,2026-12-18,not found
+Dell Precision 3580 Mobile Workstation,Precision 3580,,,,,2026-12-18,not found
+Lenovo ThinkPad T14s Gen 4 Laptop,ThinkPad T14s Gen 4,,,,,2026-12-18,not found
+Dell OptiPlex 3000 Micro Desktop,OptiPlex 3000 Micro,,,,,2026-12-18,not found
+HP Pro Mini 400 G9 Desktop,Pro Mini 400 G9,,,,,2026-12-18,not found
+HP 24-inch All-in-One PC 24-cb1000,24-cb1000,,,,,2026-12-18,not found
+HPE ProLiant DL20 Gen11 Rack Server,ProLiant DL20 Gen11,532000,Dukatech,https://dukatech.co.ke/hpe-proliant-dl20-gen11-6333p-31ghz-6c-1p-1x32gb-u-4sff-2x480gb-ssd-1x1000w-ps-eu-server/,HPE ProLiant DL20 Gen11 6333P 3.1GHz 6c 1P 1x32GB-U 4SFF 2x480GB SSD 1x1000W PS EU Server,2026-12-18,medium
+Dell PowerEdge R250 Rack Server,PowerEdge R250,,,,,2026-12-18,not found
+Dell Essential 15.6-inch Backpack,Essential Backpack 15,,,,,2026-12-18,not found
+Lenovo 65W USB-C Laptop Charger,65W USB-C AC Adapter,,,,,2026-12-18,not found
+HP 65W Smart AC Adapter (4.5mm),65W Smart AC Adapter 4.5mm,,,,,2026-12-18,not found
+Kensington Laptop Lock (Combination),Combination Laptop Lock,,,,,2026-12-18,not found
+Sony DualSense Wireless Controller (Midnight Black),DualSense Midnight Black,,,,,2026-12-18,not found
+Nintendo Switch Pro Controller (Standard),Switch Pro Controller Standard,,,,,2026-12-18,not found
+Seagate Game Drive for PS5 2TB,Game Drive PS5 2TB,,,,,2026-12-18,not found
+ASUS ROG Ally (Z1 Extreme) Handheld,ROG Ally Z1 Extreme,,,,,2026-12-18,not found
+Valve Steam Deck OLED (512GB),Steam Deck OLED 512GB,,,,,2026-12-18,not found
+MSI G2412 24-inch 170Hz Gaming Monitor,G2412,,,,,2026-12-18,not found
+Gigabyte M27Q 27-inch 170Hz Gaming Monitor,M27Q,,,,,2026-12-18,not found
+Corsair K55 RGB Pro Gaming Keyboard,K55 RGB Pro,,,,,2026-12-18,not found
+Logitech G PRO X Superlight 2 Wireless Mouse,PRO X Superlight 2,,,,,2026-12-18,not found
+Corsair HS55 Stereo Gaming Headset,HS55 Stereo,,,,,2026-12-18,not found
+Elgato Stream Deck Neo,Stream Deck Neo,,,,,2026-12-18,not found
+Samsung Galaxy A16 (128GB),Galaxy A16,23000,Phone Place Kenya,https://www.phoneplacekenya.com/product/samsung-galaxy-a16-4g/,Samsung Galaxy A16 4G,2026-12-18,medium
+Samsung Galaxy A16 (128GB),Galaxy A16,17000,Elix Computers,https://www.elixcomputers.co.ke/product/samsung-galaxy-a16-4-gb-ram-internal-storage-128-gb/,Samsung Galaxy A16 4G,2026-12-18,medium
+Samsung Galaxy A16 (128GB),Galaxy A16,21950,Gadgets Leo,https://gadgetsleo.com/product/samsung-galaxy-a16-4g/,Samsung Galaxy A16,2026-12-18,medium
+Samsung Galaxy A16 (128GB),Galaxy A16,21999,Avechi,https://avechi.co.ke/product/samsung-galaxy-a16-4g/,Samsung Galaxy A16 4G,2026-12-18,medium
+Tecno Pova 6 Pro 5G (256GB),Pova 6 Pro 5G,30500,Phone Place Kenya,https://www.phoneplacekenya.com/product/tecno-pova-6-pro-5g/,Tecno Pova 6 Pro 5G,2026-12-18,medium
+Infinix Smart 8 (64GB),Smart 8,11500,Phone Place Kenya,https://www.phoneplacekenya.com/product/infinix-smart-8/,Infinix Smart 8,2026-12-18,medium
+Infinix Smart 8 (64GB),Smart 8,8399,Avechi,https://avechi.co.ke/product/infinix-smart-8-4g/,Infinix Smart 8 4G,2026-12-18,medium
+Xiaomi Redmi Note 13 Pro (256GB),Redmi Note 13 Pro,28999,Avechi,https://avechi.co.ke/product/xiaomi-redmi-note-13-pro-4g/,Xiaomi Redmi Note 13 Pro 4G,2026-12-18,medium
+Google Pixel 9 (128GB),Pixel 9,72000,Phone Place Kenya,https://www.phoneplacekenya.com/product/google-pixel-9/,Google Pixel 9,2026-12-18,high
+Google Pixel 9 (128GB),Pixel 9,70450,Gadgets Leo,https://gadgetsleo.com/product/google-pixel-9/,Google Pixel 9,2026-12-18,high
+Samsung Galaxy Tab S6 Lite (2024),Galaxy Tab S6 Lite 2024,,,,,2026-12-18,not found
+Oraimo Watch 5 Smartwatch,Watch 5,4500,Phone Place Kenya,https://www.phoneplacekenya.com/product/oraimo-watch-5/,Oraimo Watch 5,2026-12-18,medium
+Xiaomi Smart Band 9,Smart Band 9,9500,Phone Place Kenya,https://www.phoneplacekenya.com/product/xiaomi-smart-band-9/,Xiaomi Smart Band 9,2026-12-18,medium
+Xiaomi Smart Band 9,Smart Band 9,3999,Avechi,https://avechi.co.ke/product/xiaomi-smart-band-9-active/,Xiaomi Smart Band 9 Active,2026-12-18,medium
+Anker Soundcore Life P3 Earbuds,Soundcore Life P3,11499,Avechi,https://avechi.co.ke/product/anker-soundcore-life-p3-wireless-earbuds/,Anker Soundcore Life P3 Wireless Earbuds,2026-12-18,medium
+Oraimo 20W PD Fast Charger,20W PD Charger,,,,,2026-12-18,not found
+Oraimo Traveler 20000mAh Power Bank,Traveler 20000mAh,,,,,2026-12-18,not found
+Kingston FURY Beast 8GB DDR5 5600MHz RAM,FURY Beast DDR5 8GB,,,,,2026-12-18,not found
+Crucial P3 Plus 1TB NVMe SSD,P3 Plus 1TB,,,,,2026-12-18,not found
+Toshiba Canvio Basics 1TB Portable Hard Drive,Canvio Basics 1TB,13099,Avechi,https://avechi.co.ke/product/toshiba-canvio-basics-1tb-portable-hard-disk/,Toshiba Canvio Basics 1TB Portable Hard Disk,2026-12-18,medium
+Gigabyte GeForce RTX 3050 6GB Graphics Card,RTX 3050 6GB,,,,,2026-12-18,not found
+ASUS Dual GeForce RTX 4070 SUPER 12GB,Dual RTX 4070 SUPER,,,,,2026-12-18,not found
+Lian Li Lancool 216 Mid-Tower Case,Lancool 216,,,,,2026-12-18,not found
+TP-Link Archer AX10 AX1500 Wi-Fi 6 Router,Archer AX10,6500,Dukatech,https://dukatech.co.ke/tp-link-ax1500-wireless-ofdma-and-mu-mimo-wi-fi-6-router-tl-archer-ax10/,TP-Link AX1500 Wireless OFDMA and MU-MIMO Wi-Fi 6 Router – TL-ARCHER AX10,2026-12-18,medium
+Mikrotik hAP ax2 Router,hAP ax2,,,,,2026-12-18,not found
+Mikrotik hEX RB750Gr3 Router,hEX RB750Gr3,,,,,2026-12-18,not found
+TP-Link TL-SG108E 8-Port Smart Switch,TL-SG108E,,,,,2026-12-18,not found
+Ubiquiti UniFi U6+ Access Point,UniFi U6+,20000,Dukatech,https://dukatech.co.ke/ubiquiti-unifi-u6-wifi-6-22-mimo-access-point/,Ubiquiti UniFi U6+ WiFi 6 2×2 MiMo Access Point,2026-12-18,medium
+Huawei B535 4G+ Router,B535,,,,,2026-12-18,not found
+TP-Link Archer MR600 4G+ Router,Archer MR600,,,,,2026-12-18,not found
+RJ45 Cat6 Connectors (100 Pack),RJ45 Cat6 100 Pack,,,,,2026-12-18,not found
+HP LaserJet Pro MFP 4103fdw Printer,LaserJet Pro MFP 4103fdw,70000,Elix Computers,https://www.elixcomputers.co.ke/product/hp-laserjet-pro-mfp-4103fdw-a4-multifunction-mono-laser-printer/,HP LaserJet Pro MFP 4103fdw A4 Multifunction Mono Laser Printer,2026-12-18,medium
+HP LaserJet Pro MFP 4103fdw Printer,LaserJet Pro MFP 4103fdw,57499,Gadgets Leo,https://gadgetsleo.com/product/hp-laserjet-pro-mfp-4103fdw-printer/,HP Laserjet Pro MFP 4103fdw Printer,2026-12-18,medium
+HP LaserJet Pro MFP 4103fdw Printer,LaserJet Pro MFP 4103fdw,63000,Laptops Kenya,https://laptopskenya.co.ke/product/hp-laserjet-pro-mfp-4103fdw-black-white/,Hp LaserJet PRO MFP 4103FDW (Black/White),2026-12-18,medium
+HP Color LaserJet Pro M255dw Printer,Color LaserJet Pro M255dw,,,,,2026-12-18,not found
+Canon PIXMA E414 Ink Efficient Printer,PIXMA E414,,,,,2026-12-18,not found
+Epson EcoTank L5290 Printer with Fax,EcoTank L5290,48000,Dukatech,https://dukatech.co.ke/epson-ecotank-l5290-a4-wi-fi-all-in-one-ink-tank-printer/,Epson EcoTank L5290 A4 Wi-Fi All-in-One Ink Tank Printer,2026-12-18,high
+Epson EcoTank L5290 Printer with Fax,EcoTank L5290,48000,Laptops Kenya,https://laptopskenya.co.ke/product/epson-ecotank-l5290-a4-wi-fi-all-in-one-ink-tank-printer-with-adf/,Epson EcoTank L5290 A4 Wi-Fi All-in-One Ink Tank Printer with ADF,2026-12-18,high
+HP 912 Black Ink Cartridge,912 Black,,,,,2026-12-18,not found
+HP GT53 Black Ink Bottle,GT53,2500,Dukatech,https://dukatech.co.ke/hp-gt51xl-gt53xl-black-original-ink-bottle/,HP GT51XL / GT53XL Black Original Ink Bottle,2026-12-18,medium
+Canon GI-490 Black Ink Bottle,GI-490 Black,2200,Dukatech,https://dukatech.co.ke/canon-gi-490-black-ink-cartridge/,Canon GI-490 Black Ink Cartridge,2026-12-18,medium
+Brother TN-2420 Black Toner Cartridge,TN-2420,,,,,2026-12-18,not found
+Xprinter XP-58IIH Thermal Receipt Printer,XP-58IIH,,,,,2026-12-18,not found
+Samsung 24-inch S3 Essential Monitor (S33A),S24C330,,,,,2026-12-18,not found
+Dell SE2225H 22-inch Monitor,SE2225H,17000,Dukatech,https://dukatech.co.ke/dell-se2225hm-214-inch-fhd-monitor/,Dell SE2225HM 21.4 Inch FHD Monitor,2026-12-18,rejected on review: listing is the SE2225HM 21.4-inch
+Hisense 43-inch 4K Smart TV (A6),43A6,39799,Avechi,https://avechi.co.ke/product/hisense-43a60ken-43-inch-frameless-smart-tv-2/,Hisense 43A60KEN 43 inch frameless smart TV,2026-12-18,medium
+Hisense 43-inch 4K Smart TV (A6),43A6,33000,Dukatech,https://dukatech.co.ke/hisense-43a6ken-43-inch-uhd-smart-tv/,Hisense 43A6KEN 43 Inch UHD Smart TV,2026-12-18,medium
+Hisense 43-inch 4K Smart TV (A6),43A6,40000,Laptops Kenya,https://laptopskenya.co.ke/product/hisense-43a61g-43inch-4k-uhd-frameless-smart-led-tv-with-bluetooth/,Hisense 43A61G 43inch 4K UHD Frameless Smart LED TV With Bluetooth,2026-12-18,medium
+Samsung 65-inch Crystal UHD 4K Smart TV (DU7000),UA65DU7000,,,,,2026-12-18,not found
+XGIMI MoGo 2 Pro Portable Projector,MoGo 2 Pro,,,,,2026-12-18,not found
+Fifine K669B USB Microphone,K669B,,,,,2026-12-18,not found
+Logitech MeetUp Conference Camera,MeetUp,15500,Gadgets Leo,https://gadgetsleo.com/product/logitech-meetup-extended-cable-10m/,Logitech MeetUp Extended Cable (10M),2026-12-18,rejected on review: listing is an extension cable
+Logitech MeetUp Conference Camera,MeetUp,16000,Dukatech,https://dukatech.co.ke/logitech-meetup-mic-10m-extension-cable/,Logitech MeetUp Mic 10m Extension Cable,2026-12-18,rejected on review: listing is an extension cable
+Google Chromecast with Google TV (HD),Chromecast with Google TV HD,9500,Phone Place Kenya,https://www.phoneplacekenya.com/product/chromecast-with-google-tv-hd/,Chromecast with Google TV HD,2026-12-18,medium
+APC Easy UPS 3S 1000VA (BVX1000LI-GR),BVX1000LI,,,,,2026-12-18,not found
+APC SurgeArrest 8-Way Surge Protector,PM8-UK,,,,,2026-12-18,not found
+Hikvision DS-2CD1023G0E-I 2MP IP Bullet Camera,DS-2CD1023G0E-I,,,,,2026-12-18,not found
+Hikvision ColorVu 2MP Bullet Camera (DS-2CE10DF3T-F),DS-2CE10DF3T-F,,,,,2026-12-18,not found
+Imou Ranger 2 Wi-Fi Camera,Ranger 2,,,,,2026-12-18,not found
+Hikvision DS-K1T804AMF Access Control Terminal,DS-K1T804AMF,,,,,2026-12-18,not found
+Amazon Echo Show 5 (3rd Gen),Echo Show 5 3rd Gen,,,,,2026-12-18,not found
+Aqara Motion Sensor P1,Motion Sensor P1,,,,,2026-12-18,not found
+Canon EOS R100 Mirrorless Camera with 18-45mm Lens,EOS R100,75000,Elix Computers,https://www.elixcomputers.co.ke/product/canon-eos-r100-mirrorless-camera-with-18-45mm-lens/,Canon EOS R100 Mirrorless Camera with 18-45mm Lens,2026-12-18,medium
+Canon EOS R100 Mirrorless Camera with 18-45mm Lens,EOS R100,57500,Gadgets Leo,https://gadgetsleo.com/product/canon-eos-r100-single-lens/,Canon EOS R100 Single Lens,2026-12-18,medium
+Canon EOS R100 Mirrorless Camera with 18-45mm Lens,EOS R100,91499,Avechi,https://avechi.co.ke/product/canon-eos-r100-rfs-18-45mm-rfs-55-210-mirrorless-camera/,Canon EOS R100 RFS 18-45mm &amp; RFS 55-210 mirrorless Camera,2026-12-18,medium
+Insta360 X4 360 Camera,X4,45000,Phone Place Kenya,https://www.phoneplacekenya.com/product/insta360-x4-8k-camera/,Insta360 X4 8k Camera,2026-12-18,medium
+Insta360 X4 360 Camera,X4,39950,Gadgets Leo,https://gadgetsleo.com/product/insta360-x4-8k-action-camera/,Insta360 X4 8k Action Camera,2026-12-18,medium
+Insta360 X4 360 Camera,X4,53699,Avechi,https://avechi.co.ke/product/insta360-x4-action-camera/,Insta360 x4 Action Camera,2026-12-18,medium
+Sigma 18-50mm F2.8 DC DN Lens (Sony E),18-50mm F2.8 DC DN,,,,,2026-12-18,not found
+Adobe Acrobat Pro (1 Year),Acrobat Pro,,,,,2026-12-18,not found
+Logitech MK540 Advanced Wireless Combo,MK540,6899,Avechi,https://avechi.co.ke/product/logitech-mk540-advanced-wireless-keyboard-mouse-combo/,Logitech MK540 Advanced Wireless Keyboard Mouse Combo,2026-12-18,medium
+A4Tech KR-85 Wired Keyboard,KR-85,,,,,2026-12-18,not found
+UGREEN 6-in-1 USB-C Hub,6-in-1 USB-C Hub,,,,,2026-12-18,not found
+UGREEN DisplayPort to HDMI Cable (1.5m),DP to HDMI 1.5m,,,,,2026-12-18,not found

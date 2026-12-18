@@ -138,17 +138,28 @@ echo "$repped similar-model photos set.\n";
 
 /* ---------- Indicative market prices (researched; never overwrites AutoCom's own price) ---------- */
 $pricesFile = BASE_PATH . '/database/seed/prices.json';
-$priced = 0;
+$priced = $withdrawn = 0;
 if (is_file($pricesFile)) {
+    $keep = [];
     foreach (json_decode((string) file_get_contents($pricesFile), true) ?: [] as $slug => $mp) {
         if (in_array($mp['confidence'] ?? '', ['high', 'medium'], true)) {
-            $priced += DB::exec("UPDATE products SET market_price = ?, market_price_source = ?, market_price_url = ?, market_price_date = ?
-                WHERE slug = ? AND listing_type = 'catalogue' AND price IS NULL AND market_price IS NULL",
-                [$mp['price'], $mp['source'], mb_substr((string) $mp['url'], 0, 500), $mp['date'], $slug]);
+            $keep[] = $slug;
+            // Only fills empty prices or refreshes ones this seed wrote; staff-entered prices are never touched.
+            $priced += DB::exec("UPDATE products SET market_price = ?, market_price_source = ?, market_price_url = ?, market_price_date = ?, market_price_seeded = 1
+                WHERE slug = ? AND listing_type = 'catalogue' AND price IS NULL AND (market_price IS NULL OR market_price_seeded = 1)
+                AND NOT (market_price IS ? AND market_price_url IS ?)",
+                [$mp['price'], $mp['source'], mb_substr((string) $mp['url'], 0, 500), $mp['date'], $slug, $mp['price'], mb_substr((string) $mp['url'], 0, 500)]);
         }
     }
+    // A seeded price whose match was rejected on review is withdrawn (the product shows "Price on request").
+    if ($keep) {
+        $ph = implode(',', array_fill(0, count($keep), '?'));
+        $withdrawn = DB::exec("UPDATE products SET market_price = NULL, market_price_source = NULL, market_price_url = NULL, market_price_date = NULL, market_price_seeded = 0
+            WHERE listing_type = 'catalogue' AND market_price_seeded = 1 AND slug NOT IN ($ph)", $keep);
+    }
 }
-echo "$priced indicative market prices added.\n";
+echo "$withdrawn indicative prices withdrawn after review.\n";
+echo "$priced indicative market prices added or refreshed.\n";
 
 /* ---------- Category images (only where none is set) ---------- */
 $deptImages = [
