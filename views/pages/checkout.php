@@ -45,8 +45,9 @@ $pay = old('payment_method', 'pay_on_collection');
         <h2 class="box-h"><span class="step-n">3</span> Payment</h2>
         <div class="radio-cards" role="radiogroup" aria-label="Payment option">
           <?php foreach ($payment as $k => $label): ?>
-            <label class="radio-card"><input type="radio" name="payment_method" value="<?= e($k) ?>"<?= $pay === $k ? ' checked' : '' ?>> <span><strong><?= icon('credit', 18) ?> <?= e($label) ?></strong></span></label>
+            <label class="radio-card"><input type="radio" name="payment_method" value="<?= e($k) ?>"<?= $pay === $k ? ' checked' : '' ?>> <span><strong><?= icon($k === 'pay_on_delivery' ? 'truck' : 'store', 18) ?> <?= e($label) ?></strong><small><?= $k === 'pay_on_delivery' ? 'Pay the rider once you have checked the item.' : 'Pay at the counter when you pick it up.' ?></small></span></label>
           <?php endforeach; ?>
+          <div class="radio-card is-off" aria-disabled="true"><span><strong><?= icon('lock', 18) ?> Online payment</strong><small>Not available yet — this website does not take card or mobile-money payments.</small></span></div>
         </div>
         <?= $err('payment_method') ?>
         <p class="muted small"><?= biz('payment_methods') ? biz_html('payment_methods') : 'No payment is taken on this website. You pay when you collect or receive your order, after we confirm it.' ?></p>
@@ -56,7 +57,7 @@ $pay = old('payment_method', 'pay_on_collection');
         <div class="field"><label for="c-notes">Order notes <span class="muted">(optional)</span></label><textarea id="c-notes" name="notes" rows="3" maxlength="1000" placeholder="Preferred colour, specification, best time to call…"><?= e(old('notes')) ?></textarea></div>
         <div class="field"><label class="check"><input type="checkbox" name="consent" value="1"<?= old('consent') ? ' checked' : '' ?><?= $aria('consent') ?>> I agree that <?= e(brand_name()) ?> may contact me about this order. See the <a href="/privacy">privacy notice</a>.</label><?= $err('consent') ?></div>
         <?php if (biz('order_note')): ?><p class="note"><?= biz_html('order_note') ?></p><?php endif; ?>
-        <button class="btn btn-primary btn-lg btn-block" type="submit">Send order request</button>
+        <button class="btn btn-buy btn-lg btn-block" type="submit"><?= icon('check', 18) ?> Place order</button>
         <p class="muted small center">We will call you to confirm your order and arrange collection or delivery.</p>
       </section>
     </form>
@@ -70,7 +71,9 @@ $pay = old('payment_method', 'pay_on_collection');
       </ul>
       <p class="sum-row"><span>Items subtotal</span><strong><?= e(format_kes($cart['subtotal'])) ?></strong></p>
       <p class="sum-row"><span>Delivery</span><strong data-fee><?= $deliveryFee !== null ? 'Pickup free / delivery ' . e(format_kes($deliveryFee)) : 'Confirmed by phone' ?></strong></p>
-      <p class="small"><a href="/cart">Modify cart</a></p>
+      <p class="sum-row sum-total"><span>Total (pay on collection or delivery)</span><strong><?= e(format_kes($cart['subtotal'])) ?><?= $deliveryFee === null ? ' + delivery if chosen' : '' ?></strong></p>
+      <p class="small"><a href="/cart"><?= icon('chevron-left', 14) ?> Modify cart</a></p>
+      <ul class="buy-trust"><li><?= icon('lock', 16) ?> Nothing is charged online</li><li><?= icon('phone', 16) ?> We call you to confirm</li></ul>
     </aside>
   </div>
 </div>

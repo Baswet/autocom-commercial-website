@@ -7,6 +7,26 @@ $social = array_filter([
 $brands = array_slice(\App\Repositories\Products::brands(), 0, 32);
 $wa = whatsapp_link('Hello AutoCom, I have a question.');
 ?>
+<section class="news-band" aria-labelledby="news-h">
+  <div class="wrap news-in">
+    <div class="news-copy">
+      <h2 id="news-h"><?= icon('mail', 22) ?> New to <?= e(brand_name()) ?>?</h2>
+      <p>Get our new arrivals and tech picks by email. You can unsubscribe at any time — see our <a href="/privacy">privacy notice</a>.</p>
+    </div>
+    <form class="news-form" method="post" action="/newsletter">
+      <?= csrf_field() ?><input type="hidden" name="_ts" value="<?= time() ?>"><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="return" value="<?= e(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/') ?>">
+      <label class="sr-only" for="news-email">Email address</label>
+      <input id="news-email" type="email" name="email" required maxlength="190" placeholder="Enter your email address" autocomplete="email">
+      <button class="btn news-btn" type="submit">Subscribe</button>
+      <label class="news-consent"><input type="checkbox" name="consent" value="1" required> I agree to receive emails from <?= e(brand_name()) ?>.</label>
+    </form>
+    <div class="news-help">
+      <p class="news-help-h"><?= icon('help', 20) ?> Need help?</p>
+      <p><a href="/support">Help Center</a><?php if (biz('phone')): ?> · <a href="<?= e(tel_link(biz('phone'))) ?>"><?= e(biz('phone')) ?></a><?php endif; ?></p>
+    </div>
+  </div>
+</section>
 <footer class="ftr">
   <div class="ftr-top">
     <div class="wrap ftr-top-in">
@@ -22,30 +42,39 @@ $wa = whatsapp_link('Hello AutoCom, I have a question.');
     </div>
   </div>
   <div class="wrap ftr-grid">
-    <nav aria-label="Need help?">
-      <h2 class="ftr-h">Need help?</h2>
+    <nav aria-label="Customer service">
+      <h2 class="ftr-h">Customer service</h2>
       <ul>
         <li><a href="/support">Help Center</a></li>
         <li><a href="/contact">Contact us</a></li>
+        <li><a href="/support#delivery">Shipping &amp; delivery</a></li>
+        <li><a href="/support#returns">Returns &amp; refunds</a></li>
+        <li><a href="/support#faq">Frequently asked questions</a></li>
         <li><a href="/warranty">Warranty &amp; repairs</a></li>
-        <li><a href="/account/orders">Track your order</a></li>
       </ul>
     </nav>
-    <nav aria-label="Useful links">
-      <h2 class="ftr-h">Useful links</h2>
+    <nav aria-label="Shopping information">
+      <h2 class="ftr-h">Shopping information</h2>
       <ul>
         <li><a href="/support#ordering">How to order</a></li>
+        <li><a href="/account/orders">Track your order</a></li>
+        <li><a href="/support#payment">Payment information</a></li>
         <li><a href="/support#delivery">Delivery &amp; collection</a></li>
-        <li><a href="/support#payment">Payment</a></li>
-        <li><a href="/deals">Deals</a></li>
+        <li><a href="/account/wishlist">Saved items</a></li>
       </ul>
     </nav>
-    <nav aria-label="About AutoCom">
-      <h2 class="ftr-h">About AutoCom</h2>
+    <nav aria-label="Discover AutoCom">
+      <h2 class="ftr-h">Discover AutoCom</h2>
+      <ul>
+        <li><a href="/categories">Product categories</a></li>
+        <li><a href="#ftr-brands">Featured brands</a></li>
+        <li><a href="/new-arrivals">Latest arrivals</a></li>
+        <li><a href="/deals">Special deals</a></li>
+        <li><a href="/gaming">Gaming Zone</a></li>
+      </ul>
+      <h2 class="ftr-h ftr-h2">About AutoCom</h2>
       <ul>
         <li><a href="/about">About us</a></li>
-        <li><a href="/categories">All categories</a></li>
-        <li><a href="/new-arrivals">New arrivals</a></li>
         <li><a href="/privacy">Privacy notice</a></li>
         <li><a href="/image-credits">Image credits</a></li>
       </ul>
@@ -68,12 +97,20 @@ $wa = whatsapp_link('Hello AutoCom, I have a question.');
       <?php endif; ?>
     </div>
   </div>
+  <div class="wrap ftr-pay">
+    <h2 class="ftr-h">Payment</h2>
+    <ul class="pay-list">
+      <li><?= icon('store', 18) ?> Pay at the shop when you collect</li>
+      <li><?= icon('truck', 18) ?> Pay on delivery</li>
+      <li class="pay-soon"><?= icon('lock', 18) ?> Online payment: not available yet — nothing is charged on this website</li>
+    </ul>
+  </div>
   <div class="wrap ftr-depts">
     <h2 class="ftr-h">Departments</h2>
     <ul><?php foreach ($tree as $d): ?><li><a href="<?= e($d['slug'] === 'gaming' ? '/gaming' : '/category/' . $d['slug']) ?>"><?= e($d['name']) ?></a></li><?php endforeach; ?></ul>
   </div>
   <?php if ($brands): ?>
-  <div class="wrap ftr-brands">
+  <div class="wrap ftr-brands" id="ftr-brands">
     <h2 class="ftr-h">Brands</h2>
     <ul><?php foreach ($brands as $b): ?><li><a href="/shop?brand[]=<?= e(rawurlencode($b['brand'])) ?>"><?= e($b['brand']) ?></a></li><?php endforeach; ?></ul>
   </div>

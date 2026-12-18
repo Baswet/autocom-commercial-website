@@ -47,7 +47,31 @@ final class StoreController
             ['smart', 'Discover Smart Devices', 'Smart speakers, plugs, bulbs and sensors', '/category/smart-home', 'mint', $rail('smart-home')],
             ['cameras', 'Cameras & Drones', 'Mirrorless, action cameras, drones and gimbals', '/category/cameras-photography', 'peach', $rail('cameras-photography')],
         ];
+        // Pull some sections out of the rail list into richer layouts (no product shown twice).
+        $byKey = [];
+        foreach ($sections as $sec) {
+            $byKey[$sec[0]] = $sec;
+        }
+        $spotlight = array_slice($byKey['trending'][5] ?? [], 0, 5);
+        $gamingSet = array_slice($byKey['gaming'][5] ?? [], 0, 7);
+        $workSet = array_slice($byKey['laptops'][5] ?? [], 0, 4);
+        $createSet = array_slice($byKey['cameras'][5] ?? [], 0, 4);
+        $valueSet = array_slice($byKey['value'][5] ?? [], 0, 12);
+        $taken = array_map(fn ($p) => (int) $p['id'], array_merge($spotlight, $gamingSet, $workSet, $createSet, $valueSet));
+        $sections = array_values(array_filter($sections, fn ($sec) => !in_array($sec[0], ['trending', 'gaming', 'cameras', 'value'], true)));
+        foreach ($sections as &$sec) {
+            $sec[5] = array_values(array_filter($sec[5], fn ($p) => !in_array((int) $p['id'], $taken, true)));
+        }
+        unset($sec);
+        $shopPhoto = DB::one("SELECT image_path, image_alt FROM hero_slides WHERE image_alt LIKE '%AutoCom shop%' AND image_path IS NOT NULL ORDER BY sort_order LIMIT 1");
+
         View::render('pages/home', [
+            'spotlight' => $spotlight,
+            'gamingSet' => $gamingSet,
+            'workSet' => $workSet,
+            'createSet' => $createSet,
+            'valueSet' => $valueSet,
+            'shopPhoto' => $shopPhoto,
             'meta' => [
                 'title' => Settings::public('seo_home_title') ?: (brand_name() . ' Kenya — Laptops, Gaming, Phones, Networking & Electronics'),
                 'description' => Settings::public('seo_home_description') ?: 'Shop laptops, gaming consoles and accessories, phones, networking, printers, CCTV, monitors and more from AutoCom, Highway Towers, Nakuru.',
@@ -206,6 +230,12 @@ final class StoreController
             'promotions' => $promotions,
             'relatedCats' => array_slice($relatedCats, 0, 6),
             'breadcrumbs' => $crumbs,
+            // Jumia-style "Top picks" rail above the grid on a clean first page of a category.
+            'topPicks' => ($cat && $q === '' && $result['page'] === 1 && !$brands && !$specSel && $min === null && $max === null && !$inStock && $result['total'] > 12)
+                ? Products::rail(['categories' => $catIds, 'priced' => true], 12) : [],
+            // Something to shop when a search or filter finds nothing.
+            'fallback' => $result['total'] === 0 ? Products::rail(['priced' => true, 'flag' => 'featured'], 12) : [],
+            'priceBands' => [[null, 20000, 'Under KSh 20,000'], [20000, 50000, 'KSh 20,000 – 50,000'], [50000, 100000, 'KSh 50,000 – 100,000'], [100000, null, 'Over KSh 100,000']],
         ]);
     }
 
@@ -241,8 +271,8 @@ final class StoreController
             'p' => $p,
             'images' => $images,
             'specs' => parse_specs($p['specs']),
-            'related' => Products::related($p),
-            'also' => Products::alsoFrom($p),
+            'rails' => Products::pdpRails($p),
+            'dept' => $parent ?: $cat,
             'recent' => Products::byIdsOrdered(array_slice($_SESSION['recent'], 1, 12)),
             'breadcrumbs' => $crumbs,
             'inWishlist' => in_array((int) $p['id'], \App\Core\Customer::wishlistIds(), true),

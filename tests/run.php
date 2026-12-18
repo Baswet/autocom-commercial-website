@@ -188,6 +188,36 @@ try {
     $cat = $c->get('/category/computing')['body'];
     t('Category page has banner with product count', str_contains($cat, 'class="cat-banner') && preg_match('/\d+ products/', $cat));
 
+    section('Storefront experience (v5)');
+    $hb = $c->get('/')['body'];
+    t('Announcement bar rotates several real messages', substr_count($hb, 'class="annc-list"') === 1 && substr_count(substr($hb, strpos($hb, 'annc-list'), 3000), '<li') >= 4);
+    t('Header has saved-items shortcut and shopping shortcuts', str_contains($hb, 'href="/account/wishlist"') && str_contains($hb, 'aria-label="Shopping shortcuts"'));
+    t('Homepage has varied sections (spotlight, split, gaming zone, value grid, editorial)', str_contains($hb, 'class="spot ') && str_contains($hb, 'class="split"') && str_contains($hb, 'class="gz ') && str_contains($hb, 'class="value"') && str_contains($hb, 'class="edit"'));
+    t('Footer: customer service, shopping, discover columns + payment', str_contains($hb, 'Customer service') && str_contains($hb, 'Shopping information') && str_contains($hb, 'Discover AutoCom') && str_contains($hb, 'Online payment: not available yet'));
+    t('Help centre has returns and FAQ sections', str_contains($sp = $c->get('/support')['body'], 'id="returns"') && str_contains($sp, 'id="faq"'));
+    $pb = $c->get('/product/hp-elitebook-folio-laptop')['body'];
+    t('PDP: three-column layout, delivery & returns, section nav', str_contains($pb, 'pdp3-gallery') && str_contains($pb, 'pdp3-buy') && str_contains($pb, 'id="delivery"') && str_contains($pb, 'pdp-secnav'));
+    t('PDP: honest review summary (0 ratings)', str_contains($pb, '0 verified ratings') && str_contains($pb, 'no reviews yet'));
+    t('PDP: delivery fee not invented', str_contains($pb, 'Fee confirmed on the call') && !preg_match('/Door delivery[^<]*KSh/', $pb));
+    t('PDP: similar products carousel', str_contains($pb, 'Similar products'));
+    preg_match_all('#<section class="rail[^"]*"[^>]*>.*?</section>#s', $pb, $rs);
+    $seenIds = [];
+    $dupe = false;
+    foreach ($rs[0] as $railHtml) {
+        if (str_contains($railHtml, 'Recently viewed')) continue;
+        preg_match_all('/name="product_id" value="(\d+)"/', $railHtml, $ids);
+        foreach (array_unique($ids[1]) as $id) { if (isset($seenIds[$id])) $dupe = true; $seenIds[$id] = 1; }
+    }
+    t('PDP: no product repeated across carousels', !$dupe && count($seenIds) > 4);
+    t('Category page: top picks rail and price bands', str_contains($cb = $c->get('/category/laptops')['body'], 'Top picks |') && str_contains($cb, 'class="price-bands"'));
+    t('Search: no-results state offers alternatives', str_contains($nr = $c->get('/shop?q=zzqqxxnotathing')['body'], 'Popular searches') && str_contains($nr, 'You might like these instead'));
+    $nl = new Client($base);
+    $r = $nl->post('/newsletter', ['_csrf' => $nl->token('/'), '_ts' => time() - 10, 'email' => 'reader@example.com', 'consent' => '1', 'return' => '/about']);
+    t('Newsletter sign-up stored and redirects back', $r['code'] === 303 && $r['location'] === '/about');
+    $r = $nl->post('/newsletter', ['_csrf' => $nl->token('/'), '_ts' => time() - 10, 'email' => 'not-an-email', 'consent' => '1', 'return' => '//evil.example']);
+    t('Newsletter rejects bad email and off-site return', $r['code'] === 303 && $r['location'] === '/');
+    t('Newsletter without CSRF rejected', $nl->post('/newsletter', ['email' => 'x@example.com', 'consent' => '1'])['code'] === 419);
+
     section('Security headers');
     $h = $c->get('/')['headers'];
     foreach (['Content-Security-Policy', 'X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY', 'Referrer-Policy'] as $hdr) {
@@ -407,6 +437,8 @@ try {
     t('Production: verified hours shown', str_contains($ph, '8:30am'));
     t('Production: no "Unverified" labels', !str_contains($ph, 'tag-unverified'));
     t('Production: LocalBusiness JSON-LD from verified data only', str_contains($ph, '"@type":"ComputerStore"') && !str_contains($ph, 'autocomcomputer@gmail.com'));
+    $ppb = $pc->get('/product/hp-elitebook-folio-laptop')['body'];
+    t('Production: no sample reviews on product pages', str_contains($ppb, 'no reviews yet') && !str_contains($ppb, 'rev-demo') && !str_contains($ppb, 'Sample review'));
     t('Production: robots.txt blocks until SITE_INDEXABLE=1', str_contains($pc->get('/robots.txt')['body'], 'Disallow: /'));
     $err = $pc->get('/product/' . str_repeat('a', 300));
     t('Production: errors show no stack traces', !str_contains($err['body'], '.php:') && !str_contains($err['body'], 'Stack'));

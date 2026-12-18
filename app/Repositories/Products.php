@@ -80,6 +80,13 @@ final class Products
             $where[] = 'p.id <> :ex';
             $params[':ex'] = (int) $f['exclude'];
         }
+        if (!empty($f['exclude_ids'])) {
+            $where[] = 'p.id NOT IN (' . implode(',', array_map('intval', $f['exclude_ids'])) . ')';
+        }
+        if (!empty($f['brand'])) {
+            $where[] = 'LOWER(p.brand) = :brand';
+            $params[':brand'] = mb_strtolower((string) $f['brand']);
+        }
         return [implode(' AND ', $where), $params];
     }
 
@@ -255,6 +262,65 @@ final class Products
             return [];
         }
         return self::rail(['categories' => $ids, 'exclude' => (int) $product['id']], $limit);
+    }
+
+    /**
+     * Product-page carousels with no product repeated across them:
+     * similar (same subcategory), brand, accessories for the department, and other picks.
+     * @return array<string,array>
+     */
+    public static function pdpRails(array $product): array
+    {
+        $seen = [(int) $product['id']];
+        $take = function (array $rows, int $n) use (&$seen): array {
+            $out = [];
+            foreach ($rows as $r) {
+                if (count($out) >= $n) {
+                    break;
+                }
+                if (!in_array((int) $r['id'], $seen, true)) {
+                    $seen[] = (int) $r['id'];
+                    $out[] = $r;
+                }
+            }
+            return $out;
+        };
+        $rails = ['similar' => $take(self::related($product, 24), 12)];
+        $rails['brand'] = $product['brand'] ? $take(self::rail(['brand' => $product['brand'], 'exclude_ids' => $seen], 24), 12) : [];
+        $cat = Catalog::find((int) $product['category_id']);
+        $dept = $cat ? Catalog::find((int) ($cat['parent_id'] ?: $cat['id'])) : null;
+        $accSlugs = match ($dept['slug'] ?? '') {
+            'computing' => ['laptop-accessories', 'keyboards-mice', 'external-storage', 'cables-adapters-hubs'],
+            'phones-tablets' => ['mobile-accessories', 'earbuds-audio', 'smartwatches-wearables'],
+            'gaming' => ['controllers-console-accessories', 'gaming-headsets', 'gaming-mice', 'gaming-keyboards'],
+            'monitors-displays' => ['cables-adapters-hubs', 'streaming-devices', 'speakers-soundbars'],
+            'cameras-photography' => ['tripods-gimbals-lighting', 'lenses', 'external-storage'],
+            'networking' => ['cables-racks', 'access-points', 'ups'],
+            'printers-office' => ['ink-toner-paper', 'cables-adapters-hubs'],
+            'cctv-security' => ['dvr-nvr', 'hard-drives', 'cables-racks'],
+            'components-storage' => ['pc-cases-cooling', 'power-supplies', 'memory-ram'],
+            default => ['cables-adapters-hubs', 'keyboards-mice', 'surge-protection'],
+        };
+        $accIds = [];
+        foreach ($accSlugs as $slug) {
+            $c = DB::one('SELECT id FROM categories WHERE slug = ?', [$slug]);
+            if ($c && (int) $c['id'] !== (int) $product['category_id']) {
+                $accIds[] = (int) $c['id'];
+            }
+        }
+        $rails['accessories'] = $accIds ? $take(self::rail(['categories' => $accIds, 'exclude_ids' => $seen, 'priced' => true], 24), 12) : [];
+        $rails['more'] = $take(self::alsoFrom($product, 30), 12);
+        return $rails;
+    }
+
+    /** Large photo for feature panels: own photo first, else the larger similar-model photo. */
+    public static function largePhoto(array $p): ?string
+    {
+        $own = DB::value('SELECT path_large FROM product_images WHERE product_id = ? ORDER BY sort_order, id LIMIT 1', [(int) $p['id']]);
+        if ($own) {
+            return (string) $own;
+        }
+        return !empty($p['rep_image']) ? str_replace('-sm.jpg', '.jpg', (string) $p['rep_image']) : ($p['thumb'] ?? null);
     }
 
     public static function byIds(array $ids): array

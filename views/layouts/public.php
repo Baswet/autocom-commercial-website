@@ -27,6 +27,7 @@ $noindex = !empty($meta['noindex']) || !is_prod() || \App\Core\Env::get('SITE_IN
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('css/store.css')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/banners.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset('css/experience.css')) ?>">
 <script src="<?= e(asset('js/store.js')) ?>" defer></script>
 <?= \App\Core\View::partial('partials/structured-data', get_defined_vars()) ?>
 </head>

@@ -21,6 +21,7 @@ final class EnquiryController
         'order' => 'Question about an order',
         'business' => 'Business / bulk order',
         'other' => 'Something else',
+        'newsletter' => 'Newsletter sign-up',
     ];
 
     public function contact(): void
@@ -31,7 +32,7 @@ final class EnquiryController
         }
         View::render('pages/contact', [
             'meta' => ['title' => 'Contact us | ' . brand_name(), 'description' => 'Send ' . brand_name() . ' a message or find our shop.', 'canonical' => '/contact'],
-            'types' => self::TYPES,
+            'types' => array_diff_key(self::TYPES, ['quotation' => 1, 'newsletter' => 1]),
             'product' => $product,
             'mode' => 'contact',
             'formStarted' => time(),
@@ -43,12 +44,44 @@ final class EnquiryController
     {
         View::render('pages/contact', [
             'meta' => ['title' => 'Warranty & repair requests | ' . brand_name(), 'description' => 'Report a fault, make a warranty claim or book a repair with ' . brand_name() . '.', 'canonical' => '/warranty'],
-            'types' => self::TYPES,
+            'types' => array_diff_key(self::TYPES, ['quotation' => 1, 'newsletter' => 1]),
             'product' => null,
             'mode' => 'warranty',
             'formStarted' => time(),
             'breadcrumbs' => [['Home', '/'], ['Help Center', '/support'], ['Warranty & repairs', null]],
         ]);
+    }
+
+    /** Footer newsletter sign-up: stored as an enquiry so staff can see and export it. */
+    public function newsletter(): void
+    {
+        $back = (string) ($_POST['return'] ?? '/');
+        $back = (str_starts_with($back, '/') && !str_starts_with($back, '//')) ? $back : '/';
+        $started = (int) ($_POST['_ts'] ?? 0);
+        if (!empty($_POST['website']) || ($started > 0 && time() - $started < 2)) {
+            redirect($back);
+        }
+        if (RateLimiter::tooMany('newsletter:' . ip_hash(), 5, 3600)) {
+            flash('error', 'Please try again later.');
+            redirect($back);
+        }
+        $email = strtolower(trim((string) ($_POST['email'] ?? '')));
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190 || empty($_POST['consent'])) {
+            flash('error', 'Please enter a valid email address and tick the box to subscribe.');
+            redirect($back);
+        }
+        $exists = DB::value("SELECT COUNT(*) FROM enquiries WHERE type = 'newsletter' AND email = ?", [$email]);
+        if (!$exists) {
+            DB::insert('enquiries', [
+                'reference' => 'NL-' . strtoupper(substr(bin2hex(random_bytes(4)), 0, 6)),
+                'type' => 'newsletter', 'name' => 'Newsletter subscriber', 'phone' => '', 'email' => $email,
+                'product_interest' => null, 'message' => 'Newsletter sign-up from the website footer.',
+                'consent' => 1, 'status' => 'new', 'ip_hash' => ip_hash(), 'created_at' => now(), 'updated_at' => now(),
+            ]);
+        }
+        RateLimiter::hit('newsletter:' . ip_hash());
+        flash('success', 'Thank you — you are subscribed to AutoCom news.');
+        redirect($back);
     }
 
     public function submitContact(): void

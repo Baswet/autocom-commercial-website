@@ -101,6 +101,21 @@ final class ShopController
             Cart::remove((int) $_POST['remove']);
             flash('success', 'Item removed from your cart.');
         }
+        // Save for later: move the line to the customer's saved items (needs an account).
+        if (isset($_POST['later'])) {
+            $id = (int) $_POST['later'];
+            if (!\App\Core\Customer::id()) {
+                flash('info', 'Sign in to save items for later. Your cart is kept.');
+                redirect('/account/login?return=' . rawurlencode('/cart'));
+            }
+            if (\App\Repositories\Products::byIds([$id])) {
+                if (!\App\Core\DB::value('SELECT id FROM wishlist WHERE customer_id = ? AND product_id = ?', [\App\Core\Customer::id(), $id])) {
+                    \App\Core\DB::insert('wishlist', ['customer_id' => \App\Core\Customer::id(), 'product_id' => $id, 'created_at' => now()]);
+                }
+                Cart::remove($id);
+                flash('success', 'Moved to your saved items.');
+            }
+        }
         if ($this->wantsJson()) {
             $this->json(['ok' => true, 'count' => Cart::count()]);
         }

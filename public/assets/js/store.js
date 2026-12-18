@@ -109,6 +109,18 @@
     document.addEventListener('click', (e) => { if (!sform.contains(e.target)) hide(); });
   }
 
+  // Announcement bar: rotate messages every 4.5 s (paused on hover/focus; static with reduced motion)
+  $$('[data-annc]').forEach((bar) => {
+    const items = $$('.annc-list li', bar);
+    if (items.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let k = 0; let paused = false;
+    bar.addEventListener('mouseenter', () => { paused = true; });
+    bar.addEventListener('mouseleave', () => { paused = false; });
+    bar.addEventListener('focusin', () => { paused = true; });
+    bar.addEventListener('focusout', () => { paused = false; });
+    setInterval(() => { if (paused) return; items[k].hidden = true; k = (k + 1) % items.length; items[k].hidden = false; }, 4500);
+  });
+
   // Carousel
   $$('[data-carousel]').forEach((car) => {
     const slides = $$('.slide', car);
@@ -203,6 +215,27 @@
     const v = Math.min(20, Math.max(1, (parseInt(input.value, 10) || 1) + parseInt(b.dataset.step, 10)));
     input.value = v;
   }));
+
+  // Product photo hover zoom (fine pointers only)
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('[data-zoom]').forEach((z) => {
+      const img = $('img', z);
+      if (!img) return;
+      z.addEventListener('mousemove', (e) => {
+        const r = z.getBoundingClientRect();
+        img.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+        z.classList.add('is-zoom');
+      });
+      z.addEventListener('mouseleave', () => z.classList.remove('is-zoom'));
+    });
+  }
+
+  // Delivery location: show the matching delivery note
+  $$('[data-deliv]').forEach((d) => {
+    const sel = $('[data-deliv-loc]', d);
+    if (!sel) return;
+    sel.addEventListener('change', () => $$('[data-deliv-msg]', d).forEach((p) => { p.hidden = p.dataset.delivMsg !== sel.value; }));
+  });
 
   // Gallery
   $$('[data-gallery]').forEach((g) => {

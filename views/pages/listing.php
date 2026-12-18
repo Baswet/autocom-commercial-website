@@ -54,6 +54,10 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
     </section>
   <?php endif; ?>
 
+  <?php if (!empty($topPicks)): ?>
+    <?= \App\Core\View::partial('partials/rail', ['title' => 'Top picks | ' . $title, 'sub' => 'Popular choices in this category', 'items' => $topPicks, 'link' => null, 'theme' => 'deal', 'wish' => $wish]) ?>
+  <?php endif; ?>
+
   <div class="listing">
     <aside class="filters" id="filters" aria-label="Filters">
       <form method="get" action="<?= e($path) ?>" data-filters>
@@ -100,6 +104,12 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
         <?php if ($hasPrices && $facets['price_max']): ?>
         <fieldset class="fbox">
           <legend>Price (KSh)</legend>
+          <ul class="price-bands">
+            <?php foreach ($priceBands as [$lo, $hi, $label]): $bq = $query; unset($bq['min'], $bq['max'], $bq['page']); if ($lo !== null) $bq['min'] = $lo; if ($hi !== null) $bq['max'] = $hi;
+              $on = $f['min'] == $lo && $f['max'] == $hi; ?>
+              <li><a href="<?= e($path . '?' . http_build_query($bq)) ?>"<?= $on ? ' aria-current="true"' : '' ?>><?= e($label) ?></a></li>
+            <?php endforeach; ?>
+          </ul>
           <div class="price-row">
             <label><span class="sr-only">Minimum price</span><input type="number" name="min" min="0" step="100" inputmode="numeric" placeholder="<?= (int) $facets['price_min'] ?>" value="<?= $f['min'] !== null ? (int) $f['min'] : '' ?>"></label>
             <span>–</span>
@@ -165,6 +175,12 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
           <p class="muted">Check the spelling, try fewer filters or a more general word. We can also source items that are not listed.</p>
           <p><a class="btn btn-primary" href="/contact?type=availability">Ask us to source it</a> <a class="btn btn-ghost" href="/categories">Browse categories</a></p>
         </div>
+        <?php if ($f['q'] !== ''): ?>
+          <div class="try-searches"><span>Popular searches:</span>
+            <?php foreach (['laptop', 'iphone', 'samsung', 'playstation', 'router', 'printer', 'ssd', 'headphones'] as $s): ?><a href="/shop?q=<?= e($s) ?>"><?= e($s) ?></a><?php endforeach; ?>
+          </div>
+        <?php endif; ?>
+        <?php if (!empty($fallback)): ?><?= \App\Core\View::partial('partials/rail', ['title' => 'You might like these instead', 'items' => $fallback, 'link' => '/shop', 'theme' => 'plain', 'wish' => $wish]) ?><?php endif; ?>
       <?php endif; ?>
       <?php
       // Adverts after the results: the matching product advert, then other departments.

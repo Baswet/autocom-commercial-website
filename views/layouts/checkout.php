@@ -12,6 +12,7 @@ $title = $meta['title'] ?? brand_name();
 <meta name="csrf-token" content="<?= e(\App\Core\Csrf::token()) ?>">
 <link rel="icon" href="<?= e(asset('img/favicon.svg')) ?>" type="image/svg+xml">
 <link rel="stylesheet" href="<?= e(asset('css/store.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset('css/experience.css')) ?>">
 <script src="<?= e(asset('js/store.js')) ?>" defer></script>
 </head>
 <body class="is-slim">

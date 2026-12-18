@@ -34,10 +34,30 @@
       <p><?= biz('payment_methods') ? biz_html('payment_methods', true) : 'You pay when you collect your order at the shop or when it is delivered, after we have confirmed it with you. This website does not take payments.' ?></p>
     </section>
     <section class="box" id="warranty">
-      <h2>Warranty, returns &amp; repairs</h2>
+      <h2>Warranty &amp; repairs</h2>
       <p><?= biz('warranty_policy') ? biz_html('warranty_policy', true) : 'Warranty terms depend on the product and are confirmed with you when your order is confirmed. Keep your receipt or order reference.' ?></p>
       <?php if (biz('returns_policy')): ?><p><?= biz_html('returns_policy', true) ?></p><?php endif; ?>
       <p><a class="btn btn-primary" href="/warranty">Make a warranty or repair request</a></p>
+    </section>
+    <section class="box" id="returns">
+      <h2>Returns &amp; refunds</h2>
+      <?php if (biz('returns_policy')): ?>
+        <p><?= biz_html('returns_policy', true) ?></p>
+      <?php else: ?>
+        <p>Because you pay only when you collect or receive your order, please check the item before you pay. If something is wrong — the wrong model, a fault or damage — tell us straight away by phone, WhatsApp or the <a href="/contact?type=order">contact form</a> with your order reference, and we will sort it out with you. Faults after purchase are handled under the item’s warranty.</p>
+      <?php endif; ?>
+    </section>
+    <section class="box" id="faq">
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Do I pay on the website?</summary><p>No. This website does not take payments. You pay at the shop when you collect, or on delivery.</p></details>
+        <details><summary>What happens after I place an order?</summary><p>We call you on the number you give us to confirm your order and agree collection or delivery. You can follow it under <a href="/account/orders">My orders</a> if you have an account.</p></details>
+        <details><summary>Where is the shop?</summary><p><?= e(biz('address_line') ?: 'Our shop') ?><?= biz('address_detail') ? ', ' . e(biz('address_detail')) : '' ?><?= biz('city') ? ', ' . e(biz('city')) : '' ?>.<?php if (biz('opening_hours')): ?> <?= nl2br(e(biz('opening_hours'))) ?><?php endif; ?></p></details>
+        <details><summary>Can you deliver outside Nakuru?</summary><p><?= biz('delivery_areas') ? e(biz('delivery_areas')) : 'Ask us — delivery is arranged on the order call, and the fee depends on where you are.' ?></p></details>
+        <details><summary>Are prices in Kenya shillings?</summary><p>Yes, all prices are in KSh.</p></details>
+        <details><summary>Can I save items for later?</summary><p>Yes — tap the heart on any product. Saved items are kept in your <a href="/account/wishlist">Saved items</a> list.</p></details>
+        <details><summary>Do you repair devices?</summary><p>Yes, we handle repairs and warranty requests. <a href="/warranty">Send a repair or warranty request</a>.</p></details>
+      </div>
     </section>
     <section class="box">
       <h2>Talk to us</h2>

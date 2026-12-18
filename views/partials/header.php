@@ -7,16 +7,38 @@ $wa = whatsapp_link('Hello AutoCom, I would like to order:');
 $q = (string) ($_GET['q'] ?? '');
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $deptUrl = fn ($d) => $d['slug'] === 'gaming' ? '/gaming' : '/category/' . $d['slug'];
+$wishCount = count(\App\Core\Customer::wishlistIds());
+// Rotating announcements: real store messages only (no invented offers).
+$announcements = [
+    ['Discover the latest technology at AutoCom', '/new-arrivals'],
+    ['Find your next smartphone — iPhone, Galaxy, Tecno & more', '/category/smartphones'],
+    ['Explore computers, gaming and accessories', '/category/computing'],
+    ['Order online, pay when you collect in Nakuru or on delivery', '/support#ordering'],
+    ['Shop your favourite technology categories', '/categories'],
+];
 ?>
-<div class="topstrip">
-  <div class="wrap topstrip-in">
-    <p class="topstrip-msg"><span class="topstrip-tag">AutoCom</span> <span class="hide-sm">Laptops · Gaming · Phones · Networking ·</span> <?php if ($phone): ?><strong>Call<?= $wa ? ' or WhatsApp' : '' ?> <a href="<?= e(tel_link($phone)) ?>"><?= e($phone) ?></a> to order</strong><?php else: ?><strong>Order online, collect in Nakuru</strong><?php endif; ?></p>
+<div class="annc" data-annc>
+  <div class="wrap annc-in">
+    <span class="annc-tag"><?= icon('bolt', 14) ?> AutoCom</span>
+    <ul class="annc-list" aria-live="polite">
+      <?php foreach ($announcements as $i => [$msg, $href]): ?><li<?= $i ? ' hidden' : '' ?>><a href="<?= e($href) ?>"><?= e($msg) ?> <span aria-hidden="true">→</span></a></li><?php endforeach; ?>
+    </ul>
+    <?php if ($phone): ?><span class="annc-call"><?= icon('phone', 14) ?> Call<?= $wa ? ' or WhatsApp' : '' ?> <a href="<?= e(tel_link($phone)) ?>"><?= e($phone) ?></a> to order</span><?php endif; ?>
   </div>
 </div>
 <div class="substrip">
   <div class="wrap substrip-in">
-    <span class="substrip-mid"><a href="/gaming">Gaming</a><a href="/deals">Deals</a><a href="/new-arrivals">New arrivals</a><a href="/warranty">Repairs &amp; warranty</a></span>
-    <?php if (biz('address_line')): ?><span class="substrip-loc"><?= icon('pin', 14) ?> <?= e(biz('address_line')) ?><?= biz('city') ? ', ' . e(biz('city')) : '' ?></span><?php endif; ?>
+    <nav class="substrip-mid" aria-label="Shopping shortcuts">
+      <a class="ss-deal" href="/deals"><?= icon('bolt', 14) ?> Deals</a>
+      <a href="/new-arrivals">New Arrivals</a>
+      <a href="/shop?sort=popular">Top Picks</a>
+      <a class="ss-game" href="/gaming">Gaming</a>
+      <a href="/category/smartphones">Smartphones</a>
+      <a href="/category/laptops">Laptops</a>
+      <a href="/category/accessories-peripherals">Accessories</a>
+      <a href="/warranty">Repairs &amp; Warranty</a>
+    </nav>
+    <?php if (biz('address_line')): ?><a class="substrip-loc" href="/about"><?= icon('pin', 14) ?> <?= e(biz('address_line')) ?><?= biz('city') ? ', ' . e(biz('city')) : '' ?></a><?php endif; ?>
   </div>
 </div>
 <header class="hdr">
@@ -59,6 +81,9 @@ $deptUrl = fn ($d) => $d['slug'] === 'gaming' ? '/gaming' : '/category/' . $d['s
           <?php if ($wa): ?><a class="btn btn-wa btn-block" href="<?= e($wa) ?>" target="_blank" rel="noopener"><?= icon('whatsapp', 18) ?> Chat on WhatsApp</a><?php endif; ?>
         </div>
       </div>
+      <a class="hdr-act hdr-wish" href="/account/wishlist" aria-label="Saved items, <?= $wishCount ?>">
+        <span class="cart-ic"><?= icon('heart', 22) ?><span class="cart-n cart-n-wish"<?= $wishCount ? '' : ' hidden' ?>><?= $wishCount ?></span></span><span class="hdr-act-l">Saved</span>
+      </a>
       <a class="hdr-act hdr-cart" href="/cart" aria-label="Cart, <?= $cartCount ?> item<?= $cartCount === 1 ? '' : 's' ?>">
         <span class="cart-ic"><?= icon('cart', 24) ?><span class="cart-n" data-cart-count<?= $cartCount ? '' : ' hidden' ?>><?= $cartCount ?></span></span><span class="hdr-act-l">Cart</span>
       </a>
@@ -74,7 +99,10 @@ $deptUrl = fn ($d) => $d['slug'] === 'gaming' ? '/gaming' : '/category/' . $d['s
               <div class="mega">
                 <div class="mega-in">
                   <p class="mega-h"><a href="<?= e($deptUrl($d)) ?>"><?= e($d['name']) ?></a> <a class="mega-all" href="<?= e($deptUrl($d)) ?>">See all <?= (int) $d['product_count'] ?> products →</a></p>
-                  <ul class="mega-list"><?php foreach ($d['children'] as $c): ?><li><a href="/category/<?= e($c['slug']) ?>"><?= e($c['name']) ?> <small><?= (int) $c['product_count'] ?></small></a></li><?php endforeach; ?></ul>
+                  <div class="mega-body">
+                    <ul class="mega-list"><?php foreach ($d['children'] as $c): ?><li><a href="/category/<?= e($c['slug']) ?>"><?= e($c['name']) ?> <small><?= (int) $c['product_count'] ?></small></a></li><?php endforeach; ?></ul>
+                    <?php if ($megaAd = \App\Repositories\Banners::categoryAd($d['slug'])): ?><div class="mega-ad"><?= \App\Core\View::partial('partials/ad', ['b' => $megaAd, 'as' => 'category']) ?></div><?php endif; ?>
+                  </div>
                 </div>
               </div>
             <?php endif; ?>

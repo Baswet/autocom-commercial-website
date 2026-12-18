@@ -65,6 +65,7 @@ $r->get('/robots.txt', [StoreController::class, 'robots']);
 $r->get('/sitemap.xml', [StoreController::class, 'sitemap']);
 $r->get('/contact', [EnquiryController::class, 'contact']);
 $r->post('/contact', [EnquiryController::class, 'submitContact']);
+$r->post('/newsletter', [EnquiryController::class, 'newsletter']);
 $r->get('/warranty', [EnquiryController::class, 'warranty']);
 $r->get('/quote', [EnquiryController::class, 'quote']);
 $r->post('/quote/add', [EnquiryController::class, 'quoteAdd']);
