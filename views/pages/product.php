@@ -7,6 +7,9 @@ $isCatalogue = ($p['listing_type'] ?? 'stock') === 'catalogue';
 $wa = whatsapp_link('Hello AutoCom, I am interested in: ' . $p['name'] . ' (' . base_url('/product/' . $p['slug']) . ')');
 $desc = trim((string) $p['description']);
 $credits = array_values(array_filter(array_column($images, 'credit')));
+if (!$images && !empty($p['rep_credit'])) {
+    $credits[] = $p['rep_credit'];
+}
 $warranty = $p['warranty'] ?: biz('warranty_policy');
 ?>
 <div class="wrap">
@@ -18,11 +21,14 @@ $warranty = $p['warranty'] ?: biz('warranty_policy');
         <div class="gallery-stage">
           <?php if ($images): ?>
             <img src="/<?= e($images[0]['path_large']) ?>" alt="<?= e($images[0]['alt_text'] ?: $p['name']) ?>" width="<?= (int) $images[0]['width'] ?>" height="<?= (int) $images[0]['height'] ?>" fetchpriority="high" data-stage>
+          <?php elseif (!empty($p['rep_image'])): ?>
+            <img src="/<?= e(str_replace('-sm.jpg', '.jpg', $p['rep_image'])) ?>" alt="<?= e(($p['category_name'] ?? 'Product') . ' — similar model') ?>" width="800" height="800" fetchpriority="high" data-stage>
           <?php else: ?>
-            <span class="ph ph-lg" data-icon="<?= e($p['category_icon'] ?? 'grid') ?>"><?= icon($p['category_icon'] ?? 'grid', 96) ?><small><?= e($p['brand'] ?: brand_name()) ?></small><small class="ph-note">Illustration — photo to be added</small></span>
+            <span class="ph ph-lg" data-icon="<?= e($p['category_icon'] ?? 'grid') ?>"><?= icon($p['category_icon'] ?? 'grid', 96) ?><small><?= e($p['brand'] ?: brand_name()) ?></small><em><?= e($p['model'] ?? '') ?></em></span>
           <?php endif; ?>
           <?php if ($off > 0): ?><span class="badge-off">-<?= $off ?>%</span><?php endif; ?>
         </div>
+        <?php if (!$images && !empty($p['rep_image'])): ?><?php $isSoft = str_contains($p['rep_image'], '/operating-systems-') || str_contains($p['rep_image'], '/office-productivity-') || str_contains($p['rep_image'], '/security-software-'); ?><p class="rep-note"><?php if ($isSoft): ?>Digital licence: the photo shows the kind of device it runs on; you receive a licence for the <?= e(trim(($p['brand'] ?? '') . ' ' . ($p['model'] ?? ''))) ?> named on this page.<?php else: ?>Photo shows a similar model; you receive the <?= e(trim(($p['brand'] ?? '') . ' ' . ($p['model'] ?? ''))) ?> named on this page.<?php endif; ?></p><?php endif; ?>
         <?php if (count($images) > 1): ?>
           <ul class="gallery-thumbs" aria-label="Product photos">
             <?php foreach ($images as $i => $img): ?>
@@ -112,6 +118,7 @@ $warranty = $p['warranty'] ?: biz('warranty_policy');
     <nav class="pdp-tabs" aria-label="Product sections">
       <?php if ($desc): ?><a href="#details">Product details</a><?php endif; ?>
       <?php if ($specs): ?><a href="#specs">Specifications</a><?php endif; ?>
+      <a href="#reviews">Customer feedback</a>
       <a href="#ordering">How to order</a>
     </nav>
     <?php if ($desc): ?>
@@ -126,6 +133,13 @@ $warranty = $p['warranty'] ?: biz('warranty_policy');
         <?php if ($isCatalogue): ?><p class="muted small">Specifications are taken from the manufacturer’s published information. Exact configuration, colour and stock are confirmed when we confirm your order.</p><?php endif; ?>
       </section>
     <?php endif; ?>
+    <section class="box" id="reviews">
+      <h2>Verified customer feedback</h2>
+      <div class="reviews-empty">
+        <div class="rating-big"><strong>—</strong><span class="stars" aria-hidden="true">★★★★★</span><small>No ratings yet</small></div>
+        <p class="muted">Ratings and reviews appear here from customers who bought this item from AutoCom.</p>
+      </div>
+    </section>
     <section class="box" id="ordering">
       <h2>How to order</h2>
       <ol class="steps">

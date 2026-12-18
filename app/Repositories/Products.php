@@ -22,7 +22,7 @@ final class Products
     private static function selectSql(): string
     {
         return "SELECT p.*, c.name AS category_name, c.slug AS category_slug, c.icon AS category_icon, c.parent_id AS category_parent_id,
-                (SELECT path_small FROM product_images i WHERE i.product_id = p.id ORDER BY sort_order, id LIMIT 1) AS thumb,
+                COALESCE((SELECT path_small FROM product_images i WHERE i.product_id = p.id ORDER BY sort_order, id LIMIT 1), p.rep_image) AS thumb,
                 (SELECT alt_text FROM product_images i WHERE i.product_id = p.id ORDER BY sort_order, id LIMIT 1) AS thumb_alt,
                 (SELECT pp.previous_price FROM promotion_products pp JOIN promotions pr ON pr.id = pp.promotion_id
                    WHERE pp.product_id = p.id AND pr.is_approved = 1
@@ -162,7 +162,7 @@ final class Products
                 'price_asc' => [$a['eff'] === null, (float) $a['eff']] <=> [$b['eff'] === null, (float) $b['eff']],
                 'price_desc' => [$a['eff'] === null, -(float) $a['eff']] <=> [$b['eff'] === null, -(float) $b['eff']],
                 'newest' => [$b['created_at'], $b['id']] <=> [$a['created_at'], $a['id']],
-                default => [(int) ($b['nimg'] > 0), (int) $b['is_featured'], $b['created_at'], $b['id']] <=> [(int) ($a['nimg'] > 0), (int) $a['is_featured'], $a['created_at'], $a['id']],
+                default => [(int) ($b['eff'] !== null), (int) ($b['nimg'] > 0), (int) $b['is_featured'], $b['created_at'], $b['id']] <=> [(int) ($a['eff'] !== null), (int) ($a['nimg'] > 0), (int) $a['is_featured'], $a['created_at'], $a['id']],
             };
         });
         $total = count($matched);
@@ -187,9 +187,18 @@ final class Products
     public static function rail(array $f, int $limit = 12): array
     {
         [$w, $params] = self::baseWhere($f);
+        if (!empty($f['priced'])) {
+            $w .= ' AND COALESCE(p.price, p.market_price) IS NOT NULL';
+        }
+        if (isset($f['pmax'])) {
+            $w .= ' AND COALESCE(p.price, p.market_price) <= ' . (float) $f['pmax'];
+        }
+        $hasPrice = 'CASE WHEN COALESCE(p.price, p.market_price) IS NOT NULL THEN 0 ELSE 1 END';
+        $hasPhoto = 'CASE WHEN EXISTS (SELECT 1 FROM product_images i WHERE i.product_id = p.id) THEN 0 WHEN p.rep_image IS NOT NULL THEN 1 ELSE 2 END';
         $order = match ($f['sort'] ?? 'popular') {
             'newest' => 'p.created_at DESC, p.id DESC',
-            default => 'CASE WHEN EXISTS (SELECT 1 FROM product_images i WHERE i.product_id = p.id) THEN 0 ELSE 1 END, p.is_featured DESC, p.created_at DESC, p.id DESC',
+            'price_asc' => 'COALESCE(p.price, p.market_price) ASC, p.id',
+            default => "$hasPrice, $hasPhoto, p.is_featured DESC, p.created_at DESC, p.id DESC",
         };
         return DB::all(self::selectSql() . " WHERE $w ORDER BY $order LIMIT " . (int) $limit, $params + self::nowParams());
     }
@@ -255,7 +264,7 @@ final class Products
         }
         $in = implode(',', array_fill(0, count($ids), '?'));
         $rows = DB::all("SELECT p.id, p.name, p.slug, p.brand, p.model, p.price, p.market_price, p.availability, p.listing_type, p.category_id,
-            (SELECT path_small FROM product_images i WHERE i.product_id = p.id ORDER BY sort_order, id LIMIT 1) AS thumb
+            COALESCE((SELECT path_small FROM product_images i WHERE i.product_id = p.id ORDER BY sort_order, id LIMIT 1), p.rep_image) AS thumb
             FROM products p WHERE p.id IN ($in) AND " . self::visibleWhere(), $ids);
         return array_column($rows, null, 'id');
     }

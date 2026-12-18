@@ -1,0 +1,1283 @@
+{
+ "laptops": [
+  {
+   "small": "assets/types/laptops-rep-2-sm.jpg",
+   "credit": "Norbert Levajsics levajsics / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Laptop_on_a_neat_desk_(Unsplash).jpg"
+  },
+  {
+   "small": "assets/types/laptops-rep-5-sm.jpg",
+   "credit": "Aleksi Tappura a / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_(Unsplash).jpg"
+  },
+  {
+   "small": "assets/types/laptops-rep-3-sm.jpg",
+   "credit": "Farrel Nobel farrelnobel / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Laptop_on_a_green_thumb%27s_desk_(Unsplash).jpg"
+  }
+ ],
+ "business-laptops": [
+  {
+   "small": "assets/types/business-laptops-rep-0-sm.jpg",
+   "credit": "WKA Zisan / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:HP_EliteBook_Folio_8490m_(1).jpg"
+  },
+  {
+   "small": "assets/types/business-laptops-rep-1-sm.jpg",
+   "credit": "WKA Zisan / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:HP_EliteBook_Folio_8490m.jpg"
+  },
+  {
+   "small": "assets/types/business-laptops-rep-4-sm.jpg",
+   "credit": "Masaru Kamikura / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:HP_EliteBook_8760w_(1).jpg"
+  },
+  {
+   "small": "assets/types/business-laptops-rep-5-sm.jpg",
+   "credit": "fmos.at / CC BY-SA 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:HP_EliteBook_8440p_Notebook_(5122679728).jpg"
+  }
+ ],
+ "macbooks": [
+  {
+   "small": "assets/types/macbooks-rep-4-sm.jpg",
+   "credit": "Tim Malabuyo from Santa Cruz / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:MacBook_Air_black.jpg"
+  },
+  {
+   "small": "assets/types/macbooks-rep-7-sm.jpg",
+   "credit": "iMahesh / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Apple_MacBook_Pro_15%22_(2017).jpg"
+  },
+  {
+   "small": "assets/types/macbooks-rep-8-sm.jpg",
+   "credit": "Premeditated / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:MacBook_Pro_16_(M1_Pro,_2021)_-_Wikipedia.jpg"
+  },
+  {
+   "small": "assets/types/macbooks-rep-6-sm.jpg",
+   "credit": "bangdoll / CC BY-SA 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Time_Machine_recovering_on_MacBook_Air_20191017.jpg"
+  }
+ ],
+ "chromebooks": [
+  {
+   "small": "assets/types/chromebooks-rep-1-sm.jpg",
+   "credit": "Rajeshodayanchal / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Chromebook_laptop_for_Wikimedians_1.jpg"
+  },
+  {
+   "small": "assets/types/chromebooks-rep-3-sm.jpg",
+   "credit": "9shi / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:HP_chromebook_14.jpg"
+  },
+  {
+   "small": "assets/types/chromebooks-rep-8-sm.jpg",
+   "credit": "mliu92 / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Google_Chromebook_Pixel_2.jpg"
+  },
+  {
+   "small": "assets/types/chromebooks-rep-9-sm.jpg",
+   "credit": "mliu92 / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Google_Chromebook_Pixel.jpg"
+  },
+  {
+   "small": "assets/types/chromebooks-rep-10-sm.jpg",
+   "credit": "jeminnich / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:HP_Chromebook_14.jpg"
+  }
+ ],
+ "desktops-workstations": [
+  {
+   "small": "assets/types/desktops-workstations-rep-4-sm.jpg",
+   "credit": "TheJosh / Public domain via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Black_mid_tower_case.jpg"
+  },
+  {
+   "small": "assets/types/desktops-workstations-rep-7-sm.jpg",
+   "credit": "Flickr user ipasadelaide (artist: Jennie Groom) / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Scientist_working_with_personal_computer,_2013_(Dell_Precision_T3500_Workstation).jpeg"
+  }
+ ],
+ "all-in-one-mini-pcs": [
+  {
+   "small": "assets/types/all-in-one-mini-pcs-rep0-0-sm.jpg",
+   "credit": "devopstom from London, UK / CC BY-SA 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Viglen_All_in_One_Desktop_(3199609171).jpg"
+  },
+  {
+   "small": "assets/types/all-in-one-mini-pcs-rep0-4-sm.jpg",
+   "credit": "Intel Free Press / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:All-in-One_PC.jpg"
+  },
+  {
+   "small": "assets/types/all-in-one-mini-pcs-rep0-6-sm.jpg",
+   "credit": "Intel Free Press / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:HP_All-in-One_PC.jpg"
+  }
+ ],
+ "servers": [
+  {
+   "small": "assets/types/servers-rep1-0-sm.jpg",
+   "credit": "Victorgrigas / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_08.jpg"
+  },
+  {
+   "small": "assets/types/servers-rep1-4-sm.jpg",
+   "credit": "Pontus Pihlgren / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:DIAB_Data_DIAB2450_Computer.jpg"
+  }
+ ],
+ "laptop-accessories": [
+  {
+   "small": "assets/types/laptop-accessories-rep2-0-sm.jpg",
+   "credit": "Wide Awake! / CC BY 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Laptop_backpacks_from_Mr._DIY_at_Ayala_Center_Cebu_(2025-02-24).jpg"
+  },
+  {
+   "small": "assets/types/laptop-accessories-rep2-5-sm.jpg",
+   "credit": "Evan-Amos / Public domain via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Notebook-Computer-AC-Adapter.jpg"
+  },
+  {
+   "small": "assets/types/laptop-accessories-rep2-8-sm.jpg",
+   "credit": "Dinkun Chen / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:SAMSUNG_AC_DC_ADAPER_A4514-FPNA.jpg"
+  }
+ ],
+ "consoles": [
+  {
+   "small": "assets/types/consoles-rep0-4-sm.jpg",
+   "credit": "Evan-Amos / Public domain via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg"
+  },
+  {
+   "small": "assets/types/consoles-rep0-3-sm.jpg",
+   "credit": "Evan-Amos / Public domain via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Microsoft-Xbox-One-Console-Set-wKinect.jpg"
+  }
+ ],
+ "controllers-console-accessories": [
+  {
+   "small": "assets/types/controllers-console-accessories-rep1-7-sm.jpg",
+   "credit": "Ted Mielczarek / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Game_Controllers.jpg"
+  }
+ ],
+ "gaming-laptops": [
+  {
+   "small": "assets/types/gaming-laptops-rep2-0-sm.jpg",
+   "credit": "Kurt Kaiser / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:MSI_Gaming_Laptop_on_wood_floor.jpg"
+  },
+  {
+   "small": "assets/types/gaming-laptops-rep2-2-sm.jpg",
+   "credit": "Laziz940 / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:HP_Victus_15_gaming_laptop_side_view.jpg"
+  },
+  {
+   "small": "assets/types/gaming-laptops-rep2-7-sm.jpg",
+   "credit": "Falcon Northwest / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Falcon_Northwest_TLX_gaming_laptop_in_cobalt_clouds_paintwork.jpg"
+  },
+  {
+   "small": "assets/types/gaming-laptops-rep2-8-sm.jpg",
+   "credit": "P1898 / CC BY 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Acer_Nitro_V_15_2026-08-15_gaming_laptop_02.jpg"
+  }
+ ],
+ "gaming-desktops": [
+  {
+   "small": "assets/types/gaming-desktops-rep0-0-sm.jpg",
+   "credit": "Jacek Halicki / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:2025_Wn%C4%99trze_komputera_PC.jpg"
+  },
+  {
+   "small": "assets/types/gaming-desktops-rep0-1-sm.jpg",
+   "credit": "Benlisquare / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Ricer_gaming_PC_with_CPU_watercooler.jpg"
+  },
+  {
+   "small": "assets/types/gaming-desktops-rep0-3-sm.jpg",
+   "credit": "Pea santsbh / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Pea_sant_pc.jpg"
+  }
+ ],
+ "gaming-mice": [
+  {
+   "small": "assets/types/gaming-mice-rep0-0-sm.jpg",
+   "credit": "Jacek Halicki / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Mysz_komputerowa_Logitech_G903_Lightspeed.jpg"
+  },
+  {
+   "small": "assets/types/gaming-mice-rep0-3-sm.jpg",
+   "credit": "D-Kuru / CC BY-SA 3.0 at via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Razer_DeathAdder_Elite-front_oblique-ar_16to10-fs_PNr%C2%B00465.jpg"
+  },
+  {
+   "small": "assets/types/gaming-mice-rep0-4-sm.jpg",
+   "credit": "Dean M. Campos / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Old_Computer_Mouse.jpg"
+  }
+ ],
+ "gaming-monitors": [
+  {
+   "small": "assets/types/gaming-monitors-rep1-0-sm.jpg",
+   "credit": "Brian Wong / CC BY-SA 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Gaming_PC-Setup_-_Astaroth-_The_Completed_System.jpg"
+  },
+  {
+   "small": "assets/types/gaming-monitors-rep1-3-sm.jpg",
+   "credit": "PantheraLeo1359531 / CC BY 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Gaming-Monitor_ausgestellt_20190202_185511_Kopie.jpg"
+  }
+ ],
+ "vr-headsets": [
+  {
+   "small": "assets/types/vr-headsets-rep1-4-sm.jpg",
+   "credit": "InclusiveGameLab / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:InclusiveGameLab_Person-Playing-Virtual-Reality_4_CC-BY-SA.jpg"
+  },
+  {
+   "small": "assets/types/vr-headsets-rep1-6-sm.jpg",
+   "credit": "InclusiveGameLab / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:InclusiveGameLab_Person-Playing-Virtual-Reality_15_CC-BY-SA.jpg"
+  }
+ ],
+ "cables-racks": [
+  {
+   "small": "assets/types/cables-racks-rep0-3-sm.jpg",
+   "credit": "Raimond Spekking / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:CAT8_Ethernet_Cable-0319.jpg"
+  },
+  {
+   "small": "assets/types/cables-racks-rep0-4-sm.jpg",
+   "credit": "Raimond Spekking / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:CAT8_Ethernet_Cable-0323.jpg"
+  },
+  {
+   "small": "assets/types/cables-racks-rep0-5-sm.jpg",
+   "credit": "Pittigrilli / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Sonos_Connect_with_one_Ethernet_cable_connected_and_one_free_port.jpg"
+  },
+  {
+   "small": "assets/types/cables-racks-rep0-6-sm.jpg",
+   "credit": "No machine-readable author provided. David.Monniaux assumed (based on copyright claims). / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Ethernet_RJ45_connector_p1160054.jpg"
+  }
+ ],
+ "iphones": [
+  {
+   "small": "assets/types/iphones-rep0-1-sm.jpg",
+   "credit": "Ka Kit Pang / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:IPhone_models.jpg"
+  },
+  {
+   "small": "assets/types/iphones-rep0-2-sm.jpg",
+   "credit": "CGBR / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:IPhone_13_iPhone_4s_frontside.jpg"
+  },
+  {
+   "small": "assets/types/iphones-rep0-4-sm.jpg",
+   "credit": "CGBR / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:IPhone_13_iPhone_4s_backside_01.jpg"
+  }
+ ],
+ "memory-ram": [
+  {
+   "small": "assets/types/memory-ram-rep0-0-sm.jpg",
+   "credit": "Bretwa / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:2*8Go_DDR4_Corsair_-_2018-05-08.jpg"
+  }
+ ],
+ "power-supplies": [
+  {
+   "small": "assets/types/power-supplies-rep0-2-sm.jpg",
+   "credit": "Victor Korniyenko / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Power_Supply_ATX-450PNF.jpg"
+  },
+  {
+   "small": "assets/types/power-supplies-rep0-6-sm.jpg",
+   "credit": "User Smial on de.wikipedia / CC BY-SA 2.0 de via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:ATX-Netzteil.jpg"
+  },
+  {
+   "small": "assets/types/power-supplies-rep0-8-sm.jpg",
+   "credit": "Maciej Ławrecki / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Take_me_PSU.jpg"
+  }
+ ],
+ "smartwatches-wearables": [
+  {
+   "small": "assets/types/smartwatches-wearables-rep0-0-sm.jpg",
+   "credit": "D Eaketts / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Huawei_Smartwatch_Fit_2.jpg"
+  },
+  {
+   "small": "assets/types/smartwatches-wearables-rep0-3-sm.jpg",
+   "credit": "Crew / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Smartwatch-828786.jpg"
+  },
+  {
+   "small": "assets/types/smartwatches-wearables-rep0-5-sm.jpg",
+   "credit": "Unnerving duck / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:PineTime_smartwatch.jpg"
+  },
+  {
+   "small": "assets/types/smartwatches-wearables-rep0-7-sm.jpg",
+   "credit": "Oakwood Panda / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Huawei_Band_7_in_Wilderness_Green_color.jpg"
+  },
+  {
+   "small": "assets/types/smartwatches-wearables-rep0-1-sm.jpg",
+   "credit": "TheArchivistMan / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Huawei_Smartwatch_(Band_4).jpg"
+  }
+ ],
+ "wifi-routers": [
+  {
+   "small": "assets/types/wifi-routers-rep0-8-sm.jpg",
+   "credit": "Evan-Amos / Public domain via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Netgear-Nighthawk-AC1900-WiFi-Router.jpg"
+  }
+ ],
+ "4g-5g-routers": [
+  {
+   "small": "assets/types/4g-5g-routers-rep1-2-sm.jpg",
+   "credit": "mcapdevila / CC BY 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Router_4G-LTE_movi.jpg"
+  },
+  {
+   "small": "assets/types/4g-5g-routers-rep1-4-sm.jpg",
+   "credit": "www.digitalpush.net / CC BY 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Huawei-E5576-320-4G-Reise-Hotspot-LTE-Router.2.jpg"
+  },
+  {
+   "small": "assets/types/4g-5g-routers-rep1-8-sm.jpg",
+   "credit": "Jan Hagelskamp1 / CC BY 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Mifi_WLAN_Hotspot.jpg"
+  }
+ ],
+ "earbuds-audio": [
+  {
+   "small": "assets/types/earbuds-audio-rep1-0-sm.jpg",
+   "credit": "Warszawska róg Szerokiej w Tomaszowie Mazowieckim, w województwie łódzkim, PL, EU / Public domain via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:ActiveSound_wireless_earbuds_by_Hykker_(POJM200483).jpg"
+  },
+  {
+   "small": "assets/types/earbuds-audio-rep1-2-sm.jpg",
+   "credit": "MIKI Yoshihito. (#mikiyoshihito) / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Yamaha_TW-E3A_Earbuds_Customize,_Japan;_April_2021_(01).jpg"
+  },
+  {
+   "small": "assets/types/earbuds-audio-rep1-6-sm.jpg",
+   "credit": "Wkoubnv / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:MS-TW21NV%E3%81%AE%E7%94%BB%E5%83%8F_2.jpg"
+  },
+  {
+   "small": "assets/types/earbuds-audio-rep1-8-sm.jpg",
+   "credit": "Chenspec / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Earfun_wireless_black_headphones,_September_2024_15.jpg"
+  }
+ ],
+ "feature-phones": [
+  {
+   "small": "assets/types/feature-phones-rep1-0-sm.jpg",
+   "credit": "James Nash / CC BY-SA 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Nokia_E55_01.jpg"
+  },
+  {
+   "small": "assets/types/feature-phones-rep1-2-sm.jpg",
+   "credit": "Vendeka / Public domain via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:N95_8gb_wikipedia.jpg"
+  }
+ ],
+ "internal-ssds": [
+  {
+   "small": "assets/types/internal-ssds-rep1-1-sm.jpg",
+   "credit": "D-Kuru / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg"
+  },
+  {
+   "small": "assets/types/internal-ssds-rep1-2-sm.jpg",
+   "credit": "Jacek Halicki / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Dysk_SSD_Kingston_NV2_2TB.jpg"
+  },
+  {
+   "small": "assets/types/internal-ssds-rep1-3-sm.jpg",
+   "credit": "Jacek Halicki / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Dysk_SSD_Patriot_P210_2TB.jpg"
+  },
+  {
+   "small": "assets/types/internal-ssds-rep1-4-sm.jpg",
+   "credit": "Jacek Halicki / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Dysk_SSD_Patriot_P210_1TB.jpg"
+  }
+ ],
+ "mesh-wifi": [
+  {
+   "small": "assets/types/mesh-wifi-rep1-0-sm.jpg",
+   "credit": "Haydn Blackey from Cardiff, Wales / CC BY-SA 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Mesh_WiFi_System_Router_(50551414866).jpg"
+  }
+ ],
+ "motherboards": [
+  {
+   "small": "assets/types/motherboards-rep1-0-sm.jpg",
+   "credit": "Jacek Halicki / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_P%C5%82yta_g%C5%82%C3%B3wna_ASRock_A320M-DVS.jpg"
+  },
+  {
+   "small": "assets/types/motherboards-rep1-1-sm.jpg",
+   "credit": "Jacek Halicki / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_P%C5%82yta_g%C5%82%C3%B3wna_Asus_ROG_STRIX_Z690-A_GAMING_WIFI.jpg"
+  }
+ ],
+ "pc-cases-cooling": [
+  {
+   "small": "assets/types/pc-cases-cooling-rep1-0-sm.jpg",
+   "credit": "osman gucel / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Cooler_Master_Hyper_212_EVO_-_CPU_Cooler_with_120mm_PWM_Fan_(RR-212E-20PK-R2).jpg"
+  },
+  {
+   "small": "assets/types/pc-cases-cooling-rep1-2-sm.jpg",
+   "credit": "FASTILY / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Cooler_Master_Hyper_RR-T4-18PK-R1_CPU_Cooler_with_4_Direct_Contact_Heatpipes_2_2019-05-15.jpg"
+  },
+  {
+   "small": "assets/types/pc-cases-cooling-rep1-3-sm.jpg",
+   "credit": "FASTILY / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Cooler_Master_Hyper_RR-T4-18PK-R1_CPU_Cooler_with_4_Direct_Contact_Heatpipes_3_2019-05-15.jpg"
+  }
+ ],
+ "point-of-sale": [
+  {
+   "small": "assets/types/point-of-sale-rep1-0-sm.jpg",
+   "credit": "Dinkun Chen / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:EPSON_IMPACT_DOT_MATRIX_RECEIPT_PRINTER.jpg"
+  },
+  {
+   "small": "assets/types/point-of-sale-rep1-2-sm.jpg",
+   "credit": "TaurusEmerald / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Bixolon_SRP-S300_Receipt_Printer.jpg"
+  },
+  {
+   "small": "assets/types/point-of-sale-rep1-3-sm.jpg",
+   "credit": "TaurusEmerald / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Epson_TM-T88VI_Receipt_Printer.jpg"
+  },
+  {
+   "small": "assets/types/point-of-sale-rep1-7-sm.jpg",
+   "credit": "ОператороФФ (operatoroff.ru) / CC BY 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB_%D1%81%D0%B1%D0%BE%D1%80%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85.jpg"
+  }
+ ],
+ "printers": [
+  {
+   "small": "assets/types/printers-rep1-0-sm.jpg",
+   "credit": "Dinkun Chen / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Canon_imageRUNNER_ADVANCE_DX_C5860_Color_Laser_Multifunction_Printer_%26_Canon_imageRUNNER_ADVANCE_DX_C7770_Color_Laser_Multifunction_Printer.jpg"
+  },
+  {
+   "small": "assets/types/printers-rep1-5-sm.jpg",
+   "credit": "Dinkun Chen / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:RICOH_Aficio_MP_C3002_Color_Laser_Multifunction_Printer.jpg"
+  }
+ ],
+ "televisions": [
+  {
+   "small": "assets/types/televisions-rep1-4-sm.jpg",
+   "credit": "Kskhh / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Samsung_LED_TV.jpg"
+  },
+  {
+   "small": "assets/types/televisions-rep1-7-sm.jpg",
+   "credit": "LG전자 / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:LG_smart_TV.jpg"
+  },
+  {
+   "small": "assets/types/televisions-rep1-2-sm.jpg",
+   "credit": "EverrrHong / CC BY 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:AKIRA_TV_Display_Singapore.jpg"
+  }
+ ],
+ "hard-drives": [
+  {
+   "small": "assets/types/hard-drives-rep2-7-sm.jpg",
+   "credit": "Navaneethpp / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Seagate_U4_ST34311A_4.3GB_hard_disk_drive_front_view.jpg"
+  }
+ ],
+ "mobile-accessories": [
+  {
+   "small": "assets/types/mobile-accessories-rep2-1-sm.jpg",
+   "credit": "Reinraum / Public domain via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Micro_USB_phone_charger.jpg"
+  },
+  {
+   "small": "assets/types/mobile-accessories-rep2-2-sm.jpg",
+   "credit": "James Tamim / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:MagSafe_and_USB-C_Cable_Charger_for_iPhone.jpg"
+  },
+  {
+   "small": "assets/types/mobile-accessories-rep2-6-sm.jpg",
+   "credit": "Grandmaster Huon / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:USA_phone_charger_at_airport_04.jpg"
+  }
+ ],
+ "smartphones": [
+  {
+   "small": "assets/types/smartphones-rep2-3-sm.jpg",
+   "credit": "Acabashi / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Blackview_A60_Smartphone_Android_mobile_phone_front_face_logged_in_screen.jpg"
+  },
+  {
+   "small": "assets/types/smartphones-rep2-4-sm.jpg",
+   "credit": "Acabashi / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Blackview_A60_Smartphone_Android_mobile_phone_front_face_lock_screen.jpg"
+  },
+  {
+   "small": "assets/types/smartphones-rep2-5-sm.jpg",
+   "credit": "Acabashi / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Blackview_A60_Smartphone_Android_mobile_phone_front_screen_in_standby_mode.jpg"
+  }
+ ],
+ "tablets": [
+  {
+   "small": "assets/types/tablets-rep2-0-sm.jpg",
+   "credit": "KK IN HK / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Tablet_computer.jpg"
+  },
+  {
+   "small": "assets/types/tablets-rep2-5-sm.jpg",
+   "credit": "WrS.tm.pl / Public domain via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Amazon_Fire_HD_8_2022_screen_in_factory_settings.jpg"
+  }
+ ],
+ "headphones": [
+  {
+   "small": "assets/types/headphones-rep0-1-sm.jpg",
+   "credit": "RPSkokie / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Sony_WH-CH510_Bluetooth_Over-Ear_Headphone.jpg"
+  },
+  {
+   "small": "assets/types/headphones-rep0-4-sm.jpg",
+   "credit": "MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:JBL_LIVE_650_BTNC_(Over-Ear_Noise_Cancelling_Headphone)._(51127342181).jpg"
+  },
+  {
+   "small": "assets/types/headphones-rep0-5-sm.jpg",
+   "credit": "No machine-readable author provided. PJ assumed (based on copyright claims). / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Headphones_1.jpg"
+  },
+  {
+   "small": "assets/types/headphones-rep0-8-sm.jpg",
+   "credit": "Камалян001 / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Technics_%D0%A2%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D1%81.JPG"
+  }
+ ],
+ "ink-toner-paper": [
+  {
+   "small": "assets/types/ink-toner-paper-rep0-2-sm.jpg",
+   "credit": "Kenny Louie from Vancouver, Canada / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Ink-jet_cartridges.jpg"
+  },
+  {
+   "small": "assets/types/ink-toner-paper-rep0-4-sm.jpg",
+   "credit": "André Karwath aka Aka / CC BY-SA 2.5 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Canon_S520_ink_jet_printer_-_opened.jpg"
+  },
+  {
+   "small": "assets/types/ink-toner-paper-rep0-5-sm.jpg",
+   "credit": "DragonLord / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Epson_ink_cartridges.JPG"
+  }
+ ],
+ "portable-monitors": [
+  {
+   "small": "assets/types/portable-monitors-rep0-0-sm.jpg",
+   "credit": "LGEPR / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:(%EC%82%AC%EC%A7%842)_LG_%EA%B7%B8%EB%9E%A8,_%EC%B4%88%EA%B2%BD%EB%9F%89_%EB%8C%80%ED%99%94%EB%A9%B4%EC%97%90_%EB%94%94%EC%9E%90%EC%9D%B8_%ED%98%81%EC%8B%A0%EA%B9%8C%EC%A7%80_%EC%83%88%EB%A1%9C%EC%9A%B4_%EA%B3%A0%EA%B0%9D_%EA%B2%BD%ED%97%98_%EC%84%A0%EB%B3%B4%EC%9D%B8%EB%8B%A4.jpg"
+  }
+ ],
+ "smart-speakers-displays": [
+  {
+   "small": "assets/types/smart-speakers-displays-rep0-0-sm.jpg",
+   "credit": "Jdubman / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Harman_Kardon_Invoke_Speaker_-_aerial.jpg"
+  },
+  {
+   "small": "assets/types/smart-speakers-displays-rep0-1-sm.jpg",
+   "credit": "Robert Wetzlmayr / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Sonos_PLAY_1_wireless_speaker.jpg"
+  },
+  {
+   "small": "assets/types/smart-speakers-displays-rep0-2-sm.jpg",
+   "credit": "Pittigrilli / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Amazon_Echo_Dot_(virtual_digital_assistant)_with_normal_coffee_mug_as_size_comparison.jpg"
+  },
+  {
+   "small": "assets/types/smart-speakers-displays-rep0-8-sm.jpg",
+   "credit": "The Unwinder / CC BY-SA 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Amazon_Echo_2nd_gen.jpg"
+  }
+ ],
+ "surge-protection": [
+  {
+   "small": "assets/types/surge-protection-rep0-1-sm.jpg",
+   "credit": "Dylan Myers / CC BY 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Surge_Guard_Power_Strip_(UK).jpg"
+  },
+  {
+   "small": "assets/types/surge-protection-rep0-2-sm.jpg",
+   "credit": "Roy Zuo / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:(20241007)_APC_power_strip.jpg"
+  },
+  {
+   "small": "assets/types/surge-protection-rep0-4-sm.jpg",
+   "credit": "Hiya111 (talk) / Public domain via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Surge_pro.JPG"
+  },
+  {
+   "small": "assets/types/surge-protection-rep0-6-sm.jpg",
+   "credit": "FASTILY / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Power_strips_with_extension_cord_1_2016-06-02.jpg"
+  }
+ ],
+ "webcams": [
+  {
+   "small": "assets/types/webcams-rep0-1-sm.jpg",
+   "credit": "Peterhcharlton / CC BY 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Webcam_on_computer_screen.jpg"
+  },
+  {
+   "small": "assets/types/webcams-rep0-3-sm.jpg",
+   "credit": "Pmwiki1 / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Webcam_01.jpg"
+  },
+  {
+   "small": "assets/types/webcams-rep0-4-sm.jpg",
+   "credit": "Zsinytwiki / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Webcam_(Logitech_c922).jpg"
+  },
+  {
+   "small": "assets/types/webcams-rep0-2-sm.jpg",
+   "credit": "WrS.tm.pl / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:USB_webcam_for_PC.jpg"
+  }
+ ],
+ "action-cameras-drones": [
+  {
+   "small": "assets/types/action-cameras-drones-rep1-0-sm.jpg",
+   "credit": "GautamSudhanshu / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Action_camera.jpg"
+  },
+  {
+   "small": "assets/types/action-cameras-drones-rep1-2-sm.jpg",
+   "credit": "Greyfiveys / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:GoPro_Hero_9_Black_-_Front_2.jpg"
+  },
+  {
+   "small": "assets/types/action-cameras-drones-rep1-4-sm.jpg",
+   "credit": "Gannu03 / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Gopromax_360.jpg"
+  },
+  {
+   "small": "assets/types/action-cameras-drones-rep1-8-sm.jpg",
+   "credit": "Josh Sorenson / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Quadcopter_camera_drone_in_flight.jpg"
+  }
+ ],
+ "operating-systems": [
+  {
+   "small": "assets/types/operating-systems-rep1-0-sm.jpg",
+   "credit": "StrangeApparition2011 / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Microsoft_Surface_Laptop_7.jpg"
+  },
+  {
+   "small": "assets/types/operating-systems-rep1-2-sm.jpg",
+   "credit": "Intel Free Press / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Touch_on_Laptop_Screens.jpg"
+  },
+  {
+   "small": "assets/types/operating-systems-rep1-5-sm.jpg",
+   "credit": "Shixart1985 / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Woman_works_on_laptop_while_sitting_by_window.jpg"
+  }
+ ],
+ "power-stations-solar": [
+  {
+   "small": "assets/types/power-stations-solar-rep1-0-sm.jpg",
+   "credit": "Tony Webster from Minneapolis, Minnesota, United States / CC BY-SA 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Goal_Zero_Yeti_1400_Lithium_Portable_Power_Station_with_WiFi_Battery_Pack_with_MacBook_Pro_-_USB-C_Power_Delivery_Specification_(PD_spec)_(43467687445).jpg"
+  },
+  {
+   "small": "assets/types/power-stations-solar-rep1-1-sm.jpg",
+   "credit": "TaurusEmerald / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Anker_SOLIX_C300X_Portable_Power_Station.jpg"
+  },
+  {
+   "small": "assets/types/power-stations-solar-rep1-6-sm.jpg",
+   "credit": "-stk / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Allpowers_S300_portable_solar_generator_P1110367.jpg"
+  },
+  {
+   "small": "assets/types/power-stations-solar-rep1-5-sm.jpg",
+   "credit": "-stk / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Allpowers_S300_portable_solar_generator_P1110366.jpg"
+  }
+ ],
+ "smart-plugs-lighting": [
+  {
+   "small": "assets/types/smart-plugs-lighting-rep1-0-sm.jpg",
+   "credit": "Sokolikmawwer0 / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Smart_plug_adapter_front_view_with_power_button.jpg"
+  },
+  {
+   "small": "assets/types/smart-plugs-lighting-rep1-1-sm.jpg",
+   "credit": "Gregory Varnum / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Wemo_Mini_Smart_Plug_(3750).jpg"
+  },
+  {
+   "small": "assets/types/smart-plugs-lighting-rep1-3-sm.jpg",
+   "credit": "TBWABusted / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Smart-plug.jpg"
+  },
+  {
+   "small": "assets/types/smart-plugs-lighting-rep1-7-sm.jpg",
+   "credit": "Danielrosehill / CC BY 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Zigbee_E27_Bulb.jpg"
+  }
+ ],
+ "speakers-soundbars": [
+  {
+   "small": "assets/types/speakers-soundbars-rep1-1-sm.jpg",
+   "credit": "Masahiko OHKUBO from Kobe, Japan / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:JBL_CHARGE3_%E3%81%A8%E3%81%84%E3%81%86_Portable_Bluetooth_Speaker_%E3%80%81%E7%96%B2%E3%82%8C%E3%81%AA%E3%81%84%E9%9F%B3%E3%81%A7%E3%81%99%E3%81%AD%E3%80%82%E8%BB%8A%E8%BC%89%E3%81%99%E3%82%8B%E3%82%88%EF%BC%81_(28494681635).jpg"
+  },
+  {
+   "small": "assets/types/speakers-soundbars-rep1-4-sm.jpg",
+   "credit": "TaurusEmerald / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:JBL_Pulse_5_Portable_Bluetooth_Speaker.jpg"
+  },
+  {
+   "small": "assets/types/speakers-soundbars-rep1-6-sm.jpg",
+   "credit": "TaurusEmerald / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Ultimate_Ears_Megaboom_4_SE.jpg"
+  },
+  {
+   "small": "assets/types/speakers-soundbars-rep1-7-sm.jpg",
+   "credit": "Dinkun Chen / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:SAMSUNG_SOUNDBAR_HW-J250.jpg"
+  }
+ ],
+ "streaming-devices": [
+  {
+   "small": "assets/types/streaming-devices-rep1-2-sm.jpg",
+   "credit": "Y2kcrazyjoker4 / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Chromecast-with-Google-TV-snow-color-on-wood-table.jpg"
+  },
+  {
+   "small": "assets/types/streaming-devices-rep1-4-sm.jpg",
+   "credit": "Ogidya / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Google_Chromecast_with_Google_TV.jpg"
+  },
+  {
+   "small": "assets/types/streaming-devices-rep1-6-sm.jpg",
+   "credit": "Y2kcrazyjoker4 / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Chromecast-Ultra-from-Stadia-Premiere-Edition-bundle.jpg"
+  },
+  {
+   "small": "assets/types/streaming-devices-rep1-3-sm.jpg",
+   "credit": "Y2kcrazyjoker4 / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Chromecast-2015.jpg"
+  }
+ ],
+ "wifi-cameras-doorbells": [
+  {
+   "small": "assets/types/wifi-cameras-doorbells-rep1-2-sm.jpg",
+   "credit": "Amin / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Ring_Video_Doorbell_2.jpg"
+  },
+  {
+   "small": "assets/types/wifi-cameras-doorbells-rep1-3-sm.jpg",
+   "credit": "CrabcakesCreator / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Ring_Video_Doorbell_3_Plus.jpg"
+  },
+  {
+   "small": "assets/types/wifi-cameras-doorbells-rep1-7-sm.jpg",
+   "credit": "DeanBarrington / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:YI_1080P_Home_Camera_Photo.jpg"
+  },
+  {
+   "small": "assets/types/wifi-cameras-doorbells-rep1-8-sm.jpg",
+   "credit": "DeanBarrington / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:YI_DomeX_Camera_.jpg"
+  }
+ ],
+ "external-storage": [
+  {
+   "small": "assets/types/external-storage-rep2-0-sm.jpg",
+   "credit": "Hayden Schiff / CC BY 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Seagate_SRD0NF1_portable_hard_drive_HS2.jpg"
+  },
+  {
+   "small": "assets/types/external-storage-rep2-2-sm.jpg",
+   "credit": "Hayden Schiff / CC BY 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Seagate_SRD0NF1_portable_hard_drive_HS1.jpg"
+  },
+  {
+   "small": "assets/types/external-storage-rep2-3-sm.jpg",
+   "credit": "Vonmanstein80 / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:WD_Elements_SE_Portable_WDBABV7500ABK_-_hard_drive_-_750_GB.jpg"
+  },
+  {
+   "small": "assets/types/external-storage-rep2-5-sm.jpg",
+   "credit": "Amin / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Sandisk_extreme_portable_ssd.jpg"
+  }
+ ],
+ "microphones": [
+  {
+   "small": "assets/types/microphones-rep2-2-sm.jpg",
+   "credit": "Katie Chan / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Mini_Tie-Clip_Mono_Microphone_L48AA.jpg"
+  },
+  {
+   "small": "assets/types/microphones-rep2-3-sm.jpg",
+   "credit": "Florian-Media / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Technology-g9f60c2df6_1920.jpg"
+  }
+ ],
+ "network-switches": [
+  {
+   "small": "assets/types/network-switches-rep2-3-sm.jpg",
+   "credit": "Lukasz Szymanek (filque) / CC BY-SA 2.5 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:LAN_switch_-_back,_5_ports_(port_1_as_uplink).jpg"
+  },
+  {
+   "small": "assets/types/network-switches-rep2-4-sm.jpg",
+   "credit": "RAIL P (RAIL.PHOTOGRAPHY) / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_on_a_network_switch.jpg"
+  },
+  {
+   "small": "assets/types/network-switches-rep2-6-sm.jpg",
+   "credit": "Simon A. Eugster / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Netgear_Gigabit_Switch_5-port.jpg"
+  },
+  {
+   "small": "assets/types/network-switches-rep2-8-sm.jpg",
+   "credit": "Photeka / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Netgear_5-port_Gigabit_Desktop_Switch_GS105.jpg"
+  }
+ ],
+ "projectors": [
+  {
+   "small": "assets/types/projectors-rep2-0-sm.jpg",
+   "credit": "Dave Pape / Public domain via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:InFocus_IN34.jpg"
+  },
+  {
+   "small": "assets/types/projectors-rep2-2-sm.jpg",
+   "credit": "Bernd Schwabe in Hannover / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:2024-02-14_AOK_Niedersachsen_im_Aufhof_Hannover_Beamer_ausrichten.jpg"
+  }
+ ],
+ "scanners": [
+  {
+   "small": "assets/types/scanners-rep2-3-sm.jpg",
+   "credit": "Luke Launderville / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Image_Scanner.JPG"
+  },
+  {
+   "small": "assets/types/scanners-rep2-5-sm.jpg",
+   "credit": "Santeri Viinamäki / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Epson_V850_scanner_open_20230920.jpg"
+  },
+  {
+   "small": "assets/types/scanners-rep2-8-sm.jpg",
+   "credit": "Bultro / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Trust_Flat_Scan_USB_19200.jpg"
+  }
+ ],
+ "tft-led-screens": [
+  {
+   "small": "assets/types/tft-led-screens-rep2-0-sm.jpg",
+   "credit": "Zzubnik / Public domain via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Computer_monitor.jpg"
+  },
+  {
+   "small": "assets/types/tft-led-screens-rep2-1-sm.jpg",
+   "credit": "florisla from Mechelen, Belgium / CC BY-SA 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:LG_L194WT-SF_LCD_monitor.jpg"
+  },
+  {
+   "small": "assets/types/tft-led-screens-rep2-3-sm.jpg",
+   "credit": "Vyacheslav Argenberg / CC BY 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Computer_display,_Rostov-on-Don,_Russia.jpg"
+  },
+  {
+   "small": "assets/types/tft-led-screens-rep2-8-sm.jpg",
+   "credit": "EEIM / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Monitor_CM_diagonal.jpeg"
+  }
+ ],
+ "digital-cameras": [
+  {
+   "small": "assets/types/digital-cameras-rep0-0-sm.jpg",
+   "credit": "Jacek Halicki / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:2016_Sony_DSLR-A700.jpg"
+  },
+  {
+   "small": "assets/types/digital-cameras-rep0-2-sm.jpg",
+   "credit": "This Photo was taken by Wolfgang Moroder. Feel free to use my photos, but please mention me as the author and send me / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Nikon_DSLR_camera_D850.jpg"
+  },
+  {
+   "small": "assets/types/digital-cameras-rep0-4-sm.jpg",
+   "credit": "Jacek Halicki / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:2017_Nikon_D5300.jpg"
+  },
+  {
+   "small": "assets/types/digital-cameras-rep0-7-sm.jpg",
+   "credit": "Franz van Duns / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Sony_Alpha_7R_IV_elevated_front_view_of_camera_body_with_exposed_sensor.jpg"
+  }
+ ],
+ "tripods-gimbals-lighting": [
+  {
+   "small": "assets/types/tripods-gimbals-lighting-rep0-2-sm.jpg",
+   "credit": "Evan-Amos / Public domain via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Gorillapod-with-camera.jpg"
+  },
+  {
+   "small": "assets/types/tripods-gimbals-lighting-rep0-3-sm.jpg",
+   "credit": "Dmitry Makeev / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Manfrotto_tripod_heads_804RC2.jpg"
+  },
+  {
+   "small": "assets/types/tripods-gimbals-lighting-rep0-4-sm.jpg",
+   "credit": "Dmitry Makeev / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Camera_Zenit_11_on_a_tripod.jpg"
+  },
+  {
+   "small": "assets/types/tripods-gimbals-lighting-rep0-8-sm.jpg",
+   "credit": "W.carter / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Ring_light_in_Torp_shopping_mall,_Uddevalla.jpg"
+  }
+ ],
+ "keyboards-mice": [
+  {
+   "small": "assets/types/keyboards-mice-rep1-0-sm.jpg",
+   "credit": "Shixart1985 / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Computer_keyboard,_smart_card_reader,_and_mouse_on_a_wooden_desk.jpg"
+  },
+  {
+   "small": "assets/types/keyboards-mice-rep1-2-sm.jpg",
+   "credit": "Andreas Schwarzkopf / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Wireless_computer_keyboard_with_mouse_an_USB_receiver.jpg"
+  },
+  {
+   "small": "assets/types/keyboards-mice-rep1-4-sm.jpg",
+   "credit": "Charlie Smith FDTB / Public domain via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:A_computer_mouse_in_black_and_white_with_a_computer_keyboard_behind_it.jpg"
+  },
+  {
+   "small": "assets/types/keyboards-mice-rep1-5-sm.jpg",
+   "credit": "Blake Patterson / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:NeXT_ADB_keyboard_and_mouse_(circa_1992).jpg"
+  }
+ ],
+ "cables-adapters-hubs": [
+  {
+   "small": "assets/types/cables-adapters-hubs-rep2-4-sm.jpg",
+   "credit": "Kskhh / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:USB_HUB_2.0.jpg"
+  },
+  {
+   "small": "assets/types/cables-adapters-hubs-rep2-5-sm.jpg",
+   "credit": "FASTILY / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:USB_hub_1_2019-02-16.jpg"
+  }
+ ],
+ "cctv-cameras": [
+  {
+   "small": "assets/types/cctv-cameras-rep2-3-sm.jpg",
+   "credit": "MichalPL / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:CCTV_camera_in_Poland_(1).jpg"
+  },
+  {
+   "small": "assets/types/cctv-cameras-rep2-7-sm.jpg",
+   "credit": "Myotus / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Vandal_dome_style_security_camera_in_parking_garage.jpg"
+  },
+  {
+   "small": "assets/types/cctv-cameras-rep2-8-sm.jpg",
+   "credit": "Myotus / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Security_Camera-03-Vandal_Dome.jpg"
+  },
+  {
+   "small": "assets/types/cctv-cameras-rep2-1-sm.jpg",
+   "credit": "Sanderflight / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:CCTV_dome_camera_subway_Rotterdam.jpg"
+  }
+ ],
+ "lenses": [
+  {
+   "small": "assets/types/lenses-rep2-0-sm.jpg",
+   "credit": "Lucasbosch / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Canon_EF_100mm_f2.8L_Macro_IS_USM_front_horizontal.jpg"
+  },
+  {
+   "small": "assets/types/lenses-rep2-2-sm.jpg",
+   "credit": "Alexey V. Kurochkin / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Agfa_F28mm_ver_01_02.jpg"
+  },
+  {
+   "small": "assets/types/lenses-rep2-7-sm.jpg",
+   "credit": "Dmitry Makeev / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%B5%D0%BB%D0%B8%D0%BE%D1%81-44%D0%9C.jpg"
+  }
+ ],
+ "access-control-alarms": [
+  {
+   "small": "assets/types/access-control-alarms-rep3-0-sm.jpg",
+   "credit": "Ca.garcia.s / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Electronic_access_control_(BSL3_Lab)_using_personal_identification_number_(PIN).jpg"
+  }
+ ],
+ "dvr-nvr": [
+  {
+   "small": "assets/types/dvr-nvr-rep3-0-sm.jpg",
+   "credit": "Smart Home Perfected / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Annke_PoE_Network_Video_Recorder_(NVR),_back.jpg"
+  },
+  {
+   "small": "assets/types/dvr-nvr-rep3-2-sm.jpg",
+   "credit": "Smart Home Perfected / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Annke_PoE_Network_Video_Recorder_(NVR).jpg"
+  },
+  {
+   "small": "assets/types/dvr-nvr-rep3-4-sm.jpg",
+   "credit": "Олег Граченко / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%96%D0%B4%D0%B5%D0%BE%D1%80%D0%B5%D1%94%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%BE%D1%80_1.jpg"
+  },
+  {
+   "small": "assets/types/dvr-nvr-rep3-5-sm.jpg",
+   "credit": "VIA Gallery from Hsintien, Taiwan / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:VIA_M%E2%80%99SERV_S2100_-_front_(4265562640).jpg"
+  }
+ ],
+ "gaming-keyboards": [
+  {
+   "small": "assets/types/gaming-keyboards-rep3-0-sm.jpg",
+   "credit": "SolarMainframe / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Mechanical_Keyboard.jpg"
+  },
+  {
+   "small": "assets/types/gaming-keyboards-rep3-2-sm.jpg",
+   "credit": "Jorge Franganillo / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Mars_Gaming_MK6_gaming_keyboard_(49426451032).jpg"
+  },
+  {
+   "small": "assets/types/gaming-keyboards-rep3-3-sm.jpg",
+   "credit": "Jorge Franganillo / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Mars_Gaming_MK6_gaming_keyboard_(49426225481).jpg"
+  },
+  {
+   "small": "assets/types/gaming-keyboards-rep3-4-sm.jpg",
+   "credit": "Jorge Franganillo / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Mars_Gaming-_MK6_gaming_keyboard.jpg"
+  }
+ ],
+ "ups": [
+  {
+   "small": "assets/types/ups-rep3-4-sm.jpg",
+   "credit": "No machine-readable author provided. Amakuru assumed (based on copyright claims). / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:UPSRearView.jpg"
+  },
+  {
+   "small": "assets/types/ups-rep3-8-sm.jpg",
+   "credit": "Georg Pik / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:UPS_and_voltage_regulators,_Russia.jpg"
+  }
+ ],
+ "access-points": [
+  {
+   "small": "assets/types/access-points-rep4-0-sm.jpg",
+   "credit": "ServerGuruBrisbane / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Unifi_AC_Lite_Access_Point.jpg"
+  },
+  {
+   "small": "assets/types/access-points-rep4-6-sm.jpg",
+   "credit": "Rodrigo César / Public domain via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Access-point-wireless.jpg"
+  }
+ ],
+ "gaming-chairs": [
+  {
+   "small": "assets/types/gaming-chairs-rep4-2-sm.jpg",
+   "credit": "Solomon203 / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Aorus_gaming_chair_on_the_stage_20230205.jpg"
+  },
+  {
+   "small": "assets/types/gaming-chairs-rep4-4-sm.jpg",
+   "credit": "Ndurliat / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Gaming_chair.jpg"
+  },
+  {
+   "small": "assets/types/gaming-chairs-rep4-1-sm.jpg",
+   "credit": "Marchuk17 / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Gaming_chair_1.jpg"
+  }
+ ],
+ "graphics-cards": [
+  {
+   "small": "assets/types/graphics-cards-rep4-0-sm.jpg",
+   "credit": "PantheraLeo1359531 / CC BY 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Gigabyte_GeForce_RTX_3090_Eagle_OC_24G,_24576_MiB_GDDR6X_Front_20201114_DSC5880.jpg"
+  },
+  {
+   "small": "assets/types/graphics-cards-rep4-1-sm.jpg",
+   "credit": "TheStriker / CC BY 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg"
+  },
+  {
+   "small": "assets/types/graphics-cards-rep4-2-sm.jpg",
+   "credit": "FreeMediaKid! / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Nvidia_GeForce_RTX_5060_Ti_16GB,_PNY_Overclocked_Dual_Fan,_front.jpg"
+  },
+  {
+   "small": "assets/types/graphics-cards-rep4-3-sm.jpg",
+   "credit": "FreeMediaKid! / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Nvidia_GeForce_RTX_5060_Ti_16GB,_PNY_Overclocked_Dual_Fan,_rear.jpg"
+  },
+  {
+   "small": "assets/types/graphics-cards-rep4-6-sm.jpg",
+   "credit": "Robbie Klinkenberg / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:MSI_Radeon_R9_290_GAMING_4G.jpg"
+  }
+ ],
+ "outdoor-wireless": [
+  {
+   "small": "assets/types/outdoor-wireless-rep4-0-sm.jpg",
+   "credit": "-stk / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Ubiquiti_NanoStation_M5_P1110413.jpg"
+  },
+  {
+   "small": "assets/types/outdoor-wireless-rep4-1-sm.jpg",
+   "credit": "-stk / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Ubiquiti_NanoStation_AC_loco_P1110412.jpg"
+  },
+  {
+   "small": "assets/types/outdoor-wireless-rep4-2-sm.jpg",
+   "credit": "-stk / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Ubiquiti_NanoStation_M5_P1110402.jpg"
+  },
+  {
+   "small": "assets/types/outdoor-wireless-rep4-3-sm.jpg",
+   "credit": "-stk / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Ubiquiti_NanoStation_M5_P1110403.jpg"
+  }
+ ],
+ "processors": [
+  {
+   "small": "assets/types/processors-rep4-0-sm.jpg",
+   "credit": "Intel in Deutschland / CC BY-SA 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:4th_Generation_Intel%C2%AE_Core%E2%84%A2_i7_Processor_Front.jpg"
+  },
+  {
+   "small": "assets/types/processors-rep4-2-sm.jpg",
+   "credit": "Intel in Deutschland / CC BY-SA 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:4th_Generation_Intel%C2%AE_Core%E2%84%A2_i7_Processor_Unlocked_Box.jpg"
+  },
+  {
+   "small": "assets/types/processors-rep4-4-sm.jpg",
+   "credit": "Brian Wong / CC BY-SA 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_1800X.jpg"
+  },
+  {
+   "small": "assets/types/processors-rep4-6-sm.jpg",
+   "credit": "ITEagle Europe - Sebastiaan Broekhoven / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:AMD_Ryzen_5_1600_processor_with_Wraith_Spire_cooler_-_detail_view_of_processor.jpg"
+  }
+ ],
+ "streaming-capture": [
+  {
+   "small": "assets/types/streaming-capture-rep4-0-sm.jpg",
+   "credit": "TaurusEmerald / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Elgato_Stream_Deck_%2B.jpg"
+  },
+  {
+   "small": "assets/types/streaming-capture-rep4-3-sm.jpg",
+   "credit": "Sergiy Galyonkin / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Keyboard%27s_macro.jpg"
+  },
+  {
+   "small": "assets/types/streaming-capture-rep4-4-sm.jpg",
+   "credit": "Marie-Lan Nguyen / CC BY 2.5 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Blue_Snowflake_USB_microphone.jpg"
+  },
+  {
+   "small": "assets/types/streaming-capture-rep4-5-sm.jpg",
+   "credit": "Lucasbosch / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:AKG_Perception_120_USB_condenser_microphone_with_SH_100_shock_mount.jpg"
+  }
+ ],
+ "gaming-headsets": [
+  {
+   "small": "assets/types/headphones-rep0-1-sm.jpg",
+   "credit": "RPSkokie / CC BY-SA 4.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Sony_WH-CH510_Bluetooth_Over-Ear_Headphone.jpg"
+  },
+  {
+   "small": "assets/types/headphones-rep0-4-sm.jpg",
+   "credit": "MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:JBL_LIVE_650_BTNC_(Over-Ear_Noise_Cancelling_Headphone)._(51127342181).jpg"
+  },
+  {
+   "small": "assets/types/headphones-rep0-5-sm.jpg",
+   "credit": "No machine-readable author provided. PJ assumed (based on copyright claims). / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Headphones_1.jpg"
+  },
+  {
+   "small": "assets/types/headphones-rep0-8-sm.jpg",
+   "credit": "Камалян001 / CC BY-SA 3.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Technics_%D0%A2%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D1%81.JPG"
+  }
+ ],
+ "office-productivity": [
+  {
+   "small": "assets/types/operating-systems-rep1-0-sm.jpg",
+   "credit": "StrangeApparition2011 / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Microsoft_Surface_Laptop_7.jpg"
+  },
+  {
+   "small": "assets/types/operating-systems-rep1-2-sm.jpg",
+   "credit": "Intel Free Press / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Touch_on_Laptop_Screens.jpg"
+  },
+  {
+   "small": "assets/types/operating-systems-rep1-5-sm.jpg",
+   "credit": "Shixart1985 / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Woman_works_on_laptop_while_sitting_by_window.jpg"
+  }
+ ],
+ "security-software": [
+  {
+   "small": "assets/types/operating-systems-rep1-0-sm.jpg",
+   "credit": "StrangeApparition2011 / CC0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Microsoft_Surface_Laptop_7.jpg"
+  },
+  {
+   "small": "assets/types/operating-systems-rep1-2-sm.jpg",
+   "credit": "Intel Free Press / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Touch_on_Laptop_Screens.jpg"
+  },
+  {
+   "small": "assets/types/operating-systems-rep1-5-sm.jpg",
+   "credit": "Shixart1985 / CC BY 2.0 via Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Woman_works_on_laptop_while_sitting_by_window.jpg"
+  }
+ ]
+}

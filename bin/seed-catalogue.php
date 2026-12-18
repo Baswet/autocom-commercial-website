@@ -88,7 +88,7 @@ foreach ($data['products'] as $i => $p) {
     $catId = $catIds[$p['category']] ?? null;
     $pid ??= DB::insert('products', [
         'name' => $p['name'], 'slug' => $p['slug'], 'brand' => $p['brand'], 'model' => $p['model'], 'category_id' => $catId,
-        'short_description' => $p['short'], 'description' => null, 'specs' => $p['specs'], 'keywords' => $p['keywords'],
+        'short_description' => $p['short'], 'description' => $p['description'] ?? null, 'specs' => $p['specs'], 'keywords' => $p['keywords'],
         'price' => null, 'currency' => 'KES', 'availability' => 'on_request', 'is_featured' => $p['featured'], 'is_new' => $p['new'],
         'status' => 'published', 'is_demo' => 0, 'listing_type' => 'catalogue', 'item_condition' => 'New', 'source_notes' => $note,
         // Stagger timestamps so "newest" sorting is stable and follows the data file order.
@@ -102,6 +102,39 @@ foreach ($data['products'] as $i => $p) {
     }
 }
 echo "$added catalogue products added ($photos with licensed photos).\n";
+
+/* ---------- Descriptions for catalogue listings that have none (never overwrites an edited one) ---------- */
+$described = 0;
+foreach ($data['products'] as $p) {
+    if (!empty($p['description'])) {
+        $described += DB::exec("UPDATE products SET description = ? WHERE slug = ? AND listing_type = 'catalogue' AND (description IS NULL OR description = '')",
+            [$p['description'], $p['slug']]);
+    }
+}
+echo "$described descriptions added.\n";
+
+/* ---------- Similar-model photos where no photo of the exact model exists ---------- */
+$repFile = BASE_PATH . '/database/seed/rep_images.json';
+$repped = 0;
+if (is_file($repFile)) {
+    $pools = json_decode((string) file_get_contents($repFile), true) ?: [];
+    $turn = [];
+    foreach (DB::all("SELECT p.id, p.rep_image, c.slug AS cat FROM products p JOIN categories c ON c.id = p.category_id
+        WHERE p.listing_type = 'catalogue'
+        AND NOT EXISTS (SELECT 1 FROM product_images i WHERE i.product_id = p.id) ORDER BY p.id") as $row) {
+        $pool = $pools[$row['cat']] ?? [];
+        if (!$pool) {
+            continue;
+        }
+        $k = $turn[$row['cat']] = ($turn[$row['cat']] ?? -1) + 1;
+        $pick = $pool[$k % count($pool)];
+        // Deterministic round-robin: re-running gives the same result, and a reviewed pool change re-assigns.
+        if ($row['rep_image'] !== $pick['small'] && is_file(BASE_PATH . '/public/' . $pick['small'])) {
+            $repped += DB::exec('UPDATE products SET rep_image = ?, rep_credit = ? WHERE id = ?', [$pick['small'], mb_substr('Photo (similar model): ' . $pick['credit'], 0, 250), $row['id']]);
+        }
+    }
+}
+echo "$repped similar-model photos set.\n";
 
 /* ---------- Indicative market prices (researched; never overwrites AutoCom's own price) ---------- */
 $pricesFile = BASE_PATH . '/database/seed/prices.json';

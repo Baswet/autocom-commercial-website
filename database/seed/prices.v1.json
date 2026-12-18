@@ -1,0 +1,572 @@
+{
+ "hp-probook-450-g10-laptop": {
+  "price": 132000,
+  "source": "Elix Computers",
+  "url": "https://www.elixcomputers.co.ke/product/hp-probook-450-g10-intel-core-i7-1355u-16gb-ddr4-3200-512gb-pcie-nvme-m-2-ssd/",
+  "listing": "HP ProBook 450 G10, Intel Core i7 1355U, 16GB DDR4 3200, 512GB PCIe NVMe M.2 SSD",
+  "date": "2026-12-17",
+  "confidence": "rejected",
+  "sources": 1,
+  "median": 132000,
+  "review": "top (i7/16GB) configuration only"
+ },
+ "apple-macbook-air-13-inch-m2": {
+  "price": 102499,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/macbook-air-m2-13-inch/",
+  "listing": "MacBook Air M2 13 Inch",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 102499
+ },
+ "apple-mac-mini-m2": {
+  "price": 84000,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/mac-mini-m2-chip/",
+  "listing": "Mac Mini M2 Chip",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 84000
+ },
+ "sony-playstation-5-slim-console-disc-edition": {
+  "price": 135000,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/ps5-slim-standard/",
+  "listing": "PS5 Slim Disc 1TB",
+  "date": "2026-12-17",
+  "confidence": "rejected",
+  "sources": 1,
+  "median": 135000,
+  "review": "listing price looks like a bundle; not verified"
+ },
+ "sony-playstation-5-slim-console-digital-edition": {
+  "price": 111000,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/ps5-slim-standard-edition-30th-anniversary-edition/",
+  "listing": "PS5 Slim Digital Edition 30th Anniversary  ",
+  "date": "2026-12-17",
+  "confidence": "rejected",
+  "sources": 1,
+  "median": 111000,
+  "review": "special 30th Anniversary edition"
+ },
+ "microsoft-xbox-series-x-console": {
+  "price": 8500,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/ea-sports-fc-27-xbox-series-x/",
+  "listing": "EA SPORTS FC 27 Xbox Series X",
+  "date": "2026-12-17",
+  "confidence": "rejected",
+  "sources": 2,
+  "median": 71750,
+  "review": "matched a game, not the console"
+ },
+ "nintendo-switch-2-console": {
+  "price": 6500,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/nintendo-switch-2-two-point-museum/",
+  "listing": "Nintendo Switch 2 Two Point Museum",
+  "date": "2026-12-17",
+  "confidence": "rejected",
+  "sources": 2,
+  "median": 7225,
+  "review": "matched a game, not the console"
+ },
+ "nintendo-switch-oled-model": {
+  "price": 46950,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/nintendo-switch-oled-model/",
+  "listing": "Nintendo Switch OLED Model",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 46950
+ },
+ "sony-dualsense-edge-wireless-controller": {
+  "price": 7500,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/ps5-dualsense-edge-stick-module/",
+  "listing": "PS5 DualSense Edge Stick Module",
+  "date": "2026-12-17",
+  "confidence": "rejected",
+  "sources": 2,
+  "median": 17975,
+  "review": "matched a spare stick module"
+ },
+ "microsoft-xbox-wireless-controller": {
+  "price": 8000,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/xbox-wireless-controller/",
+  "listing": "Xbox Wireless Controller",
+  "date": "2026-12-17",
+  "confidence": "high",
+  "sources": 2,
+  "median": 8650
+ },
+ "nintendo-switch-pro-controller": {
+  "price": 11000,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/nintendo-switch-pro-controller/",
+  "listing": "Nintendo Switch Pro Controller",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 11000
+ },
+ "sony-playstation-portal-remote-player": {
+  "price": 32000,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/sony-playstation-portal-remote-player/",
+  "listing": "Sony PlayStation Portal Remote Player",
+  "date": "2026-12-17",
+  "confidence": "high",
+  "sources": 2,
+  "median": 34250
+ },
+ "hyperx-cloud-ii-gaming-headset": {
+  "price": 13000,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/hyperx-cloud-ii-gaming-headset/",
+  "listing": "HyperX Cloud II Gaming Headset",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 13000
+ },
+ "logitech-g435-lightspeed-wireless-gaming-headset": {
+  "price": 13000,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/logitech-g435-gaming-headset/",
+  "listing": "Logitech G435 Gaming Headset",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 13000
+ },
+ "sony-pulse-3d-wireless-headset": {
+  "price": 13000,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/pulse-3d-wireless-headset/",
+  "listing": "Pulse 3D Wireless Headset",
+  "date": "2026-12-17",
+  "confidence": "high",
+  "sources": 2,
+  "median": 13500
+ },
+ "samsung-galaxy-a15-128gb": {
+  "price": 18500,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/samsung-galaxy-a15/",
+  "listing": "Samsung Galaxy A15",
+  "date": "2026-12-17",
+  "confidence": "high",
+  "sources": 2,
+  "median": 20250
+ },
+ "samsung-galaxy-a55-5g-256gb": {
+  "price": 38500,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/samsung-galaxy-a55-5g/",
+  "listing": "Samsung Galaxy A55 5G",
+  "date": "2026-12-17",
+  "confidence": "rejected",
+  "sources": 1,
+  "median": 38500,
+  "review": "storage not stated in listing"
+ },
+ "samsung-galaxy-s24-ultra-256gb": {
+  "price": 127000,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/samsung-galaxy-s24-ultra/",
+  "listing": "Samsung Galaxy S24 Ultra",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 127000
+ },
+ "tecno-spark-20-128gb": {
+  "price": 16500,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/tecno-spark-20/",
+  "listing": "Tecno Spark 20",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 16500
+ },
+ "infinix-hot-40i-128gb": {
+  "price": 12700,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/infinix-hot-40i-2/",
+  "listing": "Infinix Hot 40i",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 12700
+ },
+ "google-pixel-8a-128gb": {
+  "price": 46950,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/google-pixel-8a/",
+  "listing": "Google Pixel 8a",
+  "date": "2026-12-17",
+  "confidence": "high",
+  "sources": 2,
+  "median": 47975
+ },
+ "apple-iphone-16-128gb": {
+  "price": 96450,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/iphone-16/",
+  "listing": "iPhone 16",
+  "date": "2026-12-17",
+  "confidence": "high",
+  "sources": 2,
+  "median": 100725
+ },
+ "apple-iphone-15-128gb": {
+  "price": 85950,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/iphone-15/",
+  "listing": "iPhone 15",
+  "date": "2026-12-17",
+  "confidence": "high",
+  "sources": 3,
+  "median": 90000
+ },
+ "apple-iphone-15-pro-256gb": {
+  "price": 89000,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/apple-iphone-15-pro/",
+  "listing": "Apple iPhone 15 Pro",
+  "date": "2026-12-17",
+  "confidence": "rejected",
+  "sources": 2,
+  "median": 100000,
+  "review": "storage not stated in listing"
+ },
+ "apple-iphone-13-128gb": {
+  "price": 47000,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/apple-iphone-13/",
+  "listing": "Apple iPhone 13",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 3,
+  "median": 62000
+ },
+ "nokia-105-2023-feature-phone": {
+  "price": 2500,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/nokia-105-2023/",
+  "listing": "Nokia 105 (2023)",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 2500
+ },
+ "samsung-galaxy-tab-s9-fe-128gb": {
+  "price": 55000,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/samsung-galaxy-tab-s9-fe/",
+  "listing": "Samsung Galaxy Tab S9 FE",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 55000
+ },
+ "apple-watch-se-2nd-generation-gps-40mm": {
+  "price": 27000,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/apple-watch-se-2-2022/",
+  "listing": "Apple Watch SE 2",
+  "date": "2026-12-17",
+  "confidence": "high",
+  "sources": 2,
+  "median": 29500
+ },
+ "apple-airpods-pro-2nd-generation-usb-c": {
+  "price": 24500,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/airpods-pro-2/",
+  "listing": "Airpods Pro 2",
+  "date": "2026-12-17",
+  "confidence": "high",
+  "sources": 2,
+  "median": 25500
+ },
+ "sony-wf-1000xm5-wireless-noise-cancelling-earbuds": {
+  "price": 24500,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/sony-wf-1000xm5-earbuds/",
+  "listing": "Sony WF-1000XM5 Earbuds",
+  "date": "2026-12-17",
+  "confidence": "high",
+  "sources": 2,
+  "median": 25750
+ },
+ "samsung-galaxy-buds-fe": {
+  "price": 9500,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/samsung-galaxy-buds-fe/",
+  "listing": "Samsung Galaxy Buds FE",
+  "date": "2026-12-17",
+  "confidence": "high",
+  "sources": 2,
+  "median": 9750
+ },
+ "anker-powercore-10000-power-bank": {
+  "price": 5500,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/anker-powercore-10000-mah-powerbank/",
+  "listing": "Anker PowerCore 10000 mAh Powerbank",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 5500
+ },
+ "apple-20w-usb-c-power-adapter": {
+  "price": 2800,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/ugreen-cd137-apple-20w-usb-c-fast-charger/",
+  "listing": "UGREEN CD137 Apple 20W USB-C Fast Charger",
+  "date": "2026-12-17",
+  "confidence": "rejected",
+  "sources": 2,
+  "median": 2900,
+  "review": "matched a UGREEN charger"
+ },
+ "epson-ecotank-l3250-wi-fi-all-in-one-ink-tank-printer": {
+  "price": 25000,
+  "source": "Elix Computers",
+  "url": "https://www.elixcomputers.co.ke/product/epson-eco-tank-l3250-a4-wi-fi-all-in-one-ink-tank-printer/",
+  "listing": "Epson Eco-Tank L3250 A4 Wi-Fi All-in-One Ink Tank Printer",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 25000
+ },
+ "canon-pixma-g3410-megatank-wireless-printer": {
+  "price": 22500,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/canon-pixma-g3410-a4-colour-multifunction-printer/",
+  "listing": "Canon PIXMA G3410 A4 Colour Multifunction Printer",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 22500
+ },
+ "sony-wh-1000xm5-wireless-noise-cancelling-headphones": {
+  "price": 30500,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/sony-wh-1000xm5/",
+  "listing": "Sony WH-1000XM5",
+  "date": "2026-12-17",
+  "confidence": "high",
+  "sources": 2,
+  "median": 31500
+ },
+ "sony-wh-ch520-wireless-headphones": {
+  "price": 6000,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/sony-wh-ch520/",
+  "listing": "Sony WH-CH520",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 2,
+  "median": 7250
+ },
+ "jbl-tune-510bt-wireless-on-ear-headphones": {
+  "price": 6000,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/jbl-tune-510bt/",
+  "listing": "JBL Tune 510BT",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 6000
+ },
+ "jbl-flip-6-portable-bluetooth-speaker": {
+  "price": 12800,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/jbl-flip-6/",
+  "listing": "JBL Flip 6",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 2,
+  "median": 37650
+ },
+ "jbl-charge-5-portable-bluetooth-speaker": {
+  "price": 18500,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/jbl-charge-5/",
+  "listing": "JBL Charge 5",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 18500
+ },
+ "jbl-go-3-portable-speaker": {
+  "price": 8000,
+  "source": "Phone Place Kenya",
+  "url": "https://www.phoneplacekenya.com/product/jbl-go-3/",
+  "listing": "JBL GO 3",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 2,
+  "median": 27500
+ },
+ "jbl-partybox-110-party-speaker": {
+  "price": 39950,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/jbl-partybox-110/",
+  "listing": "JBL PartyBox 110",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 2,
+  "median": 43975
+ },
+ "samsung-hw-b550-2-1ch-soundbar": {
+  "price": 34899,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/samsung-hw-b550-2-1ch-soundbar/",
+  "listing": "Samsung HW-B550 2.1ch Soundbar",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 34899
+ },
+ "r-de-nt-usb-mini-usb-microphone": {
+  "price": 18950,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/rode-nt-usb-mini-mic/",
+  "listing": "RØDE NT-USB Mini Mic",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 18950
+ },
+ "logitech-c270-hd-webcam": {
+  "price": 3800,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/logitech-c270-720p-webcam/",
+  "listing": "Logitech C270 720p Webcam",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 3800
+ },
+ "apple-tv-4k-3rd-generation": {
+  "price": 20500,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/apple-tv-4k/",
+  "listing": "Apple TV 4K (3rd Generation)",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 2,
+  "median": 30000
+ },
+ "amazon-echo-dot-5th-gen-smart-speaker": {
+  "price": 6999,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/amazon-echo-dot-5th-gen/",
+  "listing": "Amazon Echo Dot 5th Gen",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 6999
+ },
+ "canon-eos-r50-mirrorless-camera-with-rf-s-18-45mm-lens": {
+  "price": 78000,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/canon-eos-r50-single-lens/",
+  "listing": "Canon EOS R50 Single Lens",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 2,
+  "median": 86500
+ },
+ "canon-eos-2000d-dslr-with-ef-s-18-55mm-lens": {
+  "price": 49000,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/canon-eos-2000d-dslr-camera-with-18-55mm-iii-lens-kit/",
+  "listing": "Canon EOS 2000D DSLR Camera With 18-55mm III lens kit",
+  "date": "2026-12-17",
+  "confidence": "high",
+  "sources": 2,
+  "median": 49500
+ },
+ "dji-osmo-action-4-action-camera": {
+  "price": 44000,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/dji-osmo-action-4-standard-combo/",
+  "listing": "DJI Osmo Action 4 Standard Combo",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 2,
+  "median": 51250
+ },
+ "dji-osmo-pocket-3-gimbal-camera": {
+  "price": 46500,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/dji-osmo-pocket-3-camera/",
+  "listing": "DJI OSMO POCKET 3 Camera",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 3,
+  "median": 57500
+ },
+ "dji-osmo-mobile-6-smartphone-gimbal": {
+  "price": 13999,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/dji-osmo-mobile-6/",
+  "listing": "DJI Osmo Mobile 6",
+  "date": "2026-12-17",
+  "confidence": "high",
+  "sources": 2,
+  "median": 14000
+ },
+ "canon-rf-50mm-f-1-8-stm-lens": {
+  "price": 31500,
+  "source": "Elix Computers",
+  "url": "https://www.elixcomputers.co.ke/product/canon-rf-50mm-f-1-8-stm-lens/",
+  "listing": "Canon RF 50mm f/1.8 STM Lens",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 31500
+ },
+ "logitech-mx-master-3s-wireless-mouse": {
+  "price": 13999,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/logitech-mx-master-3s-graphite/",
+  "listing": "Logitech MX Master 3s Graphite",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 13999
+ },
+ "logitech-m185-wireless-mouse": {
+  "price": 1700,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/logitech-m185-wireless-mouse/",
+  "listing": "Logitech M185 Wireless Mouse",
+  "date": "2026-12-17",
+  "confidence": "medium",
+  "sources": 1,
+  "median": 1700
+ },
+ "logitech-k380-multi-device-bluetooth-keyboard": {
+  "price": 6500,
+  "source": "Gadgets Leo",
+  "url": "https://gadgetsleo.com/product/logitech-k380s-bluetooth-keyboard/",
+  "listing": "Logitech K380S Bluetooth Keyboard",
+  "date": "2026-12-17",
+  "confidence": "rejected",
+  "sources": 1,
+  "median": 6500,
+  "review": "matched the newer K380s"
+ }
+}

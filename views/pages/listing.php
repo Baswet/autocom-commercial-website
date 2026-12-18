@@ -31,6 +31,21 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
 <div class="wrap">
   <?= \App\Core\View::partial('partials/breadcrumbs', ['breadcrumbs' => $breadcrumbs]) ?>
 
+  <?php if ($category && $f['q'] === '' && $result['page'] === 1):
+      $bannerImg = $category['image_path'] ?? null;
+      if (!$bannerImg && $dept) { $bannerImg = $dept['image_path'] ?? null; }
+      $deptSlug = $dept['slug'] ?? $category['slug']; ?>
+    <section class="cat-banner cb-<?= e($deptSlug) ?>" aria-label="<?= e($title) ?>">
+      <div class="cat-banner-copy">
+        <?php if ($dept && $dept['id'] !== $category['id']): ?><p class="cat-banner-eyebrow"><?= e($dept['name']) ?></p><?php endif; ?>
+        <p class="cat-banner-title"><?= e($title) ?></p>
+        <?php if ($intro): ?><p class="cat-banner-intro"><?= e($intro) ?></p><?php endif; ?>
+        <p class="cat-banner-meta"><?= (int) $result['total'] ?> products · Order online, pay on collection or delivery</p>
+      </div>
+      <?php if ($bannerImg): ?><img class="cat-banner-img" src="/<?= e($bannerImg) ?>" alt="" width="400" height="400"><?php endif; ?>
+    </section>
+  <?php endif; ?>
+
   <?php if ($subcats): ?>
     <section class="subcat-strip" aria-label="<?= e($title) ?> categories">
       <ul>
@@ -126,7 +141,7 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
         <button class="btn btn-ghost btn-sm filters-open" type="button" aria-controls="filters"><?= icon('filter', 16) ?> Filters<?= $active ? ' (' . count($active) . ')' : '' ?></button>
       </header>
 
-      <?php if ($intro && $result['page'] === 1 && $f['q'] === ''): ?><p class="results-intro"><?= e($intro) ?></p><?php endif; ?>
+      <?php if ($intro && $result['page'] === 1 && $f['q'] === '' && !$category): ?><p class="results-intro"><?= e($intro) ?></p><?php endif; ?>
       <?php if ($relatedCats): ?>
         <p class="related-cats">Related categories: <?php foreach ($relatedCats as $c): ?><a href="<?= e($deptLink($c)) ?>"><?= e($c['name']) ?></a><?php endforeach; ?></p>
       <?php endif; ?>

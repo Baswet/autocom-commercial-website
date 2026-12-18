@@ -197,6 +197,34 @@
       $$('.gallery-thumbs button', g).forEach((x) => x.removeAttribute('aria-current'));
       b.setAttribute('aria-current', 'true');
     }));
+    // Click the main photo to view it enlarged (Esc, click or the close button to dismiss).
+    if (stage) {
+      stage.classList.add('zoomable');
+      stage.setAttribute('tabindex', '0');
+      stage.setAttribute('role', 'button');
+      stage.setAttribute('aria-label', 'Enlarge photo');
+      const open = () => {
+        const ov = document.createElement('div');
+        ov.className = 'zoom-overlay';
+        ov.setAttribute('role', 'dialog');
+        ov.setAttribute('aria-modal', 'true');
+        ov.setAttribute('aria-label', 'Enlarged photo');
+        const img = document.createElement('img');
+        img.src = stage.src; img.alt = stage.alt;
+        const close = document.createElement('button');
+        close.type = 'button'; close.className = 'zoom-close'; close.setAttribute('aria-label', 'Close'); close.textContent = '×';
+        ov.append(img, close);
+        const done = () => { ov.remove(); document.removeEventListener('keydown', esc); stage.focus(); };
+        const esc = (e) => { if (e.key === 'Escape') done(); };
+        ov.addEventListener('click', (e) => { if (e.target !== img) done(); });
+        img.addEventListener('click', () => img.classList.toggle('zoomed'));
+        document.addEventListener('keydown', esc);
+        document.body.append(ov);
+        close.focus();
+      };
+      stage.addEventListener('click', open);
+      stage.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    }
   });
 
   // Filters drawer + autosubmit

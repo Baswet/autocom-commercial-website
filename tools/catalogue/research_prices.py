@@ -4,6 +4,7 @@ Writes database/seed/prices.json and PRICE_RESEARCH.csv. A price is only kept wh
 retailer's listing name contains every distinctive token of the product's model, is not
 refurbished/used, and is not an accessory for that product.
 """
+import concurrent.futures as cf
 import csv, json, re, statistics, sys, time, urllib.parse, urllib.request, datetime, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -12,7 +13,16 @@ STORES = {
     'Phone Place Kenya': 'https://phoneplacekenya.com',
     'Elix Computers': 'https://elixcomputers.co.ke',
     'Gadgets Leo': 'https://gadgetsleo.com',
+    'Avechi': 'https://avechi.co.ke',
+    'Dukatech': 'https://dukatech.co.ke',
+    'Laptops Kenya': 'https://laptopskenya.co.ke',
+    'CCTV Kenya': 'https://cctvkenya.co.ke',
+    'Printers Kenya': 'https://printerskenya.co.ke',
 }
+BRANDS = {w for p in CAT['products'] for w in re.sub(r'[^a-z0-9 ]', ' ', (p.get('brand') or '').lower()).split() if len(w) > 2} - {'generic', 'digital', 'western', 'master', 'cooler', 'double'}
+GAMEISH = re.compile(r'\b(game|games|edition|anniversary|bundle|module|stick|skin|charger for|strap|band for|tempered|glass|refill|compatible|cartridge for)\b', re.I)
+CAP = re.compile(r'\b(\d{2,4}) ?(gb|tb)\b', re.I)
+MANUAL_REJECT = json.loads((pathlib.Path(__file__).parent / 'price_rejects.json').read_text(encoding='utf-8')) if (pathlib.Path(__file__).parent / 'price_rejects.json').exists() else {}
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 TODAY = datetime.date.today().isoformat()
 BAD = re.compile(r'\b(refurb\w*|renewed|used|ex[- ]?uk|pre[- ]?owned|second ?hand|open ?box|case|cover|protector|skin|sleeve|sticker|bag|pouch|replacement|compatible|for)\b', re.I)
@@ -64,6 +74,18 @@ def matches(p, item):
         if t not in words and not (len(t) > 3 and t in name):
             return False
     own = set(norm(p['name'] + ' ' + (p.get('model') or '')).split())
+    raw = item.get('name', '')
+    if GAMEISH.search(raw) and not GAMEISH.search(p['name']):
+        return False
+    other = {b for b in BRANDS if b in words} - own - set(norm(p.get('brand') or '').split())
+    if other:
+        return False
+    if (p.get('brand') or 'Generic') != 'Generic' and brand and brand[0] not in name:
+        return False
+    ours = {(a, b.lower()) for a, b in CAP.findall(p['name'])}
+    theirs = {(a, b.lower()) for a, b in CAP.findall(raw)}
+    if ours and theirs and not (ours & theirs):
+        return False
     for v in VARIANT:
         if v in words and v not in own:
             return False
@@ -85,7 +107,7 @@ def main():
         brand, model = tokens(p)
         queries = [f"{p.get('brand') or ''} {p.get('model') or ''}".strip(), (p.get('model') or '').strip()]
         found = []
-        for store in STORES:
+        def one(store):
             seen = []
             for q in dict.fromkeys(x for x in queries if x):
                 res = search(store, q)
@@ -93,9 +115,13 @@ def main():
                 seen += res
                 if res:
                     break
-            for it in seen:
-                if matches(p, it) and price_of(it):
-                    found.append((store, price_of(it), it.get('name'), it.get('permalink'), bool(it.get('is_in_stock'))))
+            return [(store, price_of(it), it.get('name'), it.get('permalink'), bool(it.get('is_in_stock'))) for it in seen if matches(p, it) and price_of(it)]
+        if p['slug'] in MANUAL_REJECT or (p.get('brand') == 'Generic'):
+            found = []
+        else:
+            with cf.ThreadPoolExecutor(len(STORES)) as ex:
+                for r in ex.map(one, STORES):
+                    found += r
         per_store = {}
         for f in found:
             if f[0] not in per_store or f[1] < per_store[f[0]][1]:

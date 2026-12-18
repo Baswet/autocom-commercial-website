@@ -13,6 +13,8 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
 from products import P  # noqa: E402
+from products_more import P2  # noqa: E402
+P = P + P2
 
 UA = {"User-Agent": "CatalogueImageResearch/1.0 (open-licence product photo research; contact via project owner)"}
 OUT = Path(__file__).parent / "candidates.json"

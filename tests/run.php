@@ -151,6 +151,12 @@ try {
     t('Gallery thumbnails render for multi-image product', substr_count($c->get('/product/hp-elitebook-folio-laptop')['body'], ' data-src=') === 2);
     t('Related products shown', str_contains($c->get('/product/hp-elitebook-folio-laptop')['body'], 'You may also like'));
     t('Images have explicit dimensions', !preg_match('/<img(?![^>]*width=)[^>]*>/', $home));
+    $sw = $c->get('/product/tp-link-tl-sg1016d-16-port-gigabit-switch')['body'];
+    t('Similar-model photo is captioned honestly', !str_contains($sw, 'assets/types/') || str_contains($sw, 'Photo shows a similar model; you receive the TP-Link TL-SG1016D'));
+    t('Reviews section is an honest empty state (no invented ratings)', str_contains($sw, 'id="reviews"') && str_contains($sw, 'No ratings yet') && !str_contains($sw, 'aggregateRating'));
+    t('No placeholder disclaimers shown to customers', !preg_match('/Illustrat(ion|ive) (image|only)|photo to be added|Placeholder image/i', $home . $sw));
+    $cat = $c->get('/category/computing')['body'];
+    t('Category page has banner with product count', str_contains($cat, 'class="cat-banner') && preg_match('/\d+ products/', $cat));
 
     section('Security headers');
     $h = $c->get('/')['headers'];

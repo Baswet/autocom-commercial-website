@@ -19,8 +19,19 @@ final class Catalog
             foreach (DB::all('SELECT p.category_id, COUNT(*) AS n FROM products p WHERE ' . Products::visibleWhere() . ' GROUP BY p.category_id') as $r) {
                 $counts[(int) $r['category_id']] = (int) $r['n'];
             }
+            // Categories without their own picture borrow a product photo from inside them (public display only).
+            $thumbs = [];
+            foreach (DB::all('SELECT p.category_id, MIN(COALESCE((SELECT i.path_small FROM product_images i WHERE i.product_id = p.id ORDER BY i.sort_order, i.id LIMIT 1), p.rep_image)) AS t
+                FROM products p WHERE ' . Products::visibleWhere() . ' GROUP BY p.category_id') as $r) {
+                if ($r['t']) {
+                    $thumbs[(int) $r['category_id']] = $r['t'];
+                }
+            }
             $out = [];
             foreach ($rows as $r) {
+                if (empty($r['image_path']) && isset($thumbs[(int) $r['id']])) {
+                    $r['image_path'] = $thumbs[(int) $r['id']];
+                }
                 $r['id'] = (int) $r['id'];
                 $r['parent_id'] = $r['parent_id'] !== null ? (int) $r['parent_id'] : null;
                 $r['direct_count'] = $counts[$r['id']] ?? 0;

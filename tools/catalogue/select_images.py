@@ -4,6 +4,8 @@ import json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from products import P
+from products_more import P2
+P = P + P2
 from find_images import slugify
 
 GENERIC = {'laptop','gaming','wireless','edition','the','and','with','inch','pro','plus','mini','max','ultra','series','new','gen','bundle','console','controller','camera','monitor','router','printer','smart','speaker'}
