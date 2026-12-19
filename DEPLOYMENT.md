@@ -137,3 +137,14 @@ location ~ \.php$ { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $docum
   templates, gaming campaigns, category skyscraper + grid insert, Car Electronics page; `/.env` 403,
   `/setup.php` 404; no horizontal scroll. Flash Sales / price drops stay hidden until staff create a
   real promotion in Admin → Promotions.
+
+## 16. v7 deploy (homepage refinement, Jumia-style hierarchy) — 19 Dec 2026
+- Commit d1da9d6. 9 changed files (homepage, header, listing, gaming, brands page, controller, router, v6.css);
+  no schema or catalogue change, so no seed run.
+- Backup first: `/home2/germaine/autocom-backups/autocom-2026-12-19-before-v7.zip` (75.0 MB).
+  Git tag `pre-home-refinement` marks the previous homepage in the repository.
+- Upload via File Manager API (new cPanel session after re-login), extract, zip removed.
+- Live checks: sitemap crawl 659/659 URLs return 200, every product priced, no demo/estimate wording or PHP
+  errors; homepage 13 sections (was 29), 6,885px tall (was 14,348px), 80 product cards with no repeats,
+  15 category tiles, 3 shortcuts, one Smartphones & Tablets section (6 products), deals block shows
+  "Featured Products" (no live promotions yet); /brands 200; `/.env` 403, `/setup.php` 404; no horizontal scroll.
