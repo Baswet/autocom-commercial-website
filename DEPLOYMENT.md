@@ -124,3 +124,16 @@ location ~ \.php$ { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $docum
   delivery & returns panel; no estimate/quotation wording, no PHP errors, no sample reviews on live;
   `/.env` 403, `/setup.php` 404; no horizontal scroll.
 - Newsletter sign-ups are stored as enquiries of type "newsletter" (Admin → Enquiries).
+
+## 15. v6 deploy (design language v6 + marketplace) — 19 Dec 2026
+- Commits 4d2782e (count labels removed) and f10acc7 (v6). 66 changed files; no schema change.
+  `bin/seed-demo-deals.php` was deliberately NOT uploaded (preview-only; it also refuses to run in production).
+- Backup first: `/home2/germaine/autocom-backups/autocom-2026-12-19-before-v6.zip` (72.9 MB).
+- Upload via File Manager API, extract, zip removed. `.env`, database and uploads untouched.
+- Server: `php bin/seed-catalogue.php` via cPanel Terminal, output logged to
+  `~/autocom-backups/seed-v6.log`: 14 car products added, 14 photos set, 14 display prices, exit 0.
+- Live checks: sitemap crawl 659/659 URLs return 200; every product page shows a KSh price; no
+  estimate/quotation wording, demo-deal labels, item-count labels or PHP errors; 8 homepage campaign
+  templates, gaming campaigns, category skyscraper + grid insert, Car Electronics page; `/.env` 403,
+  `/setup.php` 404; no horizontal scroll. Flash Sales / price drops stay hidden until staff create a
+  real promotion in Admin → Promotions.
