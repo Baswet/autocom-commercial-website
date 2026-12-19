@@ -40,7 +40,7 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
         <?php if ($dept && $dept['id'] !== $category['id']): ?><p class="cat-banner-eyebrow"><?= e($dept['name']) ?></p><?php endif; ?>
         <p class="cat-banner-title"><?= e($title) ?></p>
         <?php if ($intro): ?><p class="cat-banner-intro"><?= e($intro) ?></p><?php endif; ?>
-        <p class="cat-banner-meta"><?= (int) $result['total'] ?> products · Order online, pay on collection or delivery</p>
+        <p class="cat-banner-meta">Order online, pay on collection or delivery</p>
       </div>
       <?php if ($bannerImg): ?><img class="cat-banner-img" src="/<?= e($bannerImg) ?>" alt="" width="400" height="400"><?php endif; ?>
     </section>
@@ -49,7 +49,7 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
   <?php if ($subcats): ?>
     <section class="subcat-strip" aria-label="<?= e($title) ?> categories">
       <ul>
-        <?php foreach ($subcats as $c): ?><li><a href="/category/<?= e($c['slug']) ?>"><span class="cat-ic"><?php if (!empty($c['image_path'])): ?><img src="/<?= e($c['image_path']) ?>" alt="" width="96" height="96" loading="lazy"><?php else: ?><?= icon($c['icon'] ?: ($category['icon'] ?? 'grid'), 30) ?><?php endif; ?></span><span><?= e($c['name']) ?></span><small><?= (int) $c['product_count'] ?> items</small></a></li><?php endforeach; ?>
+        <?php foreach ($subcats as $c): ?><li><a href="/category/<?= e($c['slug']) ?>"><span class="cat-ic"><?php if (!empty($c['image_path'])): ?><img src="/<?= e($c['image_path']) ?>" alt="" width="96" height="96" loading="lazy"><?php else: ?><?= icon($c['icon'] ?: ($category['icon'] ?? 'grid'), 30) ?><?php endif; ?></span><span><?= e($c['name']) ?></span></a></li><?php endforeach; ?>
       </ul>
     </section>
   <?php endif; ?>
@@ -72,9 +72,9 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
               <li><a href="<?= e($deptLink($dept)) ?>"><?= icon('chevron-left', 14) ?> <?= e($dept['name']) ?></a></li>
               <?php foreach ($siblings as $c): ?><li><a href="/category/<?= e($c['slug']) ?>"<?= $c['id'] === $category['id'] ? ' aria-current="page"' : '' ?>><?= e($c['name']) ?></a></li><?php endforeach; ?>
             <?php elseif ($category): ?>
-              <?php foreach ($subcats as $c): ?><li><a href="/category/<?= e($c['slug']) ?>"><?= e($c['name']) ?> <small><?= (int) $c['product_count'] ?></small></a></li><?php endforeach; ?>
+              <?php foreach ($subcats as $c): ?><li><a href="/category/<?= e($c['slug']) ?>"><?= e($c['name']) ?></a></li><?php endforeach; ?>
             <?php else: ?>
-              <?php foreach ($tree as $d): ?><li><a href="<?= e($deptLink($d)) ?>"><?= e($d['name']) ?> <small><?= (int) $d['product_count'] ?></small></a></li><?php endforeach; ?>
+              <?php foreach ($tree as $d): ?><li><a href="<?= e($deptLink($d)) ?>"><?= e($d['name']) ?></a></li><?php endforeach; ?>
             <?php endif; ?>
           </ul>
         </div>
@@ -84,7 +84,7 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
           <legend>Brand</legend>
           <div class="fopts">
             <?php foreach ($facets['brands'] as $b => $n): ?>
-              <label class="check"><input type="checkbox" name="brand[]" value="<?= e($b) ?>"<?= in_array($b, $f['brand'], true) ? ' checked' : '' ?>> <?= e($b) ?> <small>(<?= (int) $n ?>)</small></label>
+              <label class="check"><input type="checkbox" name="brand[]" value="<?= e($b) ?>"<?= in_array($b, $f['brand'], true) ? ' checked' : '' ?>> <?= e($b) ?></label>
             <?php endforeach; ?>
           </div>
         </fieldset>
@@ -95,7 +95,7 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
           <legend><?= e($key) ?></legend>
           <div class="fopts">
             <?php foreach ($vals as $v => $n): ?>
-              <label class="check"><input type="checkbox" name="f[<?= e($key) ?>][]" value="<?= e($v) ?>"<?= in_array((string) $v, $f['f'][$key] ?? [], true) ? ' checked' : '' ?>> <?= e($v) ?> <small>(<?= (int) $n ?>)</small></label>
+              <label class="check"><input type="checkbox" name="f[<?= e($key) ?>][]" value="<?= e($v) ?>"<?= in_array((string) $v, $f['f'][$key] ?? [], true) ? ' checked' : '' ?>> <?= e($v) ?></label>
             <?php endforeach; ?>
           </div>
         </fieldset>

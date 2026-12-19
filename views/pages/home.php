@@ -137,7 +137,7 @@ $tile = fn (array $p, string $size = 'sm') => \App\Core\View::partial('partials/
   <?php if ($brands): ?>
   <section class="brand-wall bw-glass" aria-labelledby="brand-h">
     <header class="sec-head"><div><span class="sec-kicker">Featured brands</span><h2 id="brand-h">Shop by brand</h2></div></header>
-    <ul><?php foreach ($brands as $b): ?><li><a href="/shop?brand[]=<?= e(rawurlencode($b['brand'])) ?>"><span><?= e($b['brand']) ?></span><small><?= (int) $b['n'] ?> items</small></a></li><?php endforeach; ?></ul>
+    <ul><?php foreach ($brands as $b): ?><li><a href="/shop?brand[]=<?= e(rawurlencode($b['brand'])) ?>"><span><?= e($b['brand']) ?></span></a></li><?php endforeach; ?></ul>
   </section>
   <?php endif; ?>
 

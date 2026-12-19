@@ -15,7 +15,7 @@
       <?php foreach ($children as $c): ?>
         <li><a href="/category/<?= e($c['slug']) ?>">
           <span class="circle<?= empty($c['image_path']) ? ' circle-ic' : '' ?>"><?php if (!empty($c['image_path'])): ?><img src="/<?= e($c['image_path']) ?>" alt="" width="140" height="140" loading="lazy"><?php else: ?><?= icon($c['icon'] ?: 'gamepad', 40) ?><?php endif; ?></span>
-          <span class="circle-l"><?= e($c['name']) ?><small><?= (int) $c['product_count'] ?> items</small></span>
+          <span class="circle-l"><?= e($c['name']) ?></span>
         </a></li>
       <?php endforeach; ?>
       <li><a href="/category/graphics-cards"><span class="circle circle-ic"><?= icon('chip', 40) ?></span><span class="circle-l">Graphics cards</span></a></li>
@@ -36,7 +36,7 @@
   <?php if ($brands): ?>
   <section class="brand-wall" aria-labelledby="gb-h">
     <header class="rail-head"><h2 id="gb-h">Gaming brands</h2></header>
-    <ul><?php foreach ($brands as $b): ?><li><a href="/shop?brand[]=<?= e(rawurlencode($b['brand'])) ?>"><?= e($b['brand']) ?><small><?= (int) $b['n'] ?> items</small></a></li><?php endforeach; ?></ul>
+    <ul><?php foreach ($brands as $b): ?><li><a href="/shop?brand[]=<?= e(rawurlencode($b['brand'])) ?>"><?= e($b['brand']) ?></a></li><?php endforeach; ?></ul>
   </section>
   <?php endif; ?>
 

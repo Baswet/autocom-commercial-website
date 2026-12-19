@@ -218,6 +218,9 @@ try {
     t('Newsletter rejects bad email and off-site return', $r['code'] === 303 && $r['location'] === '/');
     t('Newsletter without CSRF rejected', $nl->post('/newsletter', ['email' => 'x@example.com', 'consent' => '1'])['code'] === 419);
 
+    $cats = $c->get('/categories')['body'] . $c->get('/category/computing')['body'] . $hb;
+    t('No item-count labels beside category or brand names', !preg_match('#</a>\s*<small>\d+</small>|<small>\d+ items</small>|See all \d+ products|\(\d+\)</label>#', $cats));
+
     section('Security headers');
     $h = $c->get('/')['headers'];
     foreach (['Content-Security-Policy', 'X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY', 'Referrer-Policy'] as $hdr) {

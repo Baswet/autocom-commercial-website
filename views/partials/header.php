@@ -98,9 +98,9 @@ $announcements = [
             <?php if ($d['children']): ?>
               <div class="mega">
                 <div class="mega-in">
-                  <p class="mega-h"><a href="<?= e($deptUrl($d)) ?>"><?= e($d['name']) ?></a> <a class="mega-all" href="<?= e($deptUrl($d)) ?>">See all <?= (int) $d['product_count'] ?> products →</a></p>
+                  <p class="mega-h"><a href="<?= e($deptUrl($d)) ?>"><?= e($d['name']) ?></a> <a class="mega-all" href="<?= e($deptUrl($d)) ?>">See all →</a></p>
                   <div class="mega-body">
-                    <ul class="mega-list"><?php foreach ($d['children'] as $c): ?><li><a href="/category/<?= e($c['slug']) ?>"><?= e($c['name']) ?> <small><?= (int) $c['product_count'] ?></small></a></li><?php endforeach; ?></ul>
+                    <ul class="mega-list"><?php foreach ($d['children'] as $c): ?><li><a href="/category/<?= e($c['slug']) ?>"><?= e($c['name']) ?></a></li><?php endforeach; ?></ul>
                     <?php if ($megaAd = \App\Repositories\Banners::categoryAd($d['slug'])): ?><div class="mega-ad"><?= \App\Core\View::partial('partials/ad', ['b' => $megaAd, 'as' => 'category']) ?></div><?php endif; ?>
                   </div>
                 </div>
