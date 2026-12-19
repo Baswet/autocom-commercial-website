@@ -14,64 +14,68 @@ final class StoreController
 {
     public function home(): void
     {
-        $rail = function (string $slug, int $n = 14): array {
+        $rail = function (string $slug, int $n = 14, array $extra = []): array {
             $c = Catalog::category($slug);
-            return $c ? Products::rail(['categories' => Catalog::idsWithChildren($c['id'])], $n) : [];
-        };
-        $ids = function (string ...$slugs): array {
-            $out = [];
-            foreach ($slugs as $slug) {
-                if ($c = Catalog::category($slug)) {
-                    $out = array_merge($out, Catalog::idsWithChildren($c['id']));
-                }
-            }
-            return $out;
+            return $c ? Products::rail(['categories' => Catalog::idsWithChildren($c['id'])] + $extra, $n) : [];
         };
         $promotions = Catalog::activePromotions();
-        // [key, title, subtitle, link, colour theme, products]
-        $sections = [
-            ['trending', 'Trending Technology', 'The phones, consoles, laptops and wearables everyone is talking about', '/new-arrivals', 'midnight', Products::rail(['categories' => $ids('consoles', 'iphones', 'smartphones', 'macbooks', 'gaming-laptops', 'earbuds-audio', 'smartwatches-wearables', 'vr-headsets', 'action-cameras-drones'), 'priced' => true, 'sort' => 'price_desc'], 14)],
-            ['gaming', 'Gaming Essentials', 'Consoles, controllers, RTX laptops and gear', '/gaming', 'gaming', $rail('gaming')],
-            ['laptop-prices', 'Best Laptop Deals Today', 'Everyday, business and student laptops, lowest price first', '/category/laptops?sort=price_asc', 'brand', Products::rail(['categories' => $ids('laptops', 'business-laptops', 'chromebooks'), 'priced' => true, 'sort' => 'price_asc'], 14)],
-            ['laptops', 'Popular Computers', 'Business, student and Apple laptops, desktops and mini PCs', '/category/computing', 'sky', $rail('computing')],
-            ['phones', 'Smartphones Worth Exploring', 'Samsung, iPhone, Tecno, Infinix, iPad and more', '/category/phones-tablets', 'peach', $rail('phones-tablets')],
-            ['components', 'Build & Upgrade Your PC', 'CPUs, graphics cards, SSDs and memory', '/category/components-storage', 'violet', $rail('components-storage')],
-            ['networking', 'Networking & Wi-Fi', 'Routers, mesh, switches and access points', '/category/networking', 'teal', $rail('networking')],
-            ['printers', 'Printers & Office Essentials', 'Ink tank and laser printers, scanners and POS', '/category/printers-office', 'sand', $rail('printers-office')],
-            ['displays', 'Monitors & TVs', 'Office and 4K monitors, smart TVs and projectors', '/category/monitors-displays', 'sky', $rail('monitors-displays')],
-            ['security', 'CCTV & Security', 'Cameras, DVRs, NVRs and Wi-Fi cameras', '/category/cctv-security', 'slate', $rail('cctv-security')],
-            ['audio', 'Sound & Vision', 'Headphones, speakers, webcams and microphones', '/category/audio-entertainment', 'rose', $rail('audio-entertainment')],
-            ['accessories', 'Accessories You Will Love', 'Keyboards, mice, bags, hubs, webcams and cables', '/category/accessories-peripherals', 'sand', Products::rail(['categories' => $ids('accessories-peripherals', 'laptop-accessories', 'webcams')], 14)],
-            ['value', 'Best Value Under KSh 10,000', 'Useful tech that does not break the bank', '/shop?max=10000&sort=price_asc', 'warm', Products::rail(['priced' => true, 'pmax' => 10000], 14)],
-            ['power', 'Power Through Outages', 'UPS units and portable power stations for outages', '/category/ups-power', 'lime', $rail('ups-power')],
-            ['smart', 'Discover Smart Devices', 'Smart speakers, plugs, bulbs and sensors', '/category/smart-home', 'mint', $rail('smart-home')],
-            ['cameras', 'Cameras & Drones', 'Mirrorless, action cameras, drones and gimbals', '/category/cameras-photography', 'peach', $rail('cameras-photography')],
-        ];
-        // Pull some sections out of the rail list into richer layouts (no product shown twice).
-        $byKey = [];
-        foreach ($sections as $sec) {
-            $byKey[$sec[0]] = $sec;
+        // Genuine promotions only (Admin → Promotions). A timed one drives Flash Sales; an open one drives Weekly Deals.
+        $flashPromo = null;
+        $weeklyPromo = null;
+        foreach ($promotions as $pr) {
+            if ($pr['ends_at'] && !$flashPromo) {
+                $flashPromo = $pr;
+            } elseif (!$pr['ends_at'] && !$weeklyPromo) {
+                $weeklyPromo = $pr;
+            }
         }
-        $spotlight = array_slice($byKey['trending'][5] ?? [], 0, 5);
-        $gamingSet = array_slice($byKey['gaming'][5] ?? [], 0, 7);
-        $workSet = array_slice($byKey['laptops'][5] ?? [], 0, 4);
-        $createSet = array_slice($byKey['cameras'][5] ?? [], 0, 4);
-        $valueSet = array_slice($byKey['value'][5] ?? [], 0, 12);
-        $taken = array_map(fn ($p) => (int) $p['id'], array_merge($spotlight, $gamingSet, $workSet, $createSet, $valueSet));
-        $sections = array_values(array_filter($sections, fn ($sec) => !in_array($sec[0], ['trending', 'gaming', 'cameras', 'value'], true)));
-        foreach ($sections as &$sec) {
-            $sec[5] = array_values(array_filter($sec[5], fn ($p) => !in_array((int) $p['id'], $taken, true)));
+        $flash = $flashPromo ? array_values(array_filter(Products::inPromotion((int) $flashPromo['id'], 16), 'deal_info')) : [];
+        $weekly = $weeklyPromo ? array_values(array_filter(Products::inPromotion((int) $weeklyPromo['id'], 12), 'deal_info')) : [];
+        $flashIds = array_map(fn ($p) => (int) $p['id'], $flash);
+        $drops = array_values(array_filter(Products::rail(['flag' => 'offers', 'priced' => true], 40), fn ($p) => deal_info($p) && !in_array((int) $p['id'], $flashIds, true)));
+        usort($drops, fn ($a, $b) => deal_info($b)['off'] <=> deal_info($a)['off']);
+        $dealIds = array_merge($flashIds, array_map(fn ($p) => (int) $p['id'], $drops));
+
+        // Recommended for you: other products from the departments the shopper has looked at (this session only).
+        $recentIds = array_slice($_SESSION['recent'] ?? [], 0, 12);
+        $recent = Products::byIdsOrdered($recentIds);
+        $recommended = [];
+        if ($recent) {
+            $cats = array_values(array_unique(array_filter(array_column($recent, 'category_id'))));
+            $recommended = Products::rail(['categories' => array_slice($cats, 0, 4), 'exclude_ids' => $recentIds, 'priced' => true], 8);
         }
-        unset($sec);
+
+        $hot = array_slice(array_values(array_filter(Products::rail(['flag' => 'featured', 'priced' => true], 30), fn ($p) => !in_array((int) $p['id'], $dealIds, true))), 0, 14);
+        $taken = array_map(fn ($p) => (int) $p['id'], $hot);
+        $notTaken = fn (array $rows) => array_values(array_filter($rows, fn ($p) => !in_array((int) $p['id'], $taken, true)));
+        $spotlight = array_slice($notTaken(Products::rail(['categories' => array_merge(...array_map(fn ($s) => ($c = Catalog::category($s)) ? Catalog::idsWithChildren($c['id']) : [], ['consoles', 'smartphones', 'iphones', 'macbooks', 'smartwatches-wearables'])), 'sort' => 'price_desc', 'priced' => true], 10)), 0, 5);
+        $taken = array_merge($taken, array_map(fn ($p) => (int) $p['id'], $spotlight));
+        $gamingSet = array_slice($notTaken($rail('gaming', 16)), 0, 7);
+        $taken = array_merge($taken, array_map(fn ($p) => (int) $p['id'], $gamingSet));
+        // Mix departments: at most two products from any one department.
+        $fresh = [];
+        $perCat = [];
+        foreach ($notTaken(Products::rail(['flag' => 'new', 'sort' => 'newest', 'priced' => true], 80)) as $p) {
+            $k = (int) ($p['category_parent_id'] ?: $p['category_id']);
+            if (($perCat[$k] ?? 0) < 2 && count($fresh) < 12) {
+                $perCat[$k] = ($perCat[$k] ?? 0) + 1;
+                $fresh[] = $p;
+            }
+        }
+        $taken = array_merge($taken, array_map(fn ($p) => (int) $p['id'], $fresh));
+        $valueSet = array_slice($notTaken(Products::rail(['priced' => true, 'pmax' => 10000], 20)), 0, 12);
+
+        $brandName = (string) (DB::value("SELECT brand FROM products p WHERE status = 'published' AND brand IS NOT NULL AND EXISTS (SELECT 1 FROM product_images i WHERE i.product_id = p.id) GROUP BY brand ORDER BY COUNT(*) DESC LIMIT 1") ?: 'Apple');
+        $explore = [];
+        foreach ([['networking', 'Networking'], ['components-storage', 'PC components'], ['printers-office', 'Printers & office'], ['cctv-security', 'CCTV & security'], ['ups-power', 'Power & UPS'], ['smart-home', 'Smart home']] as [$slug, $label]) {
+            $items = $notTaken($rail($slug, 10));
+            if (count($items) >= 4) {
+                $explore[] = ['slug' => $slug, 'label' => $label, 'items' => array_slice($items, 0, 6)];
+            }
+        }
         $shopPhoto = DB::one("SELECT image_path, image_alt FROM hero_slides WHERE image_alt LIKE '%AutoCom shop%' AND image_path IS NOT NULL ORDER BY sort_order LIMIT 1");
 
         View::render('pages/home', [
-            'spotlight' => $spotlight,
-            'gamingSet' => $gamingSet,
-            'workSet' => $workSet,
-            'createSet' => $createSet,
-            'valueSet' => $valueSet,
-            'shopPhoto' => $shopPhoto,
             'meta' => [
                 'title' => Settings::public('seo_home_title') ?: (brand_name() . ' Kenya — Laptops, Gaming, Phones, Networking & Electronics'),
                 'description' => Settings::public('seo_home_description') ?: 'Shop laptops, gaming consoles and accessories, phones, networking, printers, CCTV, monitors and more from AutoCom, Highway Towers, Nakuru.',
@@ -81,13 +85,26 @@ final class StoreController
             'heroAds' => \App\Repositories\Banners::hero(),
             'catAds' => \App\Repositories\Banners::categoryAds(),
             'productAds' => \App\Repositories\Banners::productAds(),
-            'promotions' => $promotions,
-            'deals' => $promotions ? Products::rail(['flag' => 'offers'], 12) : [],
-            'featured' => Products::rail(['flag' => 'featured'], 14),
-            'newArrivals' => Products::rail(['flag' => 'new', 'sort' => 'newest'], 14),
-            'sections' => array_values(array_filter($sections, fn ($s) => count($s[5]) >= 4)),
+            'flashPromo' => $flashPromo, 'flash' => $flash,
+            'weeklyPromo' => $weeklyPromo, 'weekly' => $weekly,
+            'drops' => array_slice($drops, 0, 9),
+            'hot' => $hot,
+            'spotlight' => $spotlight,
+            'gamingSet' => $gamingSet,
+            'fresh' => $fresh,
+            'valueSet' => $valueSet,
+            'phones' => $notTaken($rail('phones-tablets')),
+            'computers' => $notTaken($rail('computing')),
+            'tvs' => $notTaken($rail('monitors-displays')),
+            'audio' => $notTaken($rail('audio-entertainment')),
+            'car' => $rail('car-electronics', 12),
+            'brandName' => $brandName,
+            'brandItems' => array_slice(Products::rail(['brand' => $brandName, 'priced' => true], 6), 0, 4),
+            'explore' => $explore,
             'brands' => array_slice(Products::brands(), 0, 24),
-            'recent' => Products::byIdsOrdered(array_slice($_SESSION['recent'] ?? [], 0, 12)),
+            'recent' => $recent,
+            'recommended' => $recommended,
+            'shopPhoto' => $shopPhoto,
         ]);
     }
 
@@ -166,7 +183,8 @@ final class StoreController
     private function listing(?array $cat, string $title, string $intro, string $path, ?string $flag = null, array $promotions = []): void
     {
         $q = mb_substr(trim((string) ($_GET['q'] ?? '')), 0, 80);
-        $sort = in_array($_GET['sort'] ?? '', ['popular', 'newest', 'name', 'price_asc', 'price_desc'], true) ? $_GET['sort'] : 'popular';
+        $sort = in_array($_GET['sort'] ?? '', ['popular', 'newest', 'name', 'price_asc', 'price_desc', 'discount'], true) ? $_GET['sort'] : 'popular';
+        $onOffer = ($_GET['on_offer'] ?? '') === '1';
         $brands = array_slice(array_values(array_filter(array_map(fn ($b) => mb_substr(trim((string) $b), 0, 100), (array) ($_GET['brand'] ?? [])))), 0, 20);
         $specSel = [];
         foreach ((array) ($_GET['f'] ?? []) as $k => $vals) {
@@ -184,7 +202,7 @@ final class StoreController
         $facetKeys = $dept && $dept['filter_keys'] ? array_values(array_filter(array_map('trim', explode(',', $dept['filter_keys'])))) : [];
         $page = max(1, (int) ($_GET['page'] ?? 1));
         $result = Products::listing(['q' => $q, 'categories' => $catIds, 'flag' => $flag, 'brands' => $brands, 'specs' => $specSel,
-            'min' => $min, 'max' => $max, 'in_stock' => $inStock, 'sort' => $sort], $page, Products::PER_PAGE, $facetKeys);
+            'min' => $min, 'max' => $max, 'in_stock' => $inStock, 'on_offer' => $onOffer, 'sort' => $sort], $page, Products::PER_PAGE, $facetKeys);
 
         // Category suggestions for a search ("Related categories").
         $relatedCats = [];
@@ -214,7 +232,7 @@ final class StoreController
                 'title' => $metaTitle . ' | ' . brand_name(),
                 'description' => excerpt(($cat['seo_description'] ?? null) ?: ($intro ?: "Shop $title at " . brand_name() . '.'), 155),
                 'canonical' => $path . ($result['page'] > 1 ? '?page=' . $result['page'] : ''),
-                'noindex' => $q !== '' || $brands || $specSel || $min !== null || $max !== null || $inStock,
+                'noindex' => $q !== '' || $brands || $specSel || $min !== null || $max !== null || $inStock || $onOffer,
             ],
             'title' => $title,
             'intro' => $intro,
@@ -225,13 +243,13 @@ final class StoreController
             'siblings' => $cat && $cat['parent_id'] ? Catalog::children($cat['parent_id']) : [],
             'tree' => Catalog::tree(),
             'result' => $result,
-            'filters' => ['q' => $q, 'sort' => $sort, 'brand' => $brands, 'f' => $specSel, 'min' => $min, 'max' => $max, 'in_stock' => $inStock ? '1' : null],
+            'filters' => ['q' => $q, 'sort' => $sort, 'brand' => $brands, 'f' => $specSel, 'min' => $min, 'max' => $max, 'in_stock' => $inStock ? '1' : null, 'on_offer' => $onOffer ? '1' : null],
             'hasPrices' => Products::hasPrices(),
             'promotions' => $promotions,
             'relatedCats' => array_slice($relatedCats, 0, 6),
             'breadcrumbs' => $crumbs,
             // Jumia-style "Top picks" rail above the grid on a clean first page of a category.
-            'topPicks' => ($cat && $q === '' && $result['page'] === 1 && !$brands && !$specSel && $min === null && $max === null && !$inStock && $result['total'] > 12)
+            'topPicks' => ($cat && $q === '' && $result['page'] === 1 && !$brands && !$specSel && $min === null && $max === null && !$inStock && !$onOffer && $result['total'] > 12)
                 ? Products::rail(['categories' => $catIds, 'priced' => true], 12) : [],
             // Something to shop when a search or filter finds nothing.
             'fallback' => $result['total'] === 0 ? Products::rail(['priced' => true, 'flag' => 'featured'], 12) : [],

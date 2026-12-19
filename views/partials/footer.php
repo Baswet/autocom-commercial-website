@@ -7,6 +7,7 @@ $social = array_filter([
 $brands = array_slice(\App\Repositories\Products::brands(), 0, 32);
 $wa = whatsapp_link('Hello AutoCom, I have a question.');
 ?>
+<svg class="sep-wave news-wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C240 2 480 2 720 18s480 26 720 4V40Z" fill="#0b4ea2"/></svg>
 <section class="news-band" aria-labelledby="news-h">
   <div class="wrap news-in">
     <div class="news-copy">

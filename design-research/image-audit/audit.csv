@@ -1,0 +1,268 @@
+file,kind,uses,cls,notes,w,h,sharp,white_bg,contrast,alpha
+assets\types\cables-adapters-hubs-rep2-5.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,936.8,0.6,76.5,False
+assets\types\cables-adapters-hubs-rep2-4.jpg,similar-model photo,5,verify,similar model — caption shown on PDP,900,900,388.5,1.0,90.5,False
+assets\types\keyboards-mice-rep1-2.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1177.7,1.0,95.7,False
+assets\types\keyboards-mice-rep1-0.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1184.9,1.0,90.8,False
+assets\types\operating-systems-rep1-5.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,455.7,1.0,85.0,False
+assets\types\operating-systems-rep1-2.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,1592.0,1.0,92.3,False
+assets\types\operating-systems-rep1-0.jpg,similar-model photo,5,verify,similar model — caption shown on PDP,900,900,971.5,0.6,74.2,False
+assets\types\tripods-gimbals-lighting-rep0-4.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,572.2,1.0,68.3,False
+assets\types\tripods-gimbals-lighting-rep0-3.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,780.5,0.53,54.9,False
+assets\types\lenses-rep2-0.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,940.7,0.64,96.5,False
+assets\types\tripods-gimbals-lighting-rep0-2.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,794.1,1.0,66.1,False
+assets\types\action-cameras-drones-rep1-4.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,201.6,1.0,102.6,False
+assets\types\action-cameras-drones-rep1-2.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,450.9,1.0,76.7,False
+assets\types\action-cameras-drones-rep1-0.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,87.6,1.0,63.4,False
+assets\types\digital-cameras-rep0-7.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1168.0,1.0,88.9,False
+assets\types\digital-cameras-rep0-4.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1282.8,1.0,87.2,False
+assets\types\digital-cameras-rep0-2.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,798.8,1.0,82.8,False
+assets\types\digital-cameras-rep0-0.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1192.2,0.91,90.8,False
+assets\types\smart-plugs-lighting-rep1-3.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,271.5,1.0,38.0,False
+assets\types\smart-plugs-lighting-rep1-1.jpg,similar-model photo,1,refine,"flat contrast; similar model — caption shown on PDP; REFINED (trim, square, contrast, sharpen)",900,900,117.6,0.73,23.1,False
+assets\types\smart-plugs-lighting-rep1-0.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,145.0,0.6,47.8,False
+assets\types\smart-speakers-displays-rep0-2.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,452.4,1.0,93.1,False
+assets\types\smart-speakers-displays-rep0-1.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,2754.1,1.0,61.1,False
+assets\types\smart-speakers-displays-rep0-0.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,3621.9,0.6,66.5,False
+assets\types\access-control-alarms-rep3-0.jpg,similar-model photo,5,verify,similar model — caption shown on PDP,900,900,401.4,0.6,63.8,False
+assets\types\wifi-cameras-doorbells-rep1-7.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,534.8,0.6,106.9,False
+assets\types\wifi-cameras-doorbells-rep1-3.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,78.3,0.6,63.6,False
+assets\types\wifi-cameras-doorbells-rep1-2.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,440.8,0.68,96.2,False
+assets\types\dvr-nvr-rep3-2.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,161.0,0.6,63.7,False
+assets\types\dvr-nvr-rep3-0.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,219.4,0.6,61.9,False
+assets\types\cctv-cameras-rep2-8.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,247.0,0.6,77.5,False
+assets\types\cctv-cameras-rep2-7.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1023.7,0.52,48.5,False
+assets\types\cctv-cameras-rep2-3.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,124.9,0.6,63.0,False
+assets\types\power-stations-solar-rep1-6.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,382.9,1.0,74.7,False
+assets\types\power-stations-solar-rep1-1.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,1604.2,0.53,82.8,False
+assets\types\power-stations-solar-rep1-0.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,1720.8,1.0,82.1,False
+assets\types\surge-protection-rep0-1.jpg,similar-model photo,1,refine,"soft / blurry; flat contrast; similar model — caption shown on PDP; REFINED (trim, square, contrast, sharpen)",900,900,56.3,1.0,24.1,False
+assets\types\ups-rep3-4.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,983.2,0.6,73.4,False
+assets\types\ups-rep3-8.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,1381.5,0.03,79.3,False
+assets\types\streaming-devices-rep1-2.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,650.9,1.0,109.9,False
+assets\types\streaming-capture-rep4-5.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,1412.5,0.98,79.7,False
+assets\types\webcams-rep0-4.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,754.9,0.6,90.2,False
+assets\types\webcams-rep0-3.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,600.8,1.0,109.9,False
+assets\types\webcams-rep0-1.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,240.7,0.6,100.3,False
+assets\types\microphones-rep2-2.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,266.8,1.0,68.7,False
+assets\types\microphones-rep2-3.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,265.4,1.0,77.8,False
+assets\types\speakers-soundbars-rep1-1.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,2108.7,1.0,91.4,False
+assets\types\speakers-soundbars-rep1-7.jpg,similar-model photo,2,refine,"flat contrast; similar model — caption shown on PDP; REFINED (trim, square, contrast, sharpen)",900,900,107.0,1.0,31.5,False
+assets\types\speakers-soundbars-rep1-6.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,5019.4,0.6,78.7,False
+assets\types\speakers-soundbars-rep1-4.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,413.8,0.62,72.7,False
+assets\types\headphones-rep0-5.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,249.8,1.0,77.6,False
+assets\types\headphones-rep0-4.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,165.5,1.0,76.8,False
+assets\types\headphones-rep0-1.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,786.9,0.8,72.2,False
+assets\types\projectors-rep2-0.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,878.6,1.0,95.6,False
+assets\types\projectors-rep2-2.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,933.7,1.0,82.5,False
+assets\types\televisions-rep1-2.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,2381.4,0.6,76.9,False
+assets\types\televisions-rep1-7.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,2412.0,1.0,104.4,False
+assets\types\televisions-rep1-4.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,128.3,1.0,94.7,False
+assets\types\portable-monitors-rep0-0.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,1630.6,1.0,61.8,False
+assets\types\tft-led-screens-rep2-0.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,193.8,1.0,93.8,False
+assets\types\tft-led-screens-rep2-8.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1164.7,0.6,84.8,False
+assets\types\tft-led-screens-rep2-3.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,890.1,1.0,79.2,False
+assets\types\tft-led-screens-rep2-1.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,552.3,1.0,112.4,False
+assets\types\point-of-sale-rep1-3.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,1323.8,0.56,75.7,False
+assets\types\point-of-sale-rep1-2.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,719.1,0.57,76.1,False
+assets\types\point-of-sale-rep1-0.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,849.4,1.0,76.1,False
+assets\types\ink-toner-paper-rep0-5.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,1458.9,1.0,107.2,False
+assets\types\ink-toner-paper-rep0-4.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,1550.7,1.0,84.1,False
+assets\types\ink-toner-paper-rep0-2.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,2966.3,1.0,102.9,False
+assets\types\scanners-rep2-5.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,435.7,1.0,76.5,False
+assets\types\scanners-rep2-3.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,219.7,0.58,68.8,False
+assets\types\printers-rep1-5.jpg,similar-model photo,10,verify,shared by 10 products; similar model — caption shown on PDP,900,900,1409.6,0.6,69.5,False
+assets\types\printers-rep1-0.jpg,similar-model photo,11,verify,shared by 11 products; similar model — caption shown on PDP,900,900,1499.1,1.0,65.6,False
+assets\types\cables-racks-rep0-4.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,240.0,1.0,42.7,False
+assets\types\cables-racks-rep0-3.jpg,similar-model photo,1,refine,"flat contrast; similar model — caption shown on PDP; REFINED (trim, square, contrast, sharpen)",900,900,98.9,1.0,20.3,False
+assets\types\outdoor-wireless-rep4-0.jpg,similar-model photo,1,refine,"flat contrast; similar model — caption shown on PDP; REFINED (trim, square, contrast, sharpen)",900,900,121.3,0.68,29.1,False
+assets\types\4g-5g-routers-rep1-2.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1325.8,1.0,58.7,False
+assets\types\access-points-rep4-6.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,158.5,0.64,45.3,False
+assets\types\access-points-rep4-0.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,159.5,0.6,61.5,False
+assets\types\network-switches-rep2-8.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,562.7,0.6,79.6,False
+assets\types\network-switches-rep2-6.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,251.9,1.0,68.8,False
+assets\types\network-switches-rep2-4.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,520.5,1.0,88.7,False
+assets\types\network-switches-rep2-3.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,453.9,0.99,58.2,False
+assets\types\mesh-wifi-rep1-0.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,241.2,0.56,46.1,False
+assets\types\wifi-routers-rep0-8.jpg,similar-model photo,9,verify,shared by 9 products; similar model — caption shown on PDP,900,900,477.9,1.0,82.7,False
+assets\types\external-storage-rep2-0.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,117.8,1.0,85.9,False
+assets\types\external-storage-rep2-5.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,917.7,0.59,83.5,False
+assets\types\external-storage-rep2-3.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1149.3,0.64,80.1,False
+assets\types\external-storage-rep2-2.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,196.7,1.0,82.2,False
+assets\types\pc-cases-cooling-rep1-2.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,1620.1,0.6,73.0,False
+assets\types\pc-cases-cooling-rep1-0.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,3608.3,1.0,104.8,False
+assets\types\power-supplies-rep0-6.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,6649.3,1.0,78.3,False
+assets\types\power-supplies-rep0-2.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,3236.6,0.6,79.0,False
+assets\types\hard-drives-rep2-7.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,1734.5,0.6,94.5,False
+assets\types\internal-ssds-rep1-4.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,707.0,0.6,61.6,False
+assets\types\internal-ssds-rep1-3.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1010.3,0.6,62.3,False
+assets\types\internal-ssds-rep1-2.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1549.6,1.0,37.6,False
+assets\types\internal-ssds-rep1-1.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,800.1,1.0,61.2,False
+assets\types\memory-ram-rep0-0.jpg,similar-model photo,7,verify,shared by 7 products; similar model — caption shown on PDP,900,900,1999.7,0.6,90.5,False
+assets\types\graphics-cards-rep4-3.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,1435.9,1.0,97.0,False
+assets\types\graphics-cards-rep4-2.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1449.9,1.0,92.3,False
+assets\types\graphics-cards-rep4-1.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1386.9,1.0,81.9,False
+assets\types\graphics-cards-rep4-0.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1077.7,1.0,83.0,False
+assets\types\motherboards-rep1-0.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,9427.9,1.0,92.6,False
+assets\types\motherboards-rep1-1.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,3903.9,1.0,90.7,False
+assets\types\processors-rep4-6.jpg,similar-model photo,1,refine,"flat contrast; similar model — caption shown on PDP; REFINED (trim, square, contrast, sharpen)",900,900,2571.3,0.0,34.9,False
+assets\types\processors-rep4-4.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,2824.4,1.0,96.7,False
+assets\types\processors-rep4-2.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,2012.0,1.0,82.4,False
+assets\types\processors-rep4-0.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1653.1,1.0,68.8,False
+assets\types\mobile-accessories-rep2-1.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,290.3,0.72,85.7,False
+assets\types\mobile-accessories-rep2-6.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,226.2,0.6,61.4,False
+assets\types\mobile-accessories-rep2-2.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,585.7,0.6,70.0,False
+assets\types\earbuds-audio-rep1-2.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,159.5,1.0,47.4,False
+assets\types\earbuds-audio-rep1-0.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,124.2,0.6,51.5,False
+assets\types\smartwatches-wearables-rep0-5.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,326.6,0.6,56.7,False
+assets\types\smartwatches-wearables-rep0-3.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,266.7,1.0,70.3,False
+assets\types\smartwatches-wearables-rep0-0.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,425.1,0.6,72.0,False
+assets\types\tablets-rep2-0.jpg,similar-model photo,5,verify,similar model — caption shown on PDP,900,900,920.7,1.0,75.3,False
+assets\types\tablets-rep2-5.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,2140.5,0.6,78.6,False
+assets\types\feature-phones-rep1-0.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,882.5,0.63,89.4,False
+assets\types\iphones-rep0-1.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,1428.6,0.6,64.8,False
+assets\types\smartphones-rep2-4.jpg,similar-model photo,7,verify,shared by 7 products; similar model — caption shown on PDP,900,900,1212.5,0.6,84.4,False
+assets\types\smartphones-rep2-3.jpg,similar-model photo,7,verify,shared by 7 products; similar model — caption shown on PDP,900,900,1175.9,0.6,66.1,False
+assets\types\smartphones-rep2-5.jpg,similar-model photo,7,verify,shared by 7 products; similar model — caption shown on PDP,900,900,197.4,0.65,112.3,False
+assets\types\streaming-capture-rep4-4.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,1654.8,0.6,47.6,False
+assets\types\streaming-capture-rep4-3.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,240.3,1.0,101.2,False
+assets\types\streaming-capture-rep4-0.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,3311.4,0.52,61.4,False
+assets\types\gaming-chairs-rep4-2.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,1324.5,0.6,77.3,False
+assets\types\headphones-rep0-8.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,508.6,1.0,85.6,False
+assets\types\gaming-mice-rep0-0.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,444.9,1.0,78.4,False
+assets\types\gaming-mice-rep0-4.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,625.4,0.0,53.5,False
+assets\types\gaming-mice-rep0-3.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,387.0,1.0,80.7,False
+assets\types\gaming-keyboards-rep3-0.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,690.9,0.61,103.4,False
+assets\types\gaming-keyboards-rep3-4.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,361.4,1.0,107.7,False
+assets\types\gaming-keyboards-rep3-3.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,267.8,1.0,107.8,False
+assets\types\gaming-keyboards-rep3-2.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,665.1,1.0,108.1,False
+assets\types\gaming-monitors-rep1-3.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,2706.5,0.62,82.5,False
+assets\types\gaming-monitors-rep1-0.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,1217.4,1.0,98.6,False
+assets\types\gaming-desktops-rep0-1.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,562.1,1.0,86.5,False
+assets\types\gaming-desktops-rep0-0.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1998.2,0.0,60.8,False
+assets\types\gaming-laptops-rep2-2.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,164.3,1.0,78.6,False
+assets\types\gaming-laptops-rep2-0.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,1665.1,0.6,80.3,False
+assets\types\gaming-laptops-rep2-8.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,398.4,1.0,85.0,False
+assets\types\gaming-laptops-rep2-7.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,674.7,1.0,92.9,False
+assets\types\vr-headsets-rep1-6.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,768.4,0.62,77.9,False
+assets\types\vr-headsets-rep1-4.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,700.5,0.6,73.3,False
+assets\types\controllers-console-accessories-rep1-7.jpg,similar-model photo,8,verify,shared by 8 products; similar model — caption shown on PDP,900,900,372.2,1.0,100.5,False
+assets\types\consoles-rep0-4.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,269.5,1.0,72.4,False
+assets\types\consoles-rep0-3.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,1032.8,1.0,99.1,False
+assets\types\laptop-accessories-rep2-0.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,988.6,0.61,74.2,False
+assets\types\laptop-accessories-rep2-8.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,3264.1,0.6,81.8,False
+assets\types\laptop-accessories-rep2-5.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,632.0,1.0,70.0,False
+assets\types\servers-rep1-4.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,868.2,0.6,88.5,False
+assets\types\servers-rep1-0.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,4230.3,1.0,110.3,False
+assets\types\all-in-one-mini-pcs-rep0-4.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,1126.9,1.0,87.0,False
+assets\types\all-in-one-mini-pcs-rep0-0.jpg,similar-model photo,3,verify,similar model — caption shown on PDP,900,900,344.5,1.0,92.2,False
+assets\types\desktops-workstations-rep-4.jpg,similar-model photo,5,verify,similar model — caption shown on PDP,900,900,1425.1,0.6,83.6,False
+assets\types\desktops-workstations-rep-7.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,1356.1,1.0,71.8,False
+assets\types\chromebooks-rep-3.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,637.5,0.6,71.6,False
+assets\types\chromebooks-rep-1.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,631.0,0.6,60.4,False
+assets\types\macbooks-rep-8.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,732.0,0.6,73.7,False
+assets\types\macbooks-rep-7.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,622.9,1.0,53.1,False
+assets\types\macbooks-rep-4.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,767.0,1.0,98.9,False
+assets\types\business-laptops-rep-0.jpg,similar-model photo,5,verify,similar model — caption shown on PDP,900,900,714.2,0.6,87.3,False
+assets\types\business-laptops-rep-5.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,445.7,0.0,46.8,False
+assets\types\business-laptops-rep-4.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,1782.6,0.6,76.5,False
+assets\types\business-laptops-rep-1.jpg,similar-model photo,4,verify,similar model — caption shown on PDP,900,900,1841.3,0.6,80.9,False
+assets\types\laptops-rep-3.jpg,similar-model photo,9,verify,shared by 9 products; similar model — caption shown on PDP,900,900,1234.3,1.0,85.6,False
+assets\types\laptops-rep-5.jpg,similar-model photo,9,verify,shared by 9 products; similar model — caption shown on PDP,900,900,855.7,1.0,55.6,False
+assets\types\laptops-rep-2.jpg,similar-model photo,10,verify,shared by 10 products; similar model — caption shown on PDP,900,900,428.5,1.0,88.8,False
+assets\types\keyboards-mice-rep1-5.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,390.8,1.0,60.5,False
+assets\types\keyboards-mice-rep1-4.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,322.0,0.6,72.8,False
+assets\types\lenses-rep2-7.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,1221.0,1.0,103.7,False
+assets\types\action-cameras-drones-rep1-8.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,130.1,1.0,40.4,False
+assets\types\smart-speakers-displays-rep0-8.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,518.7,0.6,93.7,False
+assets\types\cctv-cameras-rep2-1.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1332.3,0.6,83.0,False
+assets\types\surge-protection-rep0-2.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,1341.5,0.6,51.5,False
+assets\types\streaming-devices-rep1-6.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,237.3,1.0,73.1,False
+assets\types\point-of-sale-rep1-7.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,418.9,1.0,88.9,False
+assets\types\cables-racks-rep0-6.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,156.9,0.93,38.8,False
+assets\types\4g-5g-routers-rep1-4.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,300.1,0.6,45.0,False
+assets\types\earbuds-audio-rep1-6.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,296.3,0.2,69.6,False
+assets\types\smartwatches-wearables-rep0-1.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,264.4,1.0,77.6,False
+assets\types\smartwatches-wearables-rep0-7.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,195.3,0.59,84.1,False
+assets\types\all-in-one-mini-pcs-rep0-6.jpg,similar-model photo,2,verify,similar model — caption shown on PDP,900,900,1443.5,1.0,92.1,False
+assets\types\tripods-gimbals-lighting-rep0-8.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,718.1,0.61,101.5,False
+assets\types\lenses-rep2-2.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,939.1,0.6,71.2,False
+assets\types\smart-plugs-lighting-rep1-7.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,218.1,0.6,73.6,False
+assets\types\wifi-cameras-doorbells-rep1-8.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,495.4,0.6,107.1,False
+assets\types\dvr-nvr-rep3-5.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,321.9,1.0,95.3,False
+assets\types\dvr-nvr-rep3-4.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,680.5,0.6,73.0,False
+assets\types\streaming-devices-rep1-4.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,367.5,0.6,42.9,False
+assets\types\webcams-rep0-2.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,188.8,1.0,70.7,False
+assets\types\scanners-rep2-8.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,406.1,0.65,76.3,False
+assets\types\cables-racks-rep0-5.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,152.7,0.52,71.8,False
+assets\types\outdoor-wireless-rep4-1.jpg,similar-model photo,1,refine,"flat contrast; similar model — caption shown on PDP; REFINED (trim, square, contrast, sharpen)",900,900,62.0,0.6,27.3,False
+assets\types\4g-5g-routers-rep1-8.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,169.2,0.57,50.4,False
+assets\types\pc-cases-cooling-rep1-3.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,6302.0,0.6,81.2,False
+assets\types\power-supplies-rep0-8.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,1980.8,0.53,51.3,False
+assets\types\graphics-cards-rep4-6.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,2142.3,1.0,77.2,False
+assets\types\earbuds-audio-rep1-8.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,571.1,1.0,79.1,False
+assets\types\feature-phones-rep1-2.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,462.5,0.6,92.3,False
+assets\types\iphones-rep0-4.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,517.2,0.62,69.3,False
+assets\types\iphones-rep0-2.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,755.8,0.6,65.9,False
+assets\types\gaming-desktops-rep0-3.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,786.7,0.58,86.0,False
+assets\types\chromebooks-rep-9.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,1125.5,0.6,90.5,False
+assets\types\chromebooks-rep-8.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,837.0,0.6,81.7,False
+assets\types\macbooks-rep-6.jpg,similar-model photo,1,verify,similar model — caption shown on PDP,900,900,1412.9,0.61,77.2,False
+uploads/products/67c9498473743a24d021ea4a-lg.webp,own product photo,1,keep,,551,734,789.9,0.01,69.4,False
+uploads/products/46728312c14a96ca005eb7b2-lg.webp,own product photo,1,keep,,648,864,368.0,0.07,64.2,False
+uploads/products/622d5fcad49532ab2836cc5e-lg.webp,own product photo,1,keep,,555,734,746.9,0.19,75.4,False
+uploads/products/a71e1f6f91fb93c018f8a192-lg.webp,own product photo,1,keep,,1152,864,328.1,0.0,58.4,False
+uploads/products/bc462b2ad7009d81d5fdbf4d-lg.webp,own product photo,1,keep,,691,518,508.4,0.01,50.8,False
+uploads/products/4f7ab3c8ac055f535aaf05bb-lg.webp,own product photo,1,keep,,324,432,810.2,0.0,42.6,False
+uploads/products/d9fbc36df063200b9a256802-lg.webp,own product photo,1,keep,,979,734,1069.5,0.01,56.9,False
+uploads/products/4fefba2324d69ab8a9777234-lg.webp,own product photo,1,keep,,389,518,1694.5,0.0,64.3,False
+uploads/products/c7e4080f014834c13c20458f-lg.webp,own product photo,1,keep,,389,518,1665.1,0.28,71.8,False
+uploads/products/db915bfd6247f4636f50328a-lg.webp,own product photo,1,keep,,1200,993,451.2,0.15,88.6,False
+uploads/products/8fbac6e16f534eb06897f59d-lg.webp,own product photo,1,refine,aspect 1.86,1200,644,430.6,1.0,88.8,False
+uploads/products/965d3a502e4c325f9772696a-lg.webp,own product photo,1,keep,,1200,1062,209.3,1.0,77.8,False
+uploads/products/578925127c7b5eca44e3c55d-lg.webp,own product photo,1,refine,aspect 1.52,1053,692,536.0,0.09,88.2,False
+uploads/products/999f87edabec4d16aa84157a-lg.webp,own product photo,1,keep,,1200,900,102.8,0.0,61.3,False
+uploads/products/276d639e540eb2ed46352256-lg.webp,own product photo,1,keep,,1200,900,282.2,0.0,60.9,False
+uploads/products/0f8d1564a18df4fcd2222b16-lg.webp,own product photo,1,refine,aspect 0.75,898,1200,279.5,0.0,47.5,False
+uploads/products/d8d7b19af8a5b02127b03945-lg.webp,own product photo,1,refine,aspect 0.58,698,1200,258.0,0.06,50.2,False
+uploads/products/84cec569cf7ae89e68224c6f-lg.webp,own product photo,1,refine,aspect 1.78,1200,675,361.0,0.07,67.4,False
+uploads/products/d4fddc89fd83a8b4bae2b51b-lg.webp,own product photo,1,keep,,900,1200,197.2,0.0,62.5,False
+uploads/products/708a340b791ee2e37096202a-lg.webp,own product photo,1,keep,,1200,900,418.5,0.0,55.4,False
+uploads/products/e52a955c5899021823d00296-lg.webp,own product photo,1,refine,aspect 2.22,1200,540,483.9,0.0,78.3,False
+uploads/products/f11ad487f3d95648933ee609-lg.webp,own product photo,1,refine,soft / blurry; flat contrast,1200,900,51.5,0.0,33.2,False
+uploads/products/44bd4727b53d5257d00f9627-lg.webp,own product photo,1,keep,,1200,1200,1357.2,0.0,57.4,False
+uploads/products/e1cdf8f4b187d597fc7a33b8-lg.webp,own product photo,1,keep,,928,1200,697.2,0.53,84.6,False
+uploads/products/ebd039e8687ac8a624c2cd71-lg.webp,own product photo,1,replace,soft / blurry; aspect 0.67; flat contrast,800,1200,8.9,0.14,15.9,False
+uploads/products/b0f8da567ff05da32c6505ce-lg.webp,own product photo,1,refine,aspect 1.79,1200,672,466.1,0.6,98.3,False
+uploads/products/5cac8046d186279d535702c7-lg.webp,own product photo,1,keep,,1200,995,772.1,0.01,39.4,False
+uploads/products/2b7ca7e51d487cee451926ae-lg.webp,own product photo,1,refine,aspect 1.50,1200,800,887.5,1.0,88.1,False
+uploads/products/333dcec03356774425fcf946-lg.webp,own product photo,1,refine,aspect 0.50,603,1200,341.0,0.0,59.7,False
+uploads/products/ffe917da39331817ffe555d1-lg.webp,own product photo,1,refine,aspect 1.50; flat contrast,1200,801,1313.5,0.0,31.2,False
+uploads/products/ffe3076d35fe3eb129ae7c8e-lg.webp,own product photo,1,refine,aspect 1.50,1200,801,368.4,0.0,80.4,False
+uploads/products/d5942534febbd4e8444a9542-lg.webp,own product photo,1,refine,aspect 1.50,1200,800,99.4,0.0,51.2,False
+uploads/products/2ea8db3ae4e8dcf7b45bbb5f-lg.webp,own product photo,1,refine,aspect 1.74,1200,691,413.4,1.0,62.2,False
+uploads/products/956df53fb27e146d097c40e8-lg.webp,own product photo,1,keep,,900,1200,352.1,0.0,54.9,False
+uploads/products/319ac3aa319af636b6c1f6b3-lg.webp,own product photo,1,refine,aspect 0.71,853,1200,156.3,0.0,68.1,False
+uploads/products/a4fc4eea221d0ccc8fc6f5b9-lg.webp,own product photo,1,keep,,900,1200,286.2,0.0,63.6,False
+uploads/products/5632a712611530bf4d2cf8df-lg.webp,own product photo,1,keep,,1200,1200,1621.3,0.0,47.6,False
+assets\banners\bg\gaming-setup.webp,banner asset,1,keep,,1280,720,804.2,0.0,41.2,False
+assets\banners\cat\audio.webp,banner asset,1,keep,,800,800,134.2,1.0,76.7,False
+assets\banners\cat\home.webp,banner asset,1,keep,,800,800,2065.7,1.0,60.7,False
+assets\banners\cat\printers.webp,banner asset,1,keep,,800,800,1196.4,1.0,65.3,False
+assets\banners\cat\watch.webp,banner asset,1,keep,,800,800,218.5,1.0,77.6,False
+assets\banners\cut\apple-tv-4k.webp,banner asset,1,keep,,900,499,1214.3,0.03,81.1,True
+assets\banners\cut\canon-eos-2000d.webp,banner asset,1,keep,,900,650,1745.1,0.06,62.3,True
+assets\banners\cut\dualsense-edge.webp,banner asset,1,keep,,870,664,592.7,0.13,89.4,True
+assets\banners\cut\dualsense.webp,banner asset,1,keep,,900,744,666.8,0.04,92.5,True
+assets\banners\cut\iphone-15-pro.webp,banner asset,1,keep,,900,508,1328.6,0.0,63.5,True
+assets\banners\cut\iphone-16.webp,banner asset,1,keep,,600,900,491.2,0.0,82.5,True
+assets\banners\cut\laptop.webp,banner asset,1,keep,,799,555,1431.7,0.0,76.3,True
+assets\banners\cut\mx-master-3s.webp,banner asset,1,keep,,900,614,1036.3,0.01,46.2,True
+assets\banners\cut\router.webp,banner asset,1,keep,,800,581,1628.5,0.03,50.4,True
+assets\banners\cut\storage.webp,banner asset,1,keep,,800,641,348.1,0.9,90.7,True
+assets\banners\cut\switch-2.webp,banner asset,1,keep,,900,453,680.2,0.08,35.8,True
+assets\banners\cut\tv.webp,banner asset,1,keep,,800,606,3345.1,0.38,60.7,True
+tp-link-tapo-h100-smart-hub-with-t110-contact-sensor,product without photo,0,missing,TP-Link Tapo H100 Smart Hub with T110 Contact Sensor,0,0,0,0,0,False
+sonoff-basicr2-wi-fi-smart-switch,product without photo,0,missing,Sonoff BASICR2 Wi-Fi Smart Switch,0,0,0,0,0,False
+aqara-motion-sensor-p1,product without photo,0,missing,Aqara Motion Sensor P1,0,0,0,0,0,False
+xiaomi-mi-temperature-and-humidity-monitor-2,product without photo,0,missing,Xiaomi Mi Temperature and Humidity Monitor 2,0,0,0,0,0,False
+aqara-door-and-window-sensor,product without photo,0,missing,Aqara Door and Window Sensor,0,0,0,0,0,False

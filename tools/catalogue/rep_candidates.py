@@ -14,6 +14,10 @@ OK = re.compile(r'^(cc0|public domain|pd|cc by(-sa)? ?\d|cc-by(-sa)?-\d)', re.I)
 BAD = re.compile(r'(logo|diagram|screenshot|chart|map|box art|teardown|disassembl|inside|internals|circuit|pcb|x-ray|museum|exhibit|ad\b|advert|poster|svg)', re.I)
 
 TOPICS = {
+    'dash-cams': ['dashcam car camera', 'dashboard camera windshield'],
+    'car-chargers-mounts': ['smartphone holder in car', 'car charger USB', 'phone mount dashboard'],
+    'car-audio': ['car stereo head unit', 'car audio radio receiver', 'FM transmitter car'],
+    'jump-starters-inflators': ['jump starter', 'tire inflator', 'portable air compressor tyre'],
     'laptops': ['laptop computer on desk', 'notebook computer open'],
     'business-laptops': ['ThinkPad laptop', 'HP EliteBook'],
     'macbooks': ['MacBook Air', 'MacBook Pro'],

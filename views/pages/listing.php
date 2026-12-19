@@ -4,7 +4,7 @@ $items = $result['items'];
 $facets = $result['facets'];
 $f = $filters;
 $query = array_filter(['q' => $f['q'] ?: null, 'sort' => $f['sort'] !== 'popular' ? $f['sort'] : null, 'brand' => $f['brand'] ?: null, 'f' => $f['f'] ?: null,
-    'min' => $f['min'], 'max' => $f['max'], 'in_stock' => $f['in_stock']], fn ($v) => $v !== null);
+    'min' => $f['min'], 'max' => $f['max'], 'in_stock' => $f['in_stock'], 'on_offer' => $f['on_offer'] ?? null], fn ($v) => $v !== null);
 $without = function (string $key, ?string $sub = null, ?string $val = null) use ($query): string {
     $q = $query;
     if ($sub !== null) {
@@ -25,8 +25,21 @@ foreach ($f['f'] as $k => $vals) foreach ($vals as $v) $active[] = [$k . ': ' . 
 if ($f['min'] !== null) $active[] = ['From ' . format_kes($f['min']), $without('min')];
 if ($f['max'] !== null) $active[] = ['Up to ' . format_kes($f['max']), $without('max')];
 if ($f['in_stock']) $active[] = ['In stock only', $without('in_stock')];
-$sorts = ['popular' => 'Popularity', 'newest' => 'Newest arrivals', 'name' => 'Name (A–Z)'] + ($hasPrices ? ['price_asc' => 'Price: low to high', 'price_desc' => 'Price: high to low'] : []);
+if (!empty($f['on_offer'])) $active[] = ['On offer', $without('on_offer')];
+$sorts = ['popular' => 'Recommended', 'newest' => 'Newest arrivals', 'name' => 'Name (A–Z)'] + ($hasPrices ? ['price_asc' => 'Price: low to high', 'price_desc' => 'Price: high to low'] : []) + (($result['offers'] ?? 0) > 0 || $f['sort'] === 'discount' ? ['discount' => 'Biggest discount'] : []);
 $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['slug'];
+// v6 advertising placements: a department campaign above the results, a sticky skyscraper under the
+// filters and one advert tile inside the grid. All link to real departments/products.
+$deptKey = $dept['slug'] ?? null;
+$catKey = $category['slug'] ?? null;
+$cmpMap = ['streaming-devices' => 'glass-tv-stream', 'controllers-console-accessories' => 'angle-gaming', 'consoles' => 'cinematic-gaming',
+    'car-electronics' => 'road-car', 'phones-tablets' => 'trails-phones', 'monitors-displays' => 'wall-tv', 'audio-entertainment' => 'wave-audio',
+    'smart-home' => 'room-smart', 'accessories-peripherals' => 'float-desk', 'computing' => 'cover-laptops', 'gaming' => 'bigtype-play'];
+$cleanFirst = $category && $f['q'] === '' && $result['page'] === 1 && !$active;
+$campaignKey = $cleanFirst ? ($cmpMap[$catKey] ?? $cmpMap[$deptKey] ?? null) : null;
+$railAd = $deptKey ? \App\Repositories\Banners::categoryAd($deptKey) : (\App\Repositories\Banners::categoryAds(null, 1)[0] ?? null);
+$insertAd = \App\Repositories\Banners::categoryAds($deptKey, 1)[0] ?? null;
+$cardStyle = $deptKey === 'gaming' ? 'tech' : 'std';
 ?>
 <div class="wrap">
   <?= \App\Core\View::partial('partials/breadcrumbs', ['breadcrumbs' => $breadcrumbs]) ?>
@@ -53,6 +66,8 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
       </ul>
     </section>
   <?php endif; ?>
+
+  <?php if ($campaignKey): ?><?= \App\Core\View::partial('partials/campaign', ['c' => \App\Repositories\Campaigns::get($campaignKey)]) ?><?php endif; ?>
 
   <?php if (!empty($topPicks)): ?>
     <?= \App\Core\View::partial('partials/rail', ['title' => 'Top picks | ' . $title, 'sub' => 'Popular choices in this category', 'items' => $topPicks, 'link' => null, 'theme' => 'deal', 'wish' => $wish]) ?>
@@ -119,14 +134,24 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
         <?php endif; ?>
 
         <fieldset class="fbox">
-          <legend>Availability</legend>
+          <legend>Availability &amp; offers</legend>
           <label class="check"><input type="checkbox" name="in_stock" value="1"<?= $f['in_stock'] ? ' checked' : '' ?>> In stock at the shop</label>
+          <?php if (($result['offers'] ?? 0) > 0 || !empty($f['on_offer'])): ?><label class="check"><input type="checkbox" name="on_offer" value="1"<?= !empty($f['on_offer']) ? ' checked' : '' ?>> On offer (price drop)</label><?php endif; ?>
         </fieldset>
         <div class="filters-foot">
           <button class="btn btn-primary btn-block" type="submit">Apply filters</button>
           <?php if ($active): ?><a class="btn btn-ghost btn-block" href="<?= e($path . ($f['q'] !== '' ? '?q=' . rawurlencode($f['q']) : '')) ?>">Clear all</a><?php endif; ?>
         </div>
       </form>
+      <?php if ($railAd): $ra = $railAd['art'][0] ?? null; ?>
+        <a class="ad-rail fx-corners tone-<?= e($railAd['tone']) ?>" href="<?= e($railAd['url']) ?>">
+          <span class="ar-v" aria-hidden="true">AutoCom</span>
+          <span class="ar-k"><?= e($railAd['text']) ?></span>
+          <strong><?= e($railAd['title']) ?></strong>
+          <?php if ($ra): ?><img src="/assets/banners/<?= e($ra[0]) ?>" alt="<?= e($ra[2]) ?>" width="300" height="300" loading="lazy"><?php endif; ?>
+          <span class="ar-cta">Shop now <?= icon('arrow-right', 14) ?></span>
+        </a>
+      <?php endif; ?>
     </aside>
 
     <section class="results" aria-labelledby="res-h">
@@ -148,6 +173,7 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
           <select id="sort" name="sort"><?php foreach ($sorts as $k => $label): ?><option value="<?= e($k) ?>"<?= $f['sort'] === $k ? ' selected' : '' ?>><?= e($label) ?></option><?php endforeach; ?></select>
           <noscript><button class="btn btn-ghost btn-sm" type="submit">Sort</button></noscript>
         </form>
+        <div class="view-toggle" role="group" aria-label="Layout"><button type="button" data-view="grid" aria-pressed="true" aria-label="Grid view"><?= icon('grid', 16) ?></button><button type="button" data-view="list" aria-pressed="false" aria-label="List view"><?= icon('list', 16) ?></button></div>
         <button class="btn btn-ghost btn-sm filters-open" type="button" aria-controls="filters"><?= icon('filter', 16) ?> Filters<?= $active ? ' (' . count($active) . ')' : '' ?></button>
       </header>
 
@@ -165,7 +191,15 @@ $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['
       <?php if ($path === '/deals' && ($season = \App\Repositories\Banners::season())): ?><?= \App\Core\View::partial('partials/ad', ['b' => $season, 'as' => 'season']) ?><?php endif; ?>
       <?php if ($items): ?>
         <div class="grid-p">
-          <?php foreach ($items as $p): ?><?= \App\Core\View::partial('partials/product-card', ['p' => $p, 'wish' => $wish]) ?><?php endforeach; ?>
+          <?php foreach ($items as $i => $p): ?>
+            <?= \App\Core\View::partial('partials/product-card', ['p' => $p, 'wish' => $wish, 'style' => $cardStyle]) ?>
+            <?php if ($i === 7 && count($items) > 11 && $insertAd): $ia = $insertAd['art'][0] ?? null; ?>
+              <a class="grid-insert tone-<?= e($insertAd['tone']) ?> fx-sweep" href="<?= e($insertAd['url']) ?>">
+                <span><strong><?= e($insertAd['title']) ?></strong><small><?= e($insertAd['text']) ?></small><span class="gi-cta">Explore <?= icon('arrow-right', 14) ?></span></span>
+                <?php if ($ia): ?><img src="/assets/banners/<?= e($ia[0]) ?>" alt="<?= e($ia[2]) ?>" width="300" height="300" loading="lazy"><?php endif; ?>
+              </a>
+            <?php endif; ?>
+          <?php endforeach; ?>
         </div>
         <?= \App\Core\View::partial('partials/pagination', ['page' => $result['page'], 'pages' => $result['pages'], 'base' => $path, 'query' => $query]) ?>
       <?php else: ?>

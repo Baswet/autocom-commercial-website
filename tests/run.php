@@ -141,6 +141,11 @@ try {
         $adOk = $adOk && str_contains($c->get('/product/' . $x['slug'])['body'], $x['price']);
     }
     t('Product advert prices match the product page', $adOk);
+    t('All ' . ($bc['campaigns'] ?? 0) . ' campaign compositions resolve with real products and existing images' . (!empty($bc['campaignBad']) ? ': ' . implode(', ', $bc['campaignBad']) : ''), ($bc['campaigns'] ?? 0) >= 12 && isset($bc['campaignBad']) && !$bc['campaignBad']);
+    t('Car Electronics: 14 products, all priced and photographed', ($bc['car'] ?? []) === ['n' => 14, 'unpriced' => 0, 'nophoto' => 0]);
+    $d0 = $bc['deal'][0] ?? null;
+    t('Discount maths: 900 vs 1,000 is -10% saving KSh 100', $d0 && $d0['off'] === 10 && (int) $d0['save'] === 100);
+    t('No discount when the price is not below the previous price, or without AutoCom\'s own price', array_key_exists(1, $bc['deal'] ?? []) && $bc['deal'][1] === null && $bc['deal'][2] === null);
     t('Seasonal banners follow their dates', ($bc['season'] ?? []) === ['s-christmas', 's-valentine', 's-blackfriday', 's-newyear', 's-month-end', 's-weekend', null]);
     t('Category and search pages carry adverts', str_contains($c->get('/category/laptops')['body'], 'class="ad-prod ') && str_contains($c->get('/shop?q=router')['body'], 'class="ad-cat '));
     t('/offers redirects to /deals', $c->get('/offers')['code'] === 301);
@@ -192,7 +197,7 @@ try {
     $hb = $c->get('/')['body'];
     t('Announcement bar rotates several real messages', substr_count($hb, 'class="annc-list"') === 1 && substr_count(substr($hb, strpos($hb, 'annc-list'), 3000), '<li') >= 4);
     t('Header has saved-items shortcut and shopping shortcuts', str_contains($hb, 'href="/account/wishlist"') && str_contains($hb, 'aria-label="Shopping shortcuts"'));
-    t('Homepage has varied sections (spotlight, split, gaming zone, value grid, editorial)', str_contains($hb, 'class="spot ') && str_contains($hb, 'class="split"') && str_contains($hb, 'class="gz ') && str_contains($hb, 'class="value"') && str_contains($hb, 'class="edit"'));
+    t('Homepage has varied sections (spotlight, split, gaming zone, value grid, editorial)', str_contains($hb, 'class="spot ') && str_contains($hb, 'cb-split') && str_contains($hb, 'class="gz ') && str_contains($hb, 'class="value"') && str_contains($hb, 'class="edit"'));
     t('Footer: customer service, shopping, discover columns + payment', str_contains($hb, 'Customer service') && str_contains($hb, 'Shopping information') && str_contains($hb, 'Discover AutoCom') && str_contains($hb, 'Online payment: not available yet'));
     t('Help centre has returns and FAQ sections', str_contains($sp = $c->get('/support')['body'], 'id="returns"') && str_contains($sp, 'id="faq"'));
     $pb = $c->get('/product/hp-elitebook-folio-laptop')['body'];
@@ -220,6 +225,27 @@ try {
 
     $cats = $c->get('/categories')['body'] . $c->get('/category/computing')['body'] . $hb;
     t('No item-count labels beside category or brand names', !preg_match('#</a>\s*<small>\d+</small>|<small>\d+ items</small>|See all \d+ products|\(\d+\)</label>#', $cats));
+
+    section('Design language v6 & marketplace');
+    $hb6 = $c->get('/')['body'];
+    t('Homepage uses several campaign templates', count(array_filter(['cb-trails', 'cb-split', 'cb-cover', 'cb-wall', 'cb-wave', 'cb-road', 'cb-room', 'cb-float'], fn ($k) => str_contains($hb6, $k))) >= 7);
+    t('Homepage card families: float, minimal, editorial', str_contains($hb6, 'cs-float') && str_contains($hb6, 'cs-minimal') && str_contains($hb6, 'cs-editorial'));
+    t('Homepage has explore tabs and a car electronics rail', str_contains($hb6, 'data-tabs') && str_contains($hb6, 'Car Electronics'));
+    $flashOk = true;
+    if (preg_match('#<section class="flash".*?</section>#s', $hb6, $fm)) {
+        $flashOk = substr_count($fm[0], 'class="card-p ') === substr_count($fm[0], ' has-deal"') && str_contains($fm[0], 'data-ends=');
+    }
+    t('Flash Sale lists only genuine price drops, with a timer from the promotion end date', $flashOk);
+    $gm = $c->get('/gaming')['body'];
+    t('Gaming page: cinematic, angular and big-type campaigns + tech cards', str_contains($gm, 'cb-cinematic') && str_contains($gm, 'cb-angle') && str_contains($gm, 'cb-bigtype') && str_contains($gm, 'cs-tech'));
+    $lp = $c->get('/category/laptops')['body'];
+    t('Category page: skyscraper advert, grid insert and view toggle', str_contains($lp, 'class="ad-rail') && str_contains($lp, 'class="grid-insert') && str_contains($lp, 'data-view="list"'));
+    t('Car Electronics category page with its road campaign', str_contains($ce = $c->get('/category/car-electronics')['body'], 'cb-road') && str_contains($ce, 'Dash Cams'));
+    t('On-offer filter and discount sort accepted', $c->get('/shop?on_offer=1&sort=discount')['code'] === 200);
+    $dd = proc_open(array_merge($phpCmd, ['bin/seed-demo-deals.php']), [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $ddp, $root, ['APP_ENV' => 'production'] + $envArr);
+    $ddOut = stream_get_contents($ddp[2]);
+    $ddCode = proc_close($dd);
+    t('Demo-deals seeder refuses to run in production', $ddCode !== 0 && str_contains($ddOut, 'Refusing'));
 
     section('Security headers');
     $h = $c->get('/')['headers'];
@@ -442,6 +468,7 @@ try {
     t('Production: LocalBusiness JSON-LD from verified data only', str_contains($ph, '"@type":"ComputerStore"') && !str_contains($ph, 'autocomcomputer@gmail.com'));
     $ppb = $pc->get('/product/hp-elitebook-folio-laptop')['body'];
     t('Production: no sample reviews on product pages', str_contains($ppb, 'no reviews yet') && !str_contains($ppb, 'rev-demo') && !str_contains($ppb, 'Sample review'));
+    t('Production: no demo deal labels', !str_contains($ph . $pc->get('/deals')['body'], 'Demo deal'));
     t('Production: robots.txt blocks until SITE_INDEXABLE=1', str_contains($pc->get('/robots.txt')['body'], 'Disallow: /'));
     $err = $pc->get('/product/' . str_repeat('a', 300));
     t('Production: errors show no stack traces', !str_contains($err['body'], '.php:') && !str_contains($err['body'], 'Stack'));

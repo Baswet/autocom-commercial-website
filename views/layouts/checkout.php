@@ -13,6 +13,7 @@ $title = $meta['title'] ?? brand_name();
 <link rel="icon" href="<?= e(asset('img/favicon.svg')) ?>" type="image/svg+xml">
 <link rel="stylesheet" href="<?= e(asset('css/store.css')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/experience.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset('css/v6.css')) ?>">
 <script src="<?= e(asset('js/store.js')) ?>" defer></script>
 </head>
 <body class="is-slim">

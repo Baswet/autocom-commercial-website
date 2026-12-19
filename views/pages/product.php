@@ -1,7 +1,7 @@
 <?php
 $wish = \App\Core\Customer::wishlistIds();
-$off = (!empty($p['previous_price']) && $p['price'] !== null && (float) $p['previous_price'] > (float) $p['price'])
-    ? (int) round(100 - ((float) $p['price'] / (float) $p['previous_price']) * 100) : 0;
+$deal = deal_info($p);
+$off = $deal['off'] ?? 0;
 $canBuy = $p['availability'] !== 'out_of_stock';
 $isCatalogue = ($p['listing_type'] ?? 'stock') === 'catalogue';
 $wa = whatsapp_link('Hello AutoCom, I am interested in: ' . $p['name'] . ' (' . base_url('/product/' . $p['slug']) . ')');
@@ -38,7 +38,7 @@ $showDemoReviews = !is_prod();
   <div class="pdp3">
     <!-- Column 1: gallery -->
     <section class="pdp3-gallery gallery" data-gallery aria-label="Product photos">
-      <div class="gallery-stage" data-zoom>
+      <div class="gallery-stage fx-corners" data-zoom>
         <?php if ($images): ?>
           <img src="/<?= e($images[0]['path_large']) ?>" alt="<?= e($images[0]['alt_text'] ?: $p['name']) ?>" width="<?= (int) $images[0]['width'] ?>" height="<?= (int) $images[0]['height'] ?>" fetchpriority="high" data-stage>
         <?php elseif (!empty($p['rep_image'])): ?>
@@ -97,8 +97,15 @@ $showDemoReviews = !is_prod();
       <div class="buy-card">
         <div class="pdp-price">
           <strong><?= $sp !== null ? e(format_kes($sp)) : '' ?></strong>
-          <?php if ($off > 0): ?><span class="was"><s><?= e(format_kes($p['previous_price'])) ?></s> <span class="badge-off badge-inline">-<?= $off ?>%</span></span><?php endif; ?>
+          <?php if ($deal): ?><span class="was"><s><?= e(format_kes($deal['was'])) ?></s> <span class="badge-off badge-inline">-<?= $off ?>%</span></span><?php endif; ?>
         </div>
+        <?php if ($deal): ?>
+          <div class="pdp-deal">
+            <p class="pdp-deal-save"><?= icon('bolt', 16) ?> You save <?= e(format_kes($deal['save'])) ?><?php if ($deal['demo']): ?> <span class="tag tag-demo">Demo deal</span><?php endif; ?></p>
+            <?php if ($deal['title']): ?><p class="pdp-deal-title"><?= e($deal['title']) ?><?= $deal['ends'] ? ' · ends ' . e(date('j M, H:i', strtotime($deal['ends']))) : '' ?></p><?php endif; ?>
+            <?php if ($deal['ends']): ?><p class="countdown" data-ends="<?= e(date('c', strtotime($deal['ends']))) ?>"><?= icon('clock', 14) ?> <b>--</b></p><?php endif; ?>
+          </div>
+        <?php endif; ?>
         <p class="pdp-stock <?= $canBuy ? 'st-ok' : 'st-out_of_stock' ?>"><?= icon($canBuy ? 'check' : 'alert', 16) ?> <?= e($stockText) ?></p>
         <?php if ($canBuy): ?>
           <form class="pdp-buy" method="post" action="/cart/add" data-add>

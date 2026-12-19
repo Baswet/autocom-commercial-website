@@ -19,7 +19,7 @@ $rid = 'rail-' . substr(md5($title), 0, 6);
   <div class="rail-body">
     <button class="rail-btn rail-prev" type="button" aria-label="Scroll left" hidden><?= icon('chevron-left', 22) ?></button>
     <div class="rail-track" tabindex="0" aria-label="<?= e($title) ?> products">
-      <?php foreach ($items as $p): ?><?= \App\Core\View::partial('partials/product-card', ['p' => $p, 'wish' => $wish]) ?><?php endforeach; ?>
+      <?php foreach ($items as $p): ?><?= \App\Core\View::partial('partials/product-card', ['p' => $p, 'wish' => $wish, 'style' => $card ?? null]) ?><?php endforeach; ?>
     </div>
     <button class="rail-btn rail-next" type="button" aria-label="Scroll right" hidden><?= icon('chevron-right', 22) ?></button>
   </div>

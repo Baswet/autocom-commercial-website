@@ -227,3 +227,27 @@ function price_is_indicative(array $p): bool
 {
     return ($p['price'] ?? null) === null && ($p['market_price'] ?? null) !== null;
 }
+
+/**
+ * Deal details for a product row, or null when there is no genuine price drop.
+ * A drop needs AutoCom's own price (set by staff) below the previous price recorded on an
+ * approved, running promotion. Nothing is inferred from market prices.
+ * @return ?array{now:float,was:float,off:int,save:float,title:string,ends:?string,desc:string,demo:bool}
+ */
+function deal_info(array $p): ?array
+{
+    $was = isset($p['previous_price']) ? (float) $p['previous_price'] : 0.0;
+    $now = isset($p['price']) && $p['price'] !== null ? (float) $p['price'] : 0.0;
+    if ($was <= 0 || $now <= 0 || $now >= $was) {
+        return null;
+    }
+    [$title, $ends, $desc] = array_pad(explode('|', (string) ($p['promo'] ?? ''), 3), 3, '');
+    if (is_prod() && str_starts_with($title, '[Demo]')) {
+        return null; // demo promotions never show on the live site
+    }
+    return [
+        'now' => $now, 'was' => $was, 'off' => (int) round(100 - $now / $was * 100), 'save' => $was - $now,
+        'title' => preg_replace('/^\[Demo\]\s*/', '', $title), 'ends' => $ends !== '' ? $ends : null, 'desc' => $desc,
+        'demo' => str_starts_with($title, '[Demo]'),
+    ];
+}

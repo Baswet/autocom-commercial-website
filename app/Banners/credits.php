@@ -13,6 +13,8 @@ return [
     ['cut/router.webp', 'Evan-Amos', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Netgear-Nighthawk-AC1900-WiFi-Router.jpg', 'Wikimedia Commons'],
     ['cut/storage.webp', 'Hayden Schiff', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Seagate_SRD0NF1_portable_hard_drive_HS1.jpg', 'Wikimedia Commons'],
     ['cut/tv.webp', 'LG전자', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:LG_smart_TV.jpg', 'Wikimedia Commons'],
+    ['cut/switch-oled.webp', 'PantheraLeo1359531', 'CC BY 4.0', 'https://commons.wikimedia.org/w/index.php?curid=131606693', 'Wikimedia Commons'],
+    ['cut/ugreen-car-charger.webp', 'Qurren', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Ugreen_car_charger_USB-C_USB-A_30W_25845.jpg', 'Wikimedia Commons'],
     ['cat/audio.webp', 'MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:JBL_LIVE_650_BTNC_(Over-Ear_Noise_Cancelling_Headphone)._(51127342181).jpg', 'Wikimedia Commons'],
     ['cat/home.webp', 'Robert Wetzlmayr', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Sonos_PLAY_1_wireless_speaker.jpg', 'Wikimedia Commons'],
     ['cat/printers.webp', 'Dinkun Chen', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Canon_imageRUNNER_ADVANCE_DX_C5860_Color_Laser_Multifunction_Printer_%26_Canon_imageRUNNER_ADVANCE_DX_C7770_Color_Laser_Multifunction_Printer.jpg', 'Wikimedia Commons'],

@@ -27,13 +27,18 @@ final class Products
                 (SELECT pp.previous_price FROM promotion_products pp JOIN promotions pr ON pr.id = pp.promotion_id
                    WHERE pp.product_id = p.id AND pr.is_approved = 1
                    AND (pr.starts_at IS NULL OR pr.starts_at <= :now1) AND (pr.ends_at IS NULL OR pr.ends_at >= :now2)
-                   ORDER BY pr.id DESC LIMIT 1) AS previous_price
+                   ORDER BY pr.id DESC LIMIT 1) AS previous_price,
+                (SELECT pr.title || '|' || COALESCE(pr.ends_at, '') || '|' || COALESCE(pr.description, '') FROM promotion_products pp JOIN promotions pr ON pr.id = pp.promotion_id
+                   WHERE pp.product_id = p.id AND pr.is_approved = 1
+                   AND (pr.starts_at IS NULL OR pr.starts_at <= :now5) AND (pr.ends_at IS NULL OR pr.ends_at >= :now6)
+                   ORDER BY pr.id DESC LIMIT 1) AS promo,
+                (SELECT path_small FROM product_images i WHERE i.product_id = p.id ORDER BY sort_order, id LIMIT 1 OFFSET 1) AS thumb2
                 FROM products p LEFT JOIN categories c ON c.id = p.category_id";
     }
 
     private static function nowParams(): array
     {
-        return [':now1' => now(), ':now2' => now()];
+        return [':now1' => now(), ':now2' => now(), ':now5' => now(), ':now6' => now()];
     }
 
     /** Base SQL filter (search text, categories, flags) → [where, params]. */
@@ -101,9 +106,14 @@ final class Products
     {
         [$w, $params] = self::baseWhere($f);
         $rows = DB::all("SELECT p.id, p.name, p.brand, p.specs, p.price, p.market_price, p.availability, p.created_at, p.is_featured, p.category_id,
-            (SELECT COUNT(*) FROM product_images i WHERE i.product_id = p.id) AS nimg FROM products p WHERE $w", $params);
+            (SELECT COUNT(*) FROM product_images i WHERE i.product_id = p.id) AS nimg,
+            (SELECT pp.previous_price FROM promotion_products pp JOIN promotions pr ON pr.id = pp.promotion_id
+               WHERE pp.product_id = p.id AND pr.is_approved = 1 AND (pr.starts_at IS NULL OR pr.starts_at <= :lnow1) AND (pr.ends_at IS NULL OR pr.ends_at >= :lnow2)
+               ORDER BY pr.id DESC LIMIT 1) AS previous_price
+            FROM products p WHERE $w", $params + [':lnow1' => now(), ':lnow2' => now()]);
         foreach ($rows as &$row) {
             $row['eff'] = shown_price($row);
+            $row['off'] = deal_info($row)['off'] ?? 0;
         }
         unset($row);
 
@@ -132,6 +142,9 @@ final class Products
                 return false;
             }
             if (!empty($f['in_stock']) && !in_array($r['availability'], ['in_stock', 'limited'], true)) {
+                return false;
+            }
+            if (!empty($f['on_offer']) && $r['off'] <= 0) {
                 return false;
             }
             return true;
@@ -169,6 +182,7 @@ final class Products
                 'price_asc' => [$a['eff'] === null, (float) $a['eff']] <=> [$b['eff'] === null, (float) $b['eff']],
                 'price_desc' => [$a['eff'] === null, -(float) $a['eff']] <=> [$b['eff'] === null, -(float) $b['eff']],
                 'newest' => [$b['created_at'], $b['id']] <=> [$a['created_at'], $a['id']],
+                'discount' => [$b['off'], $b['id']] <=> [$a['off'], $a['id']],
                 default => [(int) ($b['eff'] !== null), (int) ($b['nimg'] > 0), (int) $b['is_featured'], $b['created_at'], $b['id']] <=> [(int) ($a['eff'] !== null), (int) ($a['nimg'] > 0), (int) $a['is_featured'], $a['created_at'], $a['id']],
             };
         });
@@ -180,6 +194,7 @@ final class Products
         $prices = array_filter(array_column($rows, 'eff'), fn ($p) => $p !== null);
         return [
             'items' => $items, 'total' => $total, 'page' => $page, 'pages' => $pages,
+            'offers' => count(array_filter($rows, fn ($r) => $r['off'] > 0)),
             'facets' => ['brands' => $facetBrands, 'specs' => $facetSpecs, 'price_min' => $prices ? (float) min($prices) : null, 'price_max' => $prices ? (float) max($prices) : null],
         ];
     }
@@ -311,6 +326,13 @@ final class Products
         $rails['accessories'] = $accIds ? $take(self::rail(['categories' => $accIds, 'exclude_ids' => $seen, 'priced' => true], 24), 12) : [];
         $rails['more'] = $take(self::alsoFrom($product, 30), 12);
         return $rails;
+    }
+
+    /** Visible products attached to one promotion, own-photo first. */
+    public static function inPromotion(int $promotionId, int $limit = 12): array
+    {
+        return DB::all(self::selectSql() . ' WHERE ' . self::visibleWhere() . ' AND p.id IN (SELECT product_id FROM promotion_products WHERE promotion_id = :pid)
+            ORDER BY (SELECT COUNT(*) FROM product_images i WHERE i.product_id = p.id) DESC, p.id LIMIT ' . (int) $limit, [':pid' => $promotionId] + self::nowParams());
     }
 
     /** Large photo for feature panels: own photo first, else the larger similar-model photo. */

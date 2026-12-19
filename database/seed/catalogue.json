@@ -564,6 +564,40 @@
      "description": "HDMI cables, USB-C hubs and adapters."
     }
    ]
+  },
+  {
+   "slug": "car-electronics",
+   "name": "Car Electronics",
+   "icon": "car",
+   "description": "Dash cams, car chargers and mounts, car stereos, jump starters and tyre inflators.",
+   "filters": [
+    "Resolution",
+    "Connectivity",
+    "Power",
+    "Type"
+   ],
+   "children": [
+    {
+     "slug": "dash-cams",
+     "name": "Dash Cams",
+     "description": "Front and dual dash cameras for recording the road."
+    },
+    {
+     "slug": "car-chargers-mounts",
+     "name": "Car Chargers & Mounts",
+     "description": "Fast car chargers, phone holders and wireless charging mounts."
+    },
+    {
+     "slug": "car-audio",
+     "name": "Car Stereos",
+     "description": "Car stereo receivers with Bluetooth and USB."
+    },
+    {
+     "slug": "jump-starters-inflators",
+     "name": "Jump Starters & Inflators",
+     "description": "Portable jump starters and tyre inflators for the road."
+    }
+   ]
   }
  ],
  "products": [
@@ -8210,6 +8244,202 @@
    "new": 0,
    "image": null,
    "description": "Connect a DisplayPort computer to an HDMI screen.\n\nAt a glance — resolution: up to 4K 30Hz; length: 1.5m.\n\nConnects laptops to screens, networks, projectors and accessories.\n\nWhen you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online."
+  },
+  {
+   "slug": "ugreen-30w-usb-c-usb-a-car-charger",
+   "name": "UGREEN 30W USB-C + USB-A Car Charger",
+   "brand": "UGREEN",
+   "model": "25845",
+   "category": "car-chargers-mounts",
+   "short": "Compact dual-port car charger with 30W USB-C fast charging.",
+   "specs": "Power: 30W total\nPorts: 1 × USB-C (PD), 1 × USB-A\nType: Car charger\nInput: 12–24V car socket",
+   "keywords": "car charger usb c fast charging ugreen",
+   "featured": 0,
+   "new": 1,
+   "image": null,
+   "description": "Compact dual-port car charger with 30W USB-C fast charging.\n\nAt a glance — power: 30W total; ports: 1 × USB-C (PD), 1 × USB-A; type: Car charger; input: 12–24V car socket.\n\nWhen you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online."
+  },
+  {
+   "slug": "anker-powerdrive-speed-plus-2-car-charger",
+   "name": "Anker PowerDrive Speed+ 2 Car Charger",
+   "brand": "Anker",
+   "model": "PowerDrive Speed+ 2",
+   "category": "car-chargers-mounts",
+   "short": "Two-port Anker car charger for phones and tablets.",
+   "specs": "Power: 39W total\nPorts: 1 × USB-C, 1 × USB-A\nType: Car charger",
+   "keywords": "anker car charger usb",
+   "featured": 0,
+   "new": 1,
+   "image": null,
+   "description": "Two-port Anker car charger for phones and tablets.\n\nAt a glance — power: 39W total; ports: 1 × USB-C, 1 × USB-A; type: Car charger.\n\nWhen you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online."
+  },
+  {
+   "slug": "baseus-metal-age-2-gravity-car-mount",
+   "name": "Baseus Metal Age 2 Gravity Car Mount",
+   "brand": "Baseus",
+   "model": "Metal Age 2",
+   "category": "car-chargers-mounts",
+   "short": "Air-vent phone holder that grips automatically by gravity.",
+   "specs": "Type: Phone holder (air vent)\nCompatibility: Phones 4.7–6.7 inch\nMaterial: Aluminium alloy",
+   "keywords": "phone holder car mount baseus",
+   "featured": 0,
+   "new": 1,
+   "image": null,
+   "description": "Air-vent phone holder that grips automatically by gravity.\n\nAt a glance — type: Phone holder (air vent); compatibility: Phones 4.7–6.7 inch; material: Aluminium alloy.\n\nWhen you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online."
+  },
+  {
+   "slug": "baseus-big-energy-wireless-car-charger-mount",
+   "name": "Baseus Big Energy Wireless Car Charger Mount",
+   "brand": "Baseus",
+   "model": "Big Energy",
+   "category": "car-chargers-mounts",
+   "short": "Wireless charging phone mount with a built-in car charger.",
+   "specs": "Power: 15W wireless\nType: Wireless charging mount\nConnectivity: Qi wireless\nMounting: Air vent or dashboard",
+   "keywords": "wireless car charger mount qi",
+   "featured": 0,
+   "new": 1,
+   "image": null,
+   "description": "Wireless charging phone mount with a built-in car charger.\n\nAt a glance — power: 15W wireless; type: Wireless charging mount; connectivity: Qi wireless; mounting: Air vent or dashboard.\n\nWhen you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online."
+  },
+  {
+   "slug": "70mai-dash-cam-a500s",
+   "name": "70mai Dash Cam A500S",
+   "brand": "70mai",
+   "model": "A500S",
+   "category": "dash-cams",
+   "short": "2.7K dash cam with built-in GPS and driver assistance alerts.",
+   "specs": "Resolution: 2.7K (2592 × 1944)\nDisplay: 2-inch IPS\nConnectivity: Wi-Fi, GPS\nStorage: microSD up to 128GB",
+   "keywords": "dash cam dashcam 70mai car camera",
+   "featured": 1,
+   "new": 1,
+   "image": null,
+   "description": "2.7K dash cam with built-in GPS and driver assistance alerts.\n\nAt a glance — resolution: 2.7K (2592 × 1944); display: 2-inch IPS; connectivity: Wi-Fi, GPS; storage: microSD up to 128GB.\n\nWhen you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online."
+  },
+  {
+   "slug": "70mai-dash-cam-4k-a810",
+   "name": "70mai Dash Cam 4K A810",
+   "brand": "70mai",
+   "model": "A810",
+   "category": "dash-cams",
+   "short": "4K HDR dash cam with Sony STARVIS 2 sensor and night vision.",
+   "specs": "Resolution: 4K (3840 × 2160)\nSensor: Sony STARVIS 2 IMX678\nConnectivity: Wi-Fi, GPS\nDisplay: 3.2-inch IPS",
+   "keywords": "4k dash cam 70mai night vision",
+   "featured": 0,
+   "new": 1,
+   "image": null,
+   "description": "4K HDR dash cam with Sony STARVIS 2 sensor and night vision.\n\nAt a glance — resolution: 4K (3840 × 2160); sensor: Sony STARVIS 2 IMX678; connectivity: Wi-Fi, GPS; display: 3.2-inch IPS.\n\nWhen you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online."
+  },
+  {
+   "slug": "xiaomi-mi-dash-cam-2",
+   "name": "Xiaomi Mi Dash Cam 2",
+   "brand": "Xiaomi",
+   "model": "Mi Dash Cam 2",
+   "category": "dash-cams",
+   "short": "2K dash cam with a 3-inch screen and voice control.",
+   "specs": "Resolution: 2K (2560 × 1440)\nDisplay: 3-inch\nConnectivity: Wi-Fi\nField of view: 140°",
+   "keywords": "xiaomi dash cam car recorder",
+   "featured": 0,
+   "new": 1,
+   "image": null,
+   "description": "2K dash cam with a 3-inch screen and voice control.\n\nAt a glance — resolution: 2K (2560 × 1440); display: 3-inch; connectivity: Wi-Fi; field of view: 140°.\n\nWhen you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online."
+  },
+  {
+   "slug": "garmin-dash-cam-mini-2",
+   "name": "Garmin Dash Cam Mini 2",
+   "brand": "Garmin",
+   "model": "Dash Cam Mini 2",
+   "category": "dash-cams",
+   "short": "Tiny 1080p dash cam with voice control that hides behind the mirror.",
+   "specs": "Resolution: 1080p\nField of view: 140°\nConnectivity: Wi-Fi, Bluetooth\nType: Mini dash cam",
+   "keywords": "garmin dash cam mini",
+   "featured": 0,
+   "new": 1,
+   "image": null,
+   "description": "Tiny 1080p dash cam with voice control that hides behind the mirror.\n\nAt a glance — resolution: 1080p; field of view: 140°; connectivity: Wi-Fi, Bluetooth; type: Mini dash cam.\n\nWhen you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online."
+  },
+  {
+   "slug": "pioneer-mvh-s325bt-digital-media-receiver",
+   "name": "Pioneer MVH-S325BT Digital Media Receiver",
+   "brand": "Pioneer",
+   "model": "MVH-S325BT",
+   "category": "car-audio",
+   "short": "Single-DIN car stereo with Bluetooth, USB and Spotify control.",
+   "specs": "Type: Single-DIN receiver\nConnectivity: Bluetooth, USB, AUX\nPower: 50W × 4\nRadio: FM/AM",
+   "keywords": "pioneer car stereo radio bluetooth",
+   "featured": 0,
+   "new": 1,
+   "image": null,
+   "description": "Single-DIN car stereo with Bluetooth, USB and Spotify control.\n\nAt a glance — type: Single-DIN receiver; connectivity: Bluetooth, USB, AUX; power: 50W × 4; radio: FM/AM.\n\nWhen you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online."
+  },
+  {
+   "slug": "sony-dsx-a416bt-car-receiver",
+   "name": "Sony DSX-A416BT Car Receiver",
+   "brand": "Sony",
+   "model": "DSX-A416BT",
+   "category": "car-audio",
+   "short": "Mechless car receiver with dual Bluetooth and Extra Bass.",
+   "specs": "Type: Single-DIN receiver\nConnectivity: Bluetooth, USB, NFC\nPower: 55W × 4\nRadio: FM/AM",
+   "keywords": "sony car radio receiver",
+   "featured": 0,
+   "new": 1,
+   "image": null,
+   "description": "Mechless car receiver with dual Bluetooth and Extra Bass.\n\nAt a glance — type: Single-DIN receiver; connectivity: Bluetooth, USB, NFC; power: 55W × 4; radio: FM/AM.\n\nWhen you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online."
+  },
+  {
+   "slug": "noco-boost-plus-gb40-jump-starter",
+   "name": "NOCO Boost Plus GB40 1000A Jump Starter",
+   "brand": "NOCO",
+   "model": "GB40",
+   "category": "jump-starters-inflators",
+   "short": "Compact 1000A lithium jump starter for petrol engines up to 6 litres.",
+   "specs": "Power: 1000A peak\nType: Lithium jump starter\nCompatibility: Petrol up to 6.0L, diesel up to 3.0L\nPorts: USB charging out",
+   "keywords": "noco jump starter battery booster",
+   "featured": 1,
+   "new": 1,
+   "image": null,
+   "description": "Compact 1000A lithium jump starter for petrol engines up to 6 litres.\n\nAt a glance — power: 1000A peak; type: Lithium jump starter; compatibility: Petrol up to 6.0L, diesel up to 3.0L; ports: USB charging out.\n\nWhen you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online."
+  },
+  {
+   "slug": "baseus-super-energy-air-car-jump-starter",
+   "name": "Baseus Super Energy Air Car Jump Starter",
+   "brand": "Baseus",
+   "model": "Super Energy Air",
+   "category": "jump-starters-inflators",
+   "short": "Slim 10,000mAh jump starter that doubles as a power bank.",
+   "specs": "Power: 1000A peak\nCapacity: 10,000mAh\nType: Jump starter / power bank\nPorts: USB-C, USB-A",
+   "keywords": "baseus jump starter power bank",
+   "featured": 0,
+   "new": 1,
+   "image": null,
+   "description": "Slim 10,000mAh jump starter that doubles as a power bank.\n\nAt a glance — power: 1000A peak; capacity: 10,000mAh; type: Jump starter / power bank; ports: USB-C, USB-A.\n\nWhen you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online."
+  },
+  {
+   "slug": "xiaomi-mi-portable-electric-air-compressor-1s",
+   "name": "Xiaomi Mi Portable Electric Air Compressor 1S",
+   "brand": "Xiaomi",
+   "model": "1S",
+   "category": "jump-starters-inflators",
+   "short": "Pocket tyre inflator with a digital pressure gauge and auto stop.",
+   "specs": "Type: Tyre inflator\nPressure: up to 150 psi\nBattery: 2,000mAh rechargeable\nDisplay: Digital pressure gauge",
+   "keywords": "tyre inflator xiaomi air pump",
+   "featured": 0,
+   "new": 1,
+   "image": null,
+   "description": "Pocket tyre inflator with a digital pressure gauge and auto stop.\n\nAt a glance — type: Tyre inflator; pressure: up to 150 psi; battery: 2,000mAh rechargeable; display: Digital pressure gauge.\n\nWhen you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online."
+  },
+  {
+   "slug": "baseus-super-mini-inflator-pump",
+   "name": "Baseus Super Mini Inflator Pump",
+   "brand": "Baseus",
+   "model": "Super Mini",
+   "category": "jump-starters-inflators",
+   "short": "Cordless mini inflator for car, bike and ball tyres.",
+   "specs": "Type: Tyre inflator\nPressure: up to 150 psi\nBattery: 2,400mAh\nNozzles: Car, bike, ball",
+   "keywords": "baseus inflator tyre pump",
+   "featured": 0,
+   "new": 1,
+   "image": null,
+   "description": "Cordless mini inflator for car, bike and ball tyres.\n\nAt a glance — type: Tyre inflator; pressure: up to 150 psi; battery: 2,400mAh; nozzles: Car, bike, ball.\n\nWhen you order, AutoCom calls you to confirm the configuration and colour, then you collect from our Nakuru shop or have it delivered. Nothing is charged online."
   }
  ]
 }

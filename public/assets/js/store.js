@@ -1,6 +1,7 @@
 /* AutoCom storefront behaviour. Progressive enhancement: every feature works without JS. */
 (() => {
   'use strict';
+  document.documentElement.classList.add('js');
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const csrf = () => (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
@@ -315,4 +316,68 @@
     tick();
     setInterval(tick, 1000);
   });
+
+  // Flash-sale timer (only rendered for an approved promotion with an end date)
+  $$('.flash-timer[data-ends]').forEach((el) => {
+    const end = new Date(el.dataset.ends).getTime();
+    const set = (k, v) => { const b = $(`[data-${k}]`, el); if (b) b.textContent = String(v).padStart(2, '0'); };
+    const tick = () => {
+      let s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+      set('d', Math.floor(s / 86400)); s %= 86400;
+      set('h', Math.floor(s / 3600)); s %= 3600;
+      set('m', Math.floor(s / 60)); set('s', s % 60);
+    };
+    tick();
+    setInterval(tick, 1000);
+  });
+
+  // Scroll reveal: sections fade up as they enter (skipped for reduced motion / old browsers)
+  const reveal = $$('[data-reveal]');
+  if (reveal.length) {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      reveal.forEach((el) => el.classList.add('in'));
+    } else {
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      }), { rootMargin: '0px 0px -8% 0px' });
+      reveal.forEach((el) => io.observe(el));
+    }
+  }
+
+  // Tabs (Explore more): click or arrow keys
+  $$('[data-tabs]').forEach((box) => {
+    const tabs = $$('[role="tab"]', box);
+    const show = (t) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+        x.tabIndex = on ? 0 : -1;
+        const p = document.getElementById(x.getAttribute('aria-controls'));
+        if (p) p.hidden = !on;
+      });
+      t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          show(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]);
+        }
+      });
+    });
+  });
+
+  // Listing view toggle (grid / list)
+  $$('[data-view]').forEach((b) => b.addEventListener('click', () => {
+    const grid = $('.grid-p');
+    if (!grid) return;
+    const list = b.dataset.view === 'list';
+    grid.classList.toggle('is-list', list);
+    $$('[data-view]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    try { localStorage.setItem('ac-view', list ? 'list' : 'grid'); } catch (e) { /* private mode */ }
+  }));
+  try {
+    if (localStorage.getItem('ac-view') === 'list') { const lb = $('[data-view="list"]'); if (lb) lb.click(); }
+  } catch (e) { /* ignore */ }
 })();
