@@ -14,66 +14,98 @@ final class StoreController
 {
     public function home(): void
     {
-        $rail = function (string $slug, int $n = 14, array $extra = []): array {
-            $c = Catalog::category($slug);
-            return $c ? Products::rail(['categories' => Catalog::idsWithChildren($c['id'])] + $extra, $n) : [];
-        };
-        $promotions = Catalog::activePromotions();
-        // Genuine promotions only (Admin → Promotions). A timed one drives Flash Sales; an open one drives Weekly Deals.
-        $flashPromo = null;
-        $weeklyPromo = null;
-        foreach ($promotions as $pr) {
-            if ($pr['ends_at'] && !$flashPromo) {
-                $flashPromo = $pr;
-            } elseif (!$pr['ends_at'] && !$weeklyPromo) {
-                $weeklyPromo = $pr;
-            }
-        }
-        $flash = $flashPromo ? array_values(array_filter(Products::inPromotion((int) $flashPromo['id'], 16), 'deal_info')) : [];
-        $weekly = $weeklyPromo ? array_values(array_filter(Products::inPromotion((int) $weeklyPromo['id'], 12), 'deal_info')) : [];
-        $flashIds = array_map(fn ($p) => (int) $p['id'], $flash);
-        $drops = array_values(array_filter(Products::rail(['flag' => 'offers', 'priced' => true], 40), fn ($p) => deal_info($p) && !in_array((int) $p['id'], $flashIds, true)));
-        usort($drops, fn ($a, $b) => deal_info($b)['off'] <=> deal_info($a)['off']);
-        $dealIds = array_merge($flashIds, array_map(fn ($p) => (int) $p['id'], $drops));
-
-        // Recommended for you: other products from the departments the shopper has looked at (this session only).
-        $recentIds = array_slice($_SESSION['recent'] ?? [], 0, 12);
-        $recent = Products::byIdsOrdered($recentIds);
-        $recommended = [];
-        if ($recent) {
-            $cats = array_values(array_unique(array_filter(array_column($recent, 'category_id'))));
-            $recommended = Products::rail(['categories' => array_slice($cats, 0, 4), 'exclude_ids' => $recentIds, 'priced' => true], 8);
-        }
-
-        $hot = array_slice(array_values(array_filter(Products::rail(['flag' => 'featured', 'priced' => true], 30), fn ($p) => !in_array((int) $p['id'], $dealIds, true))), 0, 14);
-        $taken = array_map(fn ($p) => (int) $p['id'], $hot);
-        $notTaken = fn (array $rows) => array_values(array_filter($rows, fn ($p) => !in_array((int) $p['id'], $taken, true)));
-        $spotlight = array_slice($notTaken(Products::rail(['categories' => array_merge(...array_map(fn ($s) => ($c = Catalog::category($s)) ? Catalog::idsWithChildren($c['id']) : [], ['consoles', 'smartphones', 'iphones', 'macbooks', 'smartwatches-wearables'])), 'sort' => 'price_desc', 'priced' => true], 10)), 0, 5);
-        $taken = array_merge($taken, array_map(fn ($p) => (int) $p['id'], $spotlight));
-        $gamingSet = array_slice($notTaken($rail('gaming', 16)), 0, 7);
-        $taken = array_merge($taken, array_map(fn ($p) => (int) $p['id'], $gamingSet));
-        // Mix departments: at most two products from any one department.
-        $fresh = [];
-        $perCat = [];
-        foreach ($notTaken(Products::rail(['flag' => 'new', 'sort' => 'newest', 'priced' => true], 80)) as $p) {
-            $k = (int) ($p['category_parent_id'] ?: $p['category_id']);
-            if (($perCat[$k] ?? 0) < 2 && count($fresh) < 12) {
+        // Homepage = a curated slice of the catalogue (Jumia-style): one deals block, then departments.
+        // Every product appears at most once on the page; the full range stays on category/search pages.
+        $shown = [];
+        $fresh = function (array $rows, int $n, int $maxPerCat = 99) use (&$shown): array {
+            $out = [];
+            $perCat = [];
+            foreach ($rows as $p) {
+                $id = (int) $p['id'];
+                $k = (int) ($p['category_id'] ?? 0);
+                if (in_array($id, $shown, true) || ($perCat[$k] ?? 0) >= $maxPerCat) {
+                    continue;
+                }
                 $perCat[$k] = ($perCat[$k] ?? 0) + 1;
-                $fresh[] = $p;
+                $out[] = $p;
+                $shown[] = $id;
+                if (count($out) >= $n) {
+                    break;
+                }
             }
-        }
-        $taken = array_merge($taken, array_map(fn ($p) => (int) $p['id'], $fresh));
-        $valueSet = array_slice($notTaken(Products::rail(['priced' => true, 'pmax' => 10000], 20)), 0, 12);
+            return $out;
+        };
+        $ids = function (string ...$slugs): array {
+            $out = [];
+            foreach ($slugs as $slug) {
+                if ($c = Catalog::category($slug)) {
+                    $out = array_merge($out, Catalog::idsWithChildren($c['id']));
+                }
+            }
+            return $out;
+        };
+        $pool = fn (array $slugs, int $n = 40) => Products::rail(['categories' => $ids(...$slugs), 'priced' => true], $n);
+        $phoneIds = $ids('phones-tablets');
 
-        $brandName = (string) (DB::value("SELECT brand FROM products p WHERE status = 'published' AND brand IS NOT NULL AND EXISTS (SELECT 1 FROM product_images i WHERE i.product_id = p.id) GROUP BY brand ORDER BY COUNT(*) DESC LIMIT 1") ?: 'Apple');
-        $explore = [];
-        foreach ([['networking', 'Networking'], ['components-storage', 'PC components'], ['printers-office', 'Printers & office'], ['cctv-security', 'CCTV & security'], ['ups-power', 'Power & UPS'], ['smart-home', 'Smart home']] as [$slug, $label]) {
-            $items = $notTaken($rail($slug, 10));
-            if (count($items) >= 4) {
-                $explore[] = ['slug' => $slug, 'label' => $label, 'items' => array_slice($items, 0, 6)];
+        // Deals: genuine promotions only (Admin → Promotions); otherwise the staff's featured picks.
+        $flashPromo = null;
+        foreach (Catalog::activePromotions() as $pr) {
+            if ($pr['ends_at']) {
+                $flashPromo = $pr;
+                break;
             }
         }
-        $shopPhoto = DB::one("SELECT image_path, image_alt FROM hero_slides WHERE image_alt LIKE '%AutoCom shop%' AND image_path IS NOT NULL ORDER BY sort_order LIMIT 1");
+        $dealRows = array_values(array_filter(Products::rail(['flag' => 'offers', 'priced' => true], 60), 'deal_info'));
+        usort($dealRows, fn ($a, $b) => deal_info($b)['off'] <=> deal_info($a)['off']);
+        $phonesInDeals = 0;
+        $dealRows = array_values(array_filter($dealRows, function ($p) use ($phoneIds, &$phonesInDeals) {
+            if (in_array((int) $p['category_id'], $phoneIds, true)) {
+                return ++$phonesInDeals <= 2; // phones are one department among many
+            }
+            return true;
+        }));
+        $deals = $fresh($dealRows, 12);
+        $dealsAreReal = (bool) $deals;
+        if (!$deals) {
+            $featured = array_values(array_filter(Products::rail(['flag' => 'featured', 'priced' => true], 40), fn ($p) => !in_array((int) $p['category_id'], $phoneIds, true)));
+            $deals = $fresh($featured, 12, 2);
+        }
+
+        $gamingSet = $fresh(Products::rail(['categories' => $ids('consoles', 'controllers-console-accessories', 'gaming-laptops', 'gaming-headsets', 'vr-headsets', 'gaming-monitors'), 'priced' => true], 40), 7, 2);
+        $depts = [
+            'computers' => $fresh($pool(['laptops', 'business-laptops', 'macbooks', 'desktops-workstations', 'all-in-one-mini-pcs', 'chromebooks']), 10, 2),
+            'phones' => $fresh($pool(['smartphones', 'iphones', 'tablets']), 6, 2),
+            'tvs' => $fresh($pool(['televisions', 'tft-led-screens', 'portable-monitors', 'projectors']), 10, 3),
+            'car' => $fresh($pool(['car-electronics']), 6, 2),
+            'audio' => $fresh($pool(['headphones', 'earbuds-audio', 'speakers-soundbars', 'keyboards-mice', 'cables-adapters-hubs', 'smartwatches-wearables']), 12, 2),
+        ];
+        $tabs = [];
+        foreach ([['networking', 'Networking'], ['cctv-security', 'CCTV & Security'], ['printers-office', 'Printers & Office'], ['ups-power', 'Power & UPS']] as [$slug, $label]) {
+            $items = $fresh($pool([$slug]), 6, 2);
+            if (count($items) >= 4) {
+                $tabs[] = ['slug' => $slug, 'label' => $label, 'items' => $items];
+            }
+        }
+        // Category tiles: departments without their own image borrow a product photo from inside the department.
+        $catThumbs = [];
+        foreach (Catalog::tree() as $d) {
+            if (empty($d['image_path'])) {
+                $p = Products::rail(['categories' => Catalog::idsWithChildren($d['id']), 'priced' => true], 1)[0] ?? null;
+                if ($p && !empty($p['thumb'])) {
+                    $catThumbs[$d['slug']] = $p['thumb'];
+                }
+            }
+        }
+        $newest = Products::rail(['flag' => 'new', 'sort' => 'newest', 'priced' => true], 40);
+        $newThumb = null;
+        foreach ($newest as $p) {
+            if (!empty($p['thumb']) && str_starts_with((string) $p['thumb'], 'uploads/')) {
+                $newThumb = $p['thumb'];
+                break;
+            }
+        }
+        // Hero: drop the two phone-only campaigns so phones don't dominate the first screen.
+        $hero = array_values(array_filter(\App\Repositories\Banners::hero(), fn ($b) => !in_array($b['key'] ?? '', ['h-phone', 'h-latest'], true)));
 
         View::render('pages/home', [
             'meta' => [
@@ -82,29 +114,30 @@ final class StoreController
                 'canonical' => '/',
             ],
             'tree' => Catalog::tree(),
-            'heroAds' => \App\Repositories\Banners::hero(),
-            'catAds' => \App\Repositories\Banners::categoryAds(),
-            'productAds' => \App\Repositories\Banners::productAds(),
-            'flashPromo' => $flashPromo, 'flash' => $flash,
-            'weeklyPromo' => $weeklyPromo, 'weekly' => $weekly,
-            'drops' => array_slice($drops, 0, 9),
-            'hot' => $hot,
-            'spotlight' => $spotlight,
+            'catThumbs' => $catThumbs,
+            'newThumb' => $newThumb ?? ($newest[0]['thumb'] ?? null),
+            'heroAds' => $hero,
+            'flashPromo' => $dealsAreReal ? $flashPromo : null,
+            'deals' => $deals,
+            'dealsAreReal' => $dealsAreReal,
             'gamingSet' => $gamingSet,
-            'fresh' => $fresh,
-            'valueSet' => $valueSet,
-            'phones' => $notTaken($rail('phones-tablets')),
-            'computers' => $notTaken($rail('computing')),
-            'tvs' => $notTaken($rail('monitors-displays')),
-            'audio' => $notTaken($rail('audio-entertainment')),
-            'car' => $rail('car-electronics', 12),
-            'brandName' => $brandName,
-            'brandItems' => array_slice(Products::rail(['brand' => $brandName, 'priced' => true], 6), 0, 4),
-            'explore' => $explore,
-            'brands' => array_slice(Products::brands(), 0, 24),
-            'recent' => $recent,
-            'recommended' => $recommended,
-            'shopPhoto' => $shopPhoto,
+            'depts' => $depts,
+            'tabs' => $tabs,
+            'brands' => array_slice(Products::brands(), 0, 12),
+            'recent' => Products::byIdsOrdered(array_slice($_SESSION['recent'] ?? [], 0, 12)),
+            'shopPhoto' => DB::one("SELECT image_path, image_alt FROM hero_slides WHERE image_alt LIKE '%AutoCom shop%' AND image_path IS NOT NULL ORDER BY sort_order LIMIT 1"),
+        ]);
+    }
+
+    /** Every brand in the catalogue, A–Z (linked from the homepage brand strip and the footer). */
+    public function brands(): void
+    {
+        $all = Products::brands();
+        usort($all, fn ($a, $b) => strnatcasecmp($a['brand'], $b['brand']));
+        View::render('pages/brands', [
+            'meta' => ['title' => 'All brands | ' . brand_name(), 'description' => 'Browse every brand sold by ' . brand_name() . ', A to Z.', 'canonical' => '/brands'],
+            'brands' => $all,
+            'breadcrumbs' => [['Home', '/'], ['Brands', null]],
         ]);
     }
 

@@ -48,6 +48,7 @@ $r = new Router();
 // Storefront
 $r->get('/', [StoreController::class, 'home']);
 $r->get('/categories', [StoreController::class, 'allCategories']);
+$r->get('/brands', [StoreController::class, 'brands']);
 $r->get('/shop', [StoreController::class, 'shop']);
 $r->get('/search', [StoreController::class, 'shop']);
 $r->get('/category/{slug}', [StoreController::class, 'category']);

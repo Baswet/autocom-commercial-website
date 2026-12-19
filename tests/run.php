@@ -113,8 +113,8 @@ try {
     t('Unknown page → 404 with search box', ($r = $c->get('/no-such-page'))['code'] === 404 && str_contains($r['body'], 'type="search"'));
     t('Trailing slash redirects to canonical', $c->get('/shop/')['code'] === 301);
     $home = $c->get('/')['body'];
-    t('Homepage hero campaigns present', str_contains($home, 'class="carousel hero-x"') && str_contains($home, 'Discover the Latest Technology') && str_contains($home, 'Power Your Gaming Experience') && substr_count($home, 'class="slide hx') >= 6);
-    t('Homepage shows categories', substr_count($home, 'class="circle-l"') >= 8);
+    t('Homepage hero: one dominant carousel, phone-only campaigns left out', str_contains($home, 'class="carousel hero-x"') && str_contains($home, 'Power Your Gaming Experience') && !str_contains($home, 'Discover the Latest Technology') && substr_count($home, 'class="slide hx') >= 4);
+    t('Homepage Shop by Category: all 15 departments as compact tiles', substr_count($home, 'class="ctile ') === 15 && str_contains($home, 'href="/category/car-electronics"') && str_contains($home, 'href="/category/software"'));
     t('Product cards have quick-add button', str_contains($home, 'class="plus-btn"'));
     $ip = $c->get('/product/apple-iphone-15-128gb')['body'];
     t('Product price shown in KSh with no estimate label', str_contains($ip, 'KSh ') && !preg_match('/indicative|estimated market|research(ed)? price/i', $ip));
@@ -197,7 +197,7 @@ try {
     $hb = $c->get('/')['body'];
     t('Announcement bar rotates several real messages', substr_count($hb, 'class="annc-list"') === 1 && substr_count(substr($hb, strpos($hb, 'annc-list'), 3000), '<li') >= 4);
     t('Header has saved-items shortcut and shopping shortcuts', str_contains($hb, 'href="/account/wishlist"') && str_contains($hb, 'aria-label="Shopping shortcuts"'));
-    t('Homepage has varied sections (spotlight, split, gaming zone, value grid, editorial)', str_contains($hb, 'class="spot ') && str_contains($hb, 'cb-split') && str_contains($hb, 'class="gz ') && str_contains($hb, 'class="value"') && str_contains($hb, 'class="edit"'));
+    t('Homepage keeps the Gaming Zone, department panels, brands and store info', str_contains($hb, 'class="gz ') && substr_count($hb, 'class="dept ') >= 6 && str_contains($hb, 'brand-strip') && str_contains($hb, 'class="store-band"'));
     t('Footer: customer service, shopping, discover columns + payment', str_contains($hb, 'Customer service') && str_contains($hb, 'Shopping information') && str_contains($hb, 'Discover AutoCom') && str_contains($hb, 'Online payment: not available yet'));
     t('Help centre has returns and FAQ sections', str_contains($sp = $c->get('/support')['body'], 'id="returns"') && str_contains($sp, 'id="faq"'));
     $pb = $c->get('/product/hp-elitebook-folio-laptop')['body'];
@@ -228,8 +228,16 @@ try {
 
     section('Design language v6 & marketplace');
     $hb6 = $c->get('/')['body'];
-    t('Homepage uses several campaign templates', count(array_filter(['cb-trails', 'cb-split', 'cb-cover', 'cb-wall', 'cb-wave', 'cb-road', 'cb-room', 'cb-float'], fn ($k) => str_contains($hb6, $k))) >= 7);
-    t('Homepage card families: float, minimal, editorial', str_contains($hb6, 'cs-float') && str_contains($hb6, 'cs-minimal') && str_contains($hb6, 'cs-editorial'));
+    $main = substr($hb6, (int) strpos($hb6, '<main'));
+    // The shopper's own recently-viewed row may repeat products by design; leave it out of the checks.
+    $main = preg_replace('#<section class="rail[^"]*"[^>]*>(?:(?!</section>).)*Pick Up Where You Left Off.*?</section>#s', '', $main);
+    preg_match_all('#<article class="card-p[^"]*">.*?name="product_id" value="(\d+)"#s', $main, $cardIds);
+    t('Homepage: no product shown twice', count($cardIds[1]) > 30 && count($cardIds[1]) === count(array_unique($cardIds[1])));
+    t('Homepage: removed sections stay removed (Edit, Spotlight, New & noteworthy, road banner, repeated phone banners)', !preg_match('/AutoCom Edit|AutoCom Spotlight|New &amp; noteworthy|Ready for the road|cb-trails|cb-cover/', $main));
+    t('Homepage: at most 15 sections and one deals block', substr_count($main, '<section ') <= 15 && substr_count($main, '<section class="flash') <= 1);
+    t('Homepage: one Smartphones & Tablets section with at most 6 products', substr_count($main, 'Smartphones &amp; Tablets</h2>') === 1 && preg_match('#id="phones-h".*?</section>#s', $main, $ph) && substr_count($ph[0], 'class="card-p ') <= 6);
+    t('Homepage: three compact shortcuts (car electronics, repairs, new arrivals)', substr_count($main, 'class="sc sc-') === 3 && str_contains($main, 'href="/warranty"') && str_contains($main, 'href="/new-arrivals"'));
+    t('All brands page lists brands', str_contains($c->get('/brands')['body'], 'All brands') && substr_count($c->get('/brands')['body'], '/shop?brand[]=') > 10);
     t('Homepage has explore tabs and a car electronics rail', str_contains($hb6, 'data-tabs') && str_contains($hb6, 'Car Electronics'));
     $flashOk = true;
     if (preg_match('#<section class="flash".*?</section>#s', $hb6, $fm)) {
@@ -237,7 +245,7 @@ try {
     }
     t('Flash Sale lists only genuine price drops, with a timer from the promotion end date', $flashOk);
     $gm = $c->get('/gaming')['body'];
-    t('Gaming page: cinematic, angular and big-type campaigns + tech cards', str_contains($gm, 'cb-cinematic') && str_contains($gm, 'cb-angle') && str_contains($gm, 'cb-bigtype') && str_contains($gm, 'cs-tech'));
+    t('Gaming page: cinematic, angular and big-type campaigns with standard product cards', str_contains($gm, 'cb-cinematic') && str_contains($gm, 'cb-angle') && str_contains($gm, 'cb-bigtype') && !str_contains($gm, 'cs-tech'));
     $lp = $c->get('/category/laptops')['body'];
     t('Category page: skyscraper advert, grid insert and view toggle', str_contains($lp, 'class="ad-rail') && str_contains($lp, 'class="grid-insert') && str_contains($lp, 'data-view="list"'));
     t('Car Electronics category page with its road campaign', str_contains($ce = $c->get('/category/car-electronics')['body'], 'cb-road') && str_contains($ce, 'Dash Cams'));

@@ -26,21 +26,6 @@ $announcements = [
     <?php if ($phone): ?><span class="annc-call"><?= icon('phone', 14) ?> Call<?= $wa ? ' or WhatsApp' : '' ?> <a href="<?= e(tel_link($phone)) ?>"><?= e($phone) ?></a> to order</span><?php endif; ?>
   </div>
 </div>
-<div class="substrip">
-  <div class="wrap substrip-in">
-    <nav class="substrip-mid" aria-label="Shopping shortcuts">
-      <a class="ss-deal" href="/deals"><?= icon('bolt', 14) ?> Deals</a>
-      <a href="/new-arrivals">New Arrivals</a>
-      <a href="/shop?sort=popular">Top Picks</a>
-      <a class="ss-game" href="/gaming">Gaming</a>
-      <a href="/category/smartphones">Smartphones</a>
-      <a href="/category/laptops">Laptops</a>
-      <a href="/category/accessories-peripherals">Accessories</a>
-      <a href="/warranty">Repairs &amp; Warranty</a>
-    </nav>
-    <?php if (biz('address_line')): ?><a class="substrip-loc" href="/about"><?= icon('pin', 14) ?> <?= e(biz('address_line')) ?><?= biz('city') ? ', ' . e(biz('city')) : '' ?></a><?php endif; ?>
-  </div>
-</div>
 <header class="hdr">
   <div class="wrap hdr-in">
     <button class="hdr-menu" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Open categories menu"><?= icon('menu', 24) ?></button>
@@ -108,6 +93,8 @@ $announcements = [
             <?php endif; ?>
           </li>
         <?php endforeach; ?>
+        <li class="catnav-item catnav-deal"><a href="/deals"><?= icon('bolt', 18) ?> Deals</a></li>
+        <li class="catnav-item"><a href="/new-arrivals"><?= icon('sparkle', 18) ?> New Arrivals</a></li>
         <li class="catnav-item"><a href="/categories"><?= icon('grid', 18) ?> All categories</a></li>
       </ul>
     </div>

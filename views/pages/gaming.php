@@ -22,14 +22,14 @@
     </ul>
   </section>
 
-  <?= \App\Core\View::partial('partials/rail', ['title' => 'Top gaming picks', 'icon' => 'fire', 'items' => $featured, 'link' => null, 'theme' => 'gaming', 'wish' => $wish, 'card' => 'tech']) ?>
+  <?= \App\Core\View::partial('partials/rail', ['title' => 'Top gaming picks', 'icon' => 'fire', 'items' => $featured, 'link' => null, 'theme' => 'gaming', 'wish' => $wish, 'card' => 'std']) ?>
 
   <?= \App\Core\View::partial('partials/campaign', ['c' => \App\Repositories\Campaigns::get('cinematic-gaming')]) ?>
 
   <?php if (($season = \App\Repositories\Banners::season()) && in_array($season['key'], ['s-christmas', 's-weekend', 's-blackfriday'], true)): ?><?= \App\Core\View::partial('partials/ad', ['b' => $season, 'as' => 'season']) ?><?php endif; ?>
 
   <?php foreach ($rails as $ri => [$c, $items]): ?>
-    <?= \App\Core\View::partial('partials/rail', ['title' => $c['name'], 'sub' => $c['description'] ?? '', 'items' => $items, 'link' => '/category/' . $c['slug'], 'theme' => 'gaming', 'wish' => $wish, 'card' => $ri % 2 ? 'std' : 'tech']) ?>
+    <?= \App\Core\View::partial('partials/rail', ['title' => $c['name'], 'sub' => $c['description'] ?? '', 'items' => $items, 'link' => '/category/' . $c['slug'], 'theme' => 'gaming', 'wish' => $wish, 'card' => 'std']) ?>
     <?php if ($ri === 1): ?><?= \App\Core\View::partial('partials/campaign', ['c' => \App\Repositories\Campaigns::get('angle-gaming')]) ?><?php endif; ?>
     <?php if ($ri === 3): ?><?= \App\Core\View::partial('partials/campaign', ['c' => \App\Repositories\Campaigns::get('bigtype-play')]) ?><?php endif; ?>
   <?php endforeach; ?>

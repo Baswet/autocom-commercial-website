@@ -39,7 +39,7 @@ $cleanFirst = $category && $f['q'] === '' && $result['page'] === 1 && !$active;
 $campaignKey = $cleanFirst ? ($cmpMap[$catKey] ?? $cmpMap[$deptKey] ?? null) : null;
 $railAd = $deptKey ? \App\Repositories\Banners::categoryAd($deptKey) : (\App\Repositories\Banners::categoryAds(null, 1)[0] ?? null);
 $insertAd = \App\Repositories\Banners::categoryAds($deptKey, 1)[0] ?? null;
-$cardStyle = $deptKey === 'gaming' ? 'tech' : 'std';
+$cardStyle = 'std'; // one card design site-wide
 ?>
 <div class="wrap">
   <?= \App\Core\View::partial('partials/breadcrumbs', ['breadcrumbs' => $breadcrumbs]) ?>
