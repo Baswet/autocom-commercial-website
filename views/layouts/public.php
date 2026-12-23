@@ -25,12 +25,14 @@ $noindex = !empty($meta['noindex']) || !is_prod() || \App\Core\Env::get('SITE_IN
 <meta name="csrf-token" content="<?= e(\App\Core\Csrf::token()) ?>">
 <link rel="icon" href="<?= e(asset('img/favicon.svg')) ?>" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/playfair-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('css/store.css')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/banners.css')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/experience.css')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/v6.css')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/campaigns.css')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/home8.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset('css/identity.css')) ?>">
 <script src="<?= e(asset('js/store.js')) ?>" defer></script>
 <script src="<?= e(asset('js/campaigns.js')) ?>" defer></script>
 <script src="<?= e(asset('js/home8.js')) ?>" defer></script>

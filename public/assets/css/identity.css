@@ -1,0 +1,309 @@
+/* =====================================================================================================================
+   AutoCom visual identity: black, charcoal and warm near-black brown with champagne and warm gold; ivory, cream and sand
+   for shopping areas; bronze and amber for light; complementary navy/electric blue (gaming), burgundy (offers), forest
+   green (setup and networking), silver and soft blue (computing and phones). Loaded last, so it governs every page.
+   Reference: design-references/visual-identity-reference.webp. Spacing follows a compact marketplace rhythm.
+   ===================================================================================================================== */
+
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 500 800; font-display: swap; src: url("../fonts/playfair-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Playfair Display"; font-style: italic; font-weight: 500 700; font-display: swap; src: url("../fonts/playfair-latin-wght-italic.woff2") format("woff2"); }
+
+:root {
+  /* Core palette */
+  --ac-black: #0d0a07; --ac-charcoal: #1c1611; --ac-charcoal-2: #2a221a; --ac-brown: #3b2c1e;
+  --ac-gold: #c9a24a; --ac-gold-deep: #8f6418; --ac-gold-soft: #e6c98a; --ac-gold-pale: #f4e6c4; --ac-amber: #d99a1e; --ac-bronze: #8c5a2b;
+  --ac-ivory: #fbf8f1; --ac-cream: #f6eedc; --ac-sand: #ebe0c9; --ac-white: #fff;
+  /* Complementary colours */
+  --ac-navy: #0d1534; --ac-electric: #4f7dff; --ac-violet: #7c5cff; --ac-burgundy: #8e1f2f; --ac-forest: #1f4d3a; --ac-silver: #c9ccd1; --ac-softblue: #e7eef8;
+  /* Text, lines, surfaces */
+  --ac-ink: #1c1611; --ac-ink-2: #4b4640; --ac-muted: #7a7268; --ac-line: #e7dcc6; --ac-line-dark: rgba(230, 201, 138, .22);
+  --ac-surface: #fff; --ac-surface-warm: #fffdf8;
+  /* Gradients */
+  --ac-grad-gold: linear-gradient(135deg, #f0d898 0%, #d6b062 45%, #b8862b 100%);
+  --ac-grad-gold-rich: linear-gradient(120deg, #f6e3ae 0%, #e2c070 38%, #c99a3c 70%, #a87522 100%);
+  --ac-grad-night: radial-gradient(60% 90% at 85% 10%, rgba(217, 154, 30, .22), transparent 60%), linear-gradient(160deg, #1f1812 0%, #120e0a 60%, #1a140f 100%);
+  --ac-grad-text-gold: linear-gradient(100deg, #f4dfa6, #d6ad5a 55%, #f0d38c);
+  /* Shadows */
+  --ac-sh-1: 0 1px 2px rgba(40, 28, 12, .08); --ac-sh-2: 0 6px 18px rgba(40, 28, 12, .10); --ac-sh-3: 0 14px 34px rgba(20, 14, 6, .22);
+  /* Type */
+  --ac-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  /* Spacing system (compact marketplace rhythm) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sec-gap: 14px; --sec-pad: 14px; --head-gap: 10px; --card-pad: 8px; --grid-gap: 12px; --banner-gap: 10px;
+  --ac-radius: 14px; --ac-radius-sm: 8px;
+
+  /* Legacy tokens remapped so every existing component follows the identity */
+  --brand: #1c1611; --brand-d: #0d0a07; --brand-dd: #0d0a07; --brand-l: #f6eedc;
+  --accent: #c9a24a; --accent-d: #8f6418;
+  --buy: #c9a24a; --buy-d: #b38a35; --buy-l: #f6eedc;
+  --act: #c9a24a; --act-d: #b38a35;
+  --deal: #8e1f2f; --ok-badge: #1f6b45;
+  --bg: #f7f2e8; --ink: #1c1611; --ink-2: #4b4640; --muted: #7a7268; --line: #e7dcc6;
+  --sh: 0 1px 3px rgba(40, 28, 12, .08); --sh-2: 0 6px 18px rgba(40, 28, 12, .12);
+  --tint-blue: #e7eef8; --tint-warm: #f8ecd8; --tint-sand: #f6eedc; --tint-slate: #ecebe7;
+}
+
+body { background: var(--bg); color: var(--ac-ink); }
+::selection { background: var(--ac-gold-pale); color: var(--ac-ink); }
+a { color: var(--ac-charcoal); }
+
+/* ---------- Buttons: champagne pill with dark text (primary), charcoal pill with champagne text (secondary) ---------- */
+.btn-primary, .btn-buy, .search-btn { background: var(--ac-grad-gold) !important; border-color: transparent !important; color: var(--ac-charcoal) !important; box-shadow: 0 4px 12px rgba(184, 134, 43, .28) !important; font-weight: 700; }
+.btn-primary:hover, .btn-buy:hover, .search-btn:hover { background: linear-gradient(135deg, #e9cd84, #c99a3c 55%, #a87522) !important; color: var(--ac-black) !important; }
+.btn-primary svg, .btn-buy svg { color: currentColor; }
+.btn-secondary, .btn-dark { background: var(--ac-charcoal); color: var(--ac-gold-soft); border-color: var(--ac-charcoal); }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline-color: var(--ac-gold); }
+
+/* ---------- Header: charcoal announcement bar with champagne accents; warm white header; gold search ---------- */
+.annc { background: linear-gradient(90deg, #0d0a07 0%, #2a1f14 50%, #0d0a07 100%) !important; color: #efe3c8; }
+.annc a, .annc strong, .annc b { color: var(--ac-gold-soft); }
+.annc-tag { background: rgba(230, 201, 138, .14) !important; color: var(--ac-gold-soft) !important; border-color: rgba(230, 201, 138, .35) !important; }
+.hdr { background: var(--ac-surface-warm); box-shadow: 0 1px 0 var(--ac-line); }
+.hdr-in { padding-block: 10px !important; }
+.search input { background: #fff; border-color: var(--ac-line) !important; }
+.search input:focus { border-color: var(--ac-gold) !important; box-shadow: 0 0 0 3px rgba(201, 162, 74, .2) !important; }
+.hdr-act, .hdr-actions a, .hdr-actions button { color: var(--ac-ink); }
+.hdr-act:hover, .hdr-actions a:hover { color: var(--ac-gold-deep); }
+.catnav { background: var(--ac-surface-warm); border-top-color: var(--ac-line); }
+.catnav-list > li > a { color: var(--ac-ink-2); }
+.catnav-list > li > a:hover, .catnav-list > li > a[aria-current], .catnav-list > li:hover > a { color: var(--ac-gold-deep) !important; }
+.mega-all, .mega-h a:hover { color: var(--ac-gold-deep) !important; }
+.badge-count, .hdr-act .count, .cart-count { background: var(--ac-gold) !important; color: var(--ac-charcoal) !important; }
+
+/* ---------- Shared section heading voice: serif for section titles, champagne accents ---------- */
+.home-v7 .rail-head h2, .dc-head h2, .dps-bar h2, .pts-head h2, .dx-head h2, .dx-id h2, .cms h2, .dept-head h2, .bl-head h2,
+.store-band h2, .news-band h2, .g15-rail-head h3, .lt-head h1, .sec-head h2, .ess .hx-h {
+  font-family: var(--ac-serif); font-weight: 700; letter-spacing: -.005em;
+}
+.see-all, .dps-all, .pts-all, .dx-all, .cms-all, .dc-all, .dept-all, .pts-all { font-weight: 600 !important; }
+
+/* ---------- Homepage rhythm: compact gaps between sections ---------- */
+.home-v7 > section, .home-v7 > a.hpad, .home-v7 > .hero-row { margin-block: var(--sec-gap) !important; }
+.home-v7 > .hero-row { margin-top: 10px !important; }
+.home-v7 > .svc { margin-top: 8px !important; margin-bottom: var(--sec-gap) !important; }
+.hero-x { box-shadow: var(--ac-sh-3); }
+.hero-x .car-dots button[aria-current="true"] { background: var(--ac-gold) !important; }
+
+/* Service strip: warm white, WhatsApp keeps its own green, repairs in charcoal and champagne */
+.svc { background: var(--ac-surface-warm) !important; border-color: var(--ac-line) !important; box-shadow: var(--ac-sh-1) !important; }
+.svc-i.svc-fix { background: linear-gradient(90deg, rgba(201, 162, 74, .10), transparent 60%) !important; }
+.svc-fix .svc-ic { background: var(--ac-charcoal) !important; color: var(--ac-gold-soft) !important; }
+
+/* Essentials (lifestyle): cream with champagne, serif headline */
+.ess .hx-h { font-weight: 700; }
+.ess .hx-eyebrow { color: var(--ac-gold-deep) !important; }
+
+/* ---------- Hot Deals: deep charcoal with warm gold light, serif gold headline, gold timer ---------- */
+.home-v7 .rail.rail-hot { background: var(--ac-grad-night) !important; border: 1px solid var(--ac-line-dark) !important; box-shadow: var(--ac-sh-3) !important; border-radius: 16px; padding-bottom: 12px !important; }
+.home-v7 .rail-hot .rail-head { padding: 12px 16px 10px !important; }
+.home-v7 .rail-hot .rail-head h2 { font-size: 1.75rem; background: var(--ac-grad-text-gold); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+.home-v7 .rail-hot .rail-head h2 svg { color: var(--ac-amber) !important; }
+.home-v7 .rail-hot .rail-head p { color: #cdbf9f !important; }
+.home-v7 .rail-hot .flash-timer span { background: var(--ac-grad-gold) !important; color: var(--ac-charcoal) !important; box-shadow: none !important; }
+.home-v7 .rail-hot .flash-timer small { color: var(--ac-brown) !important; }
+.home-v7 .rail-hot .see-all { background: var(--ac-grad-gold) !important; color: var(--ac-charcoal) !important; }
+.home-v7 .rail-hot .rail-track { padding: 0 16px !important; }
+.home-v7 .rail-hot .card-p.cs-std { border-radius: 8px; }
+.home-v7 .rail-hot .badge-off { background: var(--ac-burgundy) !important; }
+
+/* ---------- Product cards everywhere: warm neutrals, gold discount badge, charcoal add button ---------- */
+.card-p.cs-std { box-shadow: 0 1px 2px rgba(40, 28, 12, .08); }
+.card-p.cs-std:hover { box-shadow: 0 6px 18px rgba(40, 28, 12, .16); }
+.card-p.cs-std .card-p-name, .card-p.cs-std .card-p-name a { color: var(--ac-ink-2); }
+.card-p.cs-std .card-p-price strong, .card-p.cs-std.has-deal .card-p-price strong { color: var(--ac-charcoal); font-weight: 600; }
+.card-p .badge-off, .card-p.cs-std .badge-off { background: var(--ac-gold-deep); color: #fff; font-weight: 600; }
+.card-p.cs-std .plus-btn { background: var(--ac-charcoal); color: #fff; }
+.card-p.cs-std .plus-btn:hover, .card-p.cs-std:hover .plus-btn { background: var(--ac-gold); color: var(--ac-charcoal); }
+.card-p-tags .tag-label { background: var(--ac-gold-pale) !important; color: var(--ac-brown) !important; border-color: var(--ac-gold-soft) !important; }
+.card-p-rate .stars-bar, .stars-bar span { color: var(--ac-amber); }
+.card-p-band { background: var(--ac-gold-pale); color: var(--ac-brown); }
+.rail-btn { background: #fff; color: var(--ac-charcoal); box-shadow: 0 2px 10px rgba(20, 14, 6, .2); }
+.rail-btn:hover { background: var(--ac-gold); color: var(--ac-charcoal); }
+
+/* ---------- Shop by Department: ivory with sand, charcoal button ---------- */
+.dc { background: linear-gradient(180deg, var(--ac-surface-warm), var(--ac-cream)) !important; border: 1px solid var(--ac-line); box-shadow: none !important; padding: 12px 6px 8px !important; }
+.dc-head h2 { color: var(--ac-charcoal) !important; font-size: 1.45rem !important; }
+.dc-head p { color: var(--ac-muted) !important; }
+.dc-all { background: var(--ac-charcoal) !important; color: var(--ac-gold-soft) !important; }
+.dc-all:hover { background: var(--ac-gold) !important; color: var(--ac-charcoal) !important; }
+
+/* Campaign tiles keep their own brand colours; the trust row underneath goes warm */
+.pb-trust { background: var(--ac-surface-warm) !important; border-color: var(--ac-line) !important; }
+.pb-trust svg { color: var(--ac-gold-deep) !important; }
+.shortcuts .sc { background: var(--ac-surface-warm) !important; border-color: var(--ac-line) !important; }
+
+/* ---------- Computing (Laptops & Computers): warm silver and charcoal with champagne ---------- */
+.dps { background: linear-gradient(170deg, #f4f2ee 0%, #ffffff 55%, #f1eee8 100%) !important; border: 1px solid #e4e0d8; box-shadow: none !important; padding: 12px !important; }
+.dps-bar { margin-bottom: 8px !important; }
+.dps-bar h2 { font-size: 1.45rem !important; color: var(--ac-charcoal); }
+.dps-all { background: var(--ac-charcoal) !important; color: var(--ac-gold-soft) !important; }
+.dps-all:hover { background: var(--ac-gold) !important; color: var(--ac-charcoal) !important; }
+
+/* ---------- Gaming Zone rail: deep navy with electric blue light, champagne title ---------- */
+.g15-railonly { background: radial-gradient(60% 120% at 100% 0%, rgba(79, 125, 255, .28), transparent 60%), radial-gradient(50% 100% at 0% 100%, rgba(124, 92, 255, .22), transparent 60%), linear-gradient(160deg, #0a1030, #0d1534 60%, #10173d) !important; border: 1px solid rgba(79, 125, 255, .25); }
+.g15-railonly .g15-rail-head h3 { font-family: var(--ac-serif); color: var(--ac-gold-soft) !important; font-size: 1.45rem !important; letter-spacing: 0 !important; }
+.g15-railonly .g15-rail-head a { color: #c9d6ff !important; }
+.g15-railonly .g15-rail-head a:hover { color: var(--ac-gold-soft) !important; }
+
+/* ---------- Phones & Tablets: soft blue and cream ---------- */
+.pts { background: linear-gradient(170deg, #eef3fa 0%, #ffffff 60%, #f8f4ec 100%) !important; border: 1px solid #dfe6f0; box-shadow: none !important; padding: 12px !important; }
+.pts-head { margin-bottom: 8px !important; }
+.pts-head h2 { font-size: 1.45rem !important; }
+.pts-all { background: var(--ac-charcoal) !important; color: var(--ac-gold-soft) !important; }
+.pts-all:hover { background: var(--ac-gold) !important; color: var(--ac-charcoal) !important; }
+
+/* ---------- Department bands (dx): themed through their own variables ---------- */
+.dx { padding: 12px !important; box-shadow: none !important; }
+.dx-head { margin-bottom: 10px !important; }
+.dx-head h2 { font-size: 1.45rem !important; }
+/* TVs & Monitors: graphite cinema with champagne light */
+.dx-t-slate { --ac: #e6c98a; --ac2: #efe3c8; --tint: radial-gradient(60% 80% at 85% 0%, rgba(217, 154, 30, .2), transparent 60%), linear-gradient(160deg, #15110d, #241d16 60%, #120e0a); color: #efe3c8; }
+.dx-t-slate .dx-all { color: var(--ac-charcoal) !important; background: var(--ac-grad-gold) !important; }
+.dx-cinema .card-p { background: rgba(30, 24, 18, .82) !important; border-color: rgba(230, 201, 138, .18) !important; }
+.dx-cinema .card-p:hover { border-color: rgba(230, 201, 138, .6) !important; box-shadow: 0 0 0 1px rgba(230, 201, 138, .35), 0 14px 30px rgba(0, 0, 0, .4) !important; }
+.dx-cinema .card-p-media { background: radial-gradient(90% 70% at 50% 20%, #3a2c1e 0%, #120e0a 72%) !important; box-shadow: inset 0 0 0 5px #1c1611, inset 0 0 28px rgba(217, 154, 30, .16) !important; }
+.dx-cinema .card-p-media::before { background: rgba(217, 154, 30, .1) !important; }
+.dx-cinema .card-p-name a { color: #efe3c8 !important; }
+.dx-cinema .card-p-stock, .dx-cinema .card-p-was, .dx-cinema .card-p-brand { color: #b3a585 !important; }
+.dx-cinema .card-p:not(.has-deal) .card-p-price strong, .dx-cinema .card-p-price strong { color: var(--ac-gold-soft) !important; }
+.dx-t-slate .dx-subs a { background: rgba(230, 201, 138, .08) !important; border-color: rgba(230, 201, 138, .25) !important; color: #e9dcbc !important; }
+.dx-t-slate .dx-subs a:hover { background: var(--ac-gold) !important; color: var(--ac-charcoal) !important; }
+/* Build & Upgrade: cool silver with electric blue panel */
+.dx-t-cyan { --ac: #2f5bd3; --ac2: #16234f; --tint: linear-gradient(160deg, #eceef2, #f6f7f9 50%, #ffffff); --glow: rgba(47, 91, 211, .14); }
+/* Car Electronics: the rich gold moment */
+.dx-t-gold { --ac: #1c1611; --ac2: #3b2c1e; --tint: var(--ac-grad-gold-rich); --stage: radial-gradient(85% 75% at 50% 32%, #fff 0%, #fff 30%, #fbf0d2 78%, #f0d898 100%); --glow: rgba(143, 100, 24, .2); }
+.dx-t-gold .dx-head h2 { color: var(--ac-charcoal); }
+.dx-t-gold .dx-kicker { color: var(--ac-brown) !important; }
+.dx-t-gold .dx-all { background: var(--ac-charcoal) !important; color: var(--ac-gold-soft) !important; }
+.dx-t-gold .dx-subs a { background: rgba(255, 250, 238, .7) !important; border-color: rgba(59, 44, 30, .25) !important; color: var(--ac-charcoal) !important; }
+/* Finish Your Setup: forest green and ivory */
+.dx-t-mint { --ac: #1f4d3a; --ac2: #133426; --tint: radial-gradient(50% 80% at 0% 0%, rgba(31, 77, 58, .14), transparent 60%), linear-gradient(160deg, #e8efe9, #f6f8f3 50%, #fbf8f1); --glow: rgba(31, 77, 58, .14); }
+
+/* ---------- Audio & Video row: warm ivory with a graphite edge and champagne light ---------- */
+.home-v7 .rail.rail-audio { background: linear-gradient(180deg, #f3ede2 0%, #fbf8f1 75%) !important; border: 1px solid var(--ac-line) !important; box-shadow: none !important; }
+.home-v7 .rail-audio .rail-track { padding-top: 12px !important; padding-bottom: 12px !important; }
+
+/* ---------- Cameras: charcoal studio with champagne ---------- */
+.cms { background: var(--ac-grad-night) !important; border: 1px solid var(--ac-line-dark); padding: 12px !important; }
+.cms h2 { color: #f7ecd2 !important; font-size: 1.45rem !important; }
+.cms-all { background: var(--ac-grad-gold) !important; color: var(--ac-charcoal) !important; }
+.cms-head { margin-bottom: 10px !important; }
+
+/* ---------- Networking, Security & Office: sand with forest green tabs ---------- */
+.dept.explore { background: linear-gradient(165deg, #efe7d6 0%, #fbf8f1 70%) !important; border: 1px solid var(--ac-line); box-shadow: none !important; padding: 12px 12px 14px !important; }
+.dept.explore .dept-head h2 { color: var(--ac-charcoal) !important; font-size: 1.45rem !important; }
+.explore .ex-tabs button[aria-selected="true"], .explore .ex-tabs button.is-on { background: var(--ac-forest) !important; color: #fff !important; border-color: var(--ac-forest) !important; }
+.explore .ex-tabs button { border-color: #cdbf9f !important; color: var(--ac-ink-2); }
+.explore .ex-all, .dept-all { background: var(--ac-charcoal) !important; color: var(--ac-gold-soft) !important; }
+
+/* ---------- Featured Brands: clean white with champagne rule; brands keep their own colours ---------- */
+.bl { background: #fff !important; border: 1px solid var(--ac-line); box-shadow: none !important; padding: 14px 10px 10px !important; }
+.bl-head h2 { font-size: 1.6rem !important; }
+.bl-head h2::after { content: ""; display: block; width: 46px; height: 2px; margin: 6px auto 0; background: var(--ac-grad-gold); border-radius: 2px; }
+.bl-foot a { color: var(--ac-gold-deep) !important; }
+
+/* ---------- Visit the shop: cream ---------- */
+.store-band { background: var(--ac-cream) !important; border: 1px solid var(--ac-line); box-shadow: none !important; padding: 12px !important; }
+.store-band svg { color: var(--ac-gold-deep); }
+
+/* ---------- Newsletter band and footer: black, charcoal and champagne ---------- */
+.news-band { background: linear-gradient(110deg, #120e0a, #2a1f14 55%, #3b2c1e) !important; margin-top: 18px !important; }
+.news-band::before { background: radial-gradient(40% 120% at 90% 50%, rgba(217, 154, 30, .25), transparent 70%) !important; }
+.news-band h2 { color: var(--ac-gold-soft) !important; }
+.news-btn { background: var(--ac-grad-gold) !important; color: var(--ac-charcoal) !important; }
+.news-in { padding-block: 14px !important; }
+.ftr { background: #15110d !important; color: #cbbfa8; }
+.ftr a { color: #ece2cc; }
+.ftr a:hover { color: var(--ac-gold-soft); }
+.ftr-top { background: #0d0a07 !important; }
+.ftr-top-in { padding-block: 12px !important; }
+.ftr-h { color: var(--ac-gold-soft) !important; }
+.ftr-grid { padding-block: 20px !important; gap: 18px !important; }
+.ftr-grid li { padding: 2px 0 !important; }
+.ftr-depts, .ftr-brands, .ftr-base { border-top-color: #2c241b !important; padding-block: 12px !important; }
+.ftr-brands a { color: #b3a585 !important; }
+.ftr-social a { background: #2a221a !important; }
+.ftr-contact span:first-child, .ftr-base { color: #9c907b !important; }
+
+/* ---------- Listing, category and search pages ---------- */
+.lt-head h1 { font-size: 1.75rem; }
+.lt-count { color: var(--ac-muted); }
+.crumbs a, .breadcrumb a { color: var(--ac-ink-2); }
+.crumbs a:hover, .breadcrumb a:hover { color: var(--ac-gold-deep); }
+.td { box-shadow: var(--ac-sh-2); }
+.filters, .facet, .flt { border-color: var(--ac-line) !important; }
+.chip[aria-pressed="true"], .chip.is-on, .pill.is-on { background: var(--ac-charcoal) !important; color: var(--ac-gold-soft) !important; border-color: var(--ac-charcoal) !important; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--ac-gold-deep); }
+.pager a[aria-current], .pagination .is-current, .pager .is-current { background: var(--ac-charcoal) !important; color: var(--ac-gold-soft) !important; border-color: var(--ac-charcoal) !important; }
+
+/* ---------- Product page ---------- */
+.pdp h1, .pd-title, .product-title { font-family: var(--ac-serif); font-weight: 700; letter-spacing: -.005em; }
+.price-figure, .pd-price strong, .pdp-price strong { color: var(--ac-charcoal); }
+.badge-off { background: var(--ac-gold-deep); color: #fff; }
+.tabs [aria-selected="true"], .pd-tabs [aria-selected="true"] { color: var(--ac-charcoal) !important; border-color: var(--ac-gold) !important; }
+
+/* ---------- Cart and checkout ---------- */
+.cart-summary, .summary, .checkout-summary { background: var(--ac-surface-warm); border-color: var(--ac-line) !important; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  :root { --sec-gap: 10px; }
+  .home-v7 .rail-hot .rail-head h2, .dc-head h2, .dps-bar h2, .pts-head h2, .dx-head h2, .cms h2, .dept.explore .dept-head h2, .g15-railonly .g15-rail-head h3 { font-size: 1.2rem !important; }
+  .bl-head h2 { font-size: 1.3rem !important; }
+  .lt-head h1 { font-size: 1.35rem; }
+  .home-v7 .rail-hot .rail-track { padding: 0 12px !important; }
+  .dps, .pts, .dx, .cms, .dept.explore, .store-band { padding: 10px !important; }
+}
+
+/* ---------- Brand mark and remaining off-palette details ---------- */
+.logo-mark rect { fill: var(--ac-charcoal); }
+.logo-mark path { fill: var(--ac-gold-soft); }
+.logo-mark circle { fill: var(--ac-gold); }
+.logo-word { color: var(--ac-charcoal) !important; }
+.logo-word b { color: var(--ac-gold-deep) !important; }
+.brand-light .logo-word, .ftr .logo-word { color: #f3e9d2 !important; }
+.brand-light .logo-word b, .ftr .logo-word b { color: var(--ac-gold-soft) !important; }
+.news-wave path { fill: #120e0a; }
+.catnav-item.is-gaming > a { color: var(--ac-ink-2) !important; }
+.catnav-item.is-gaming > a:hover { color: var(--ac-gold-deep) !important; }
+.card-p-price strong { color: var(--ac-charcoal); }
+.sc-text em { color: var(--ac-gold-deep) !important; }
+
+/* Computing showcase (Dell Precision): champagne stage instead of the blue blob, charcoal and gold actions */
+.dps-kicker { color: var(--ac-gold-deep) !important; }
+.dps-shape { background: radial-gradient(70% 70% at 35% 30%, #fff6dc 0%, #ecd49a 45%, #c99a3c 100%) !important; box-shadow: 0 30px 60px rgba(143, 100, 24, .25) !important; }
+.dps-btn { background: var(--ac-charcoal) !important; color: var(--ac-gold-soft) !important; border-radius: 999px !important; }
+.dps-btn2 { border-color: var(--ac-line) !important; border-radius: 999px !important; }
+.dps-cats a { background: #fff !important; border-color: #ddd6c8 !important; color: var(--ac-charcoal) !important; }
+.dps-cats a:hover { background: var(--ac-charcoal) !important; color: var(--ac-gold-soft) !important; }
+
+/* Phones & Tablets: soft blue field, charcoal type with one champagne word, charcoal buttons */
+.pts-hero { background: radial-gradient(60% 90% at 55% 50%, #fff 0%, rgba(255, 255, 255, 0) 60%), linear-gradient(120deg, #dfe8f5 0%, #eef3fa 50%, #f7f1e4 100%) !important; padding: 14px 22px !important; }
+.pts-kick { color: var(--ac-gold-deep) !important; }
+.pts-big { font-family: var(--ac-serif); font-weight: 700 !important; color: var(--ac-charcoal) !important; }
+.pts-big span { color: var(--ac-gold-deep) !important; font-style: italic; }
+.pts-btn { background: var(--ac-charcoal) !important; color: var(--ac-gold-soft) !important; border-radius: 999px !important; }
+.pts-btn2 { border-color: #d6dbe4 !important; color: var(--ac-charcoal) !important; border-radius: 999px !important; }
+.pts-tag { background: var(--ac-burgundy) !important; }
+.pts-cats a { border-color: #e2e6ee !important; color: var(--ac-charcoal) !important; }
+.pts-cat-img { background: var(--ac-softblue) !important; color: #2f4f7f !important; }
+.pts-cat-t em { color: var(--ac-gold-deep) !important; }
+.pts-wish { color: var(--ac-charcoal) !important; }
+
+/* Category Top Deals and sub-category accents: computing goes charcoal, silver and champagne */
+.td-computing, .dsc-computing, .bs-computing, .td-components-storage, .dsc-components-storage, .bs-components-storage { --t1: #2a221a; --t2: #8f6418; --t3: #1c1611; }
+.td-computing .td-all, .td-components-storage .td-all { color: var(--ac-charcoal) !important; background: var(--ac-grad-gold) !important; }
+.dsc-c4 { --c: var(--ac-bronze); } .dsc-c5 { --c: #2f4f7f; }
+.ru-banner { background: radial-gradient(90% 160% at 100% 0%, rgba(217, 154, 30, .45), transparent 60%), linear-gradient(120deg, #1c1611, #2a221a 50%, #3b2c1e) !important; }
+.ru-gaming .ru-banner { background: radial-gradient(80% 140% at 100% 0%, rgba(79, 125, 255, .45), transparent 60%), linear-gradient(120deg, #0a1030, #0d1534 50%, #1a1f52) !important; }
+.ru-more a, .ru-more { color: var(--ac-gold-deep) !important; }
+
+/* AutoCom's own ad tiles: navy and sky become night and champagne; violet stays for gaming */
+.tone-navy, .ad-cat.tone-navy { background: var(--ac-grad-night) !important; }
+.tone-sky, .ad-cat.tone-sky { background: linear-gradient(140deg, #2a3e5c, #4f6f99) !important; }
+
+/* Product page panels: ivory and champagne instead of pale blue */
+.hl-grid div { background: linear-gradient(180deg, #fffdf8, #f8f1e3) !important; border-color: var(--ac-line) !important; }
+.brand-box { background: radial-gradient(120% 120% at 100% 0%, var(--ac-cream), #fff 60%) !important; border-color: var(--ac-line) !important; }
+.pdp3-gallery .gallery-stage { background: radial-gradient(80% 70% at 50% 40%, #fbf6ea, #fff 70%) !important; }
+.rail-brand .rail-head { background: var(--ac-charcoal) !important; color: var(--ac-gold-soft) !important; }
