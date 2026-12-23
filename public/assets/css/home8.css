@@ -548,3 +548,36 @@
   .g15-slide .g15-ic { grid-row: auto; width: 20px; height: 20px; border-radius: 5px; } .g15-slide .g15-ic svg { width: 13px; height: 13px; }
   .g15-slide .g15-specs span:last-child { font-size: .62rem; white-space: nowrap; }
 }
+
+/* ---------- Your Recent Finds in Jumia's shopping-row format, AutoCom colours: a tinted rounded panel, bold heading with a
+   pill See All, white 183px cards 13px apart (169px on phones), full-width square image, two-line name, rating, price,
+   old price + discount badge on one line, round add button top right ---------- */
+.home-v7 .rail.rail-recent { background: #f6eedc; border-radius: 16px; box-shadow: none; border: 0; padding: 0 0 16px; overflow: hidden; }
+.home-v7 .rail-recent .rail-head { padding: 14px 16px 12px; align-items: center; }
+.home-v7 .rail-recent .rail-head h2 { font-size: 1.75rem; font-weight: 800; letter-spacing: -.01em; color: #1c1611; gap: 10px; }
+.home-v7 .rail-recent .rail-head h2 svg { color: #b8862b; width: 26px; height: 26px; }
+.home-v7 .rail-recent .rail-head p { display: none; }
+.home-v7 .rail-recent .rail-head .see-all { display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; border-radius: 999px; background: #1c1611; color: #f3dfae; font-size: .875rem; font-weight: 500; text-decoration: none; }
+.home-v7 .rail-recent .rail-head .see-all:hover { background: #b8862b; color: #1c1611; }
+.home-v7 .rail-recent .rail-track { grid-auto-columns: 183px; gap: 13px; padding: 0 16px; scroll-padding: 16px; }
+.home-v7 .rail-recent .card-p.cs-std { border-radius: 8px; box-shadow: none; }
+.home-v7 .rail-recent .card-p.cs-std:hover { box-shadow: 0 4px 14px rgba(60, 40, 10, .18); }
+.home-v7 .rail-recent .card-p.cs-std .card-p-media img { padding: 0; }
+.home-v7 .rail-recent .card-p-tags { display: none; }
+.home-v7 .rail-recent .card-p.cs-std .card-p-body { padding: 8px 8px 10px; }
+.home-v7 .rail-recent .card-p.cs-std .card-p-name, .home-v7 .rail-recent .card-p.cs-std .card-p-name a { color: #4b4640; }
+.home-v7 .rail-recent .card-p-rate .stars-bar { color: #d99a1e; }
+.home-v7 .rail-recent .card-p.cs-std .card-p-price strong { color: #1c1611; font-weight: 600; }
+.home-v7 .rail-recent .card-p.cs-std .badge-off { background: #9a6b12; color: #fff; font-weight: 500; padding: 2px 5px; }
+.home-v7 .rail-recent .card-p.cs-std .plus-btn { background: #1c1611; }
+.home-v7 .rail-recent .card-p.cs-std .plus-btn:hover, .home-v7 .rail-recent .card-p.cs-std:hover .plus-btn { background: #b8862b; color: #1c1611; }
+.home-v7 .rail-recent .rail-btn { background: #fff; color: #1c1611; box-shadow: 0 2px 10px rgba(0, 0, 0, .18); }
+.home-v7 .rail-recent .rail-empty, .home-v7 .rail-recent .rail-head + p { padding: 0 16px; }
+@media (max-width: 600px) {
+  .home-v7 .rail-recent .rail-head { padding: 12px 12px 10px; }
+  .home-v7 .rail-recent .rail-head h2 { font-size: 1.25rem; }
+  .home-v7 .rail-recent .rail-head h2 svg { width: 20px; height: 20px; }
+  .home-v7 .rail-recent .rail-head .see-all { padding: 7px 14px; font-size: .8rem; }
+  .home-v7 .rail-recent .rail-track { grid-auto-columns: 150px; gap: 8px; padding: 0 12px; scroll-padding: 12px; }
+  .home-v7 .rail.rail-recent { padding-bottom: 12px; }
+}
