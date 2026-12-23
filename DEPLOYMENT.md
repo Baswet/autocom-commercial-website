@@ -80,7 +80,7 @@ location ~ \.php$ { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $docum
   rollback = restore that copy. A brand-new subdomain can be rolled back by removing the subdomain and its folder.
 
 ### Deploy log — 17 Dec 2026
-* Created subdomain `autocom.germaineinstitute.ac.ke` → `/home2/germaine/autocom.germaineinstitute.ac.ke/public`, PHP ea-php82
+* Created subdomain `autocom.germaineinstitute.ac.ke` → `~/autocom.germaineinstitute.ac.ke/public`, PHP ea-php82
   (8.2.36; pdo_sqlite, gd+WebP, sodium, mbstring, fileinfo present). No other site, folder or setting was changed.
 * No pre-existing autocom folder/subdomain, so no backup was needed for this first release.
 * Uploaded 4 zips, extracted, removed the zips. `.env` written on the server (0600, fresh keys, SQLite, SITE_INDEXABLE=0).
@@ -92,21 +92,21 @@ location ~ \.php$ { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $docum
 * Pending: owner creates the admin in setup.php → then delete `public/setup.php` and `SETUP_TOKEN` from `.env`.
 
 ## 11. v2 storefront deploy — 17 Dec 2026
-- Backup taken first: `/home2/germaine/autocom-backups/autocom-2026-12-17-before-v2.zip` (includes the database and .env; kept outside the web root).
+- Backup taken first: `~/autocom-backups/autocom-2026-12-17-before-v2.zip` (includes the database and .env; kept outside the web root).
 - Uploaded the code and promo-image archives (from `git archive`, no .env), extracted them, deleted the archives, and re-applied PHP 8.2 and the HTTPS redirect.
 - setup.php "Run install" applied `003_market_prices.sql` and added 46 indicative prices, 25 category images and banner photos. No existing rows were overwritten.
 - Live smoke test: all pages return 200, no errors, no preview banner, and http redirects to https.
 - Still to do by the owner: create the admin in setup.php, then delete `public/setup.php` and remove `SETUP_TOKEN` from `.env`.
 
 ## 12. v3 storefront deploy — 18 Dec 2026
-- Backup taken first: `/home2/germaine/autocom-backups/autocom-2026-12-18-before-v3.zip` (39 MB, includes the database and .env; outside the web root).
+- Backup taken first: `~/autocom-backups/autocom-2026-12-18-before-v3.zip` (39 MB, includes the database and .env; outside the web root).
 - Uploaded only the files changed since v2 (from `git archive`, no .env) plus four archives of the similar-model photos (`public/assets/types/`, 434 files). Extracted them and deleted the archives. `public/.htaccess` was not replaced, so the PHP 8.2 handler and the HTTPS redirect are unchanged.
 - setup.php "Run install" applied 004 and 005; added 286 catalogue products and 248 descriptions; set 501 similar-model photos; added or refreshed 126 indicative prices; withdrew 3 v1 prices rejected on review. No customer data was touched.
 - Rollback: restore the backup zip above over the folder.
 - Still to do by the owner: create the admin in setup.php, then delete `public/setup.php` and remove `SETUP_TOKEN` from `.env`.
 
 ## 13. v4 deploy (pricing clean-up + banner library) — 18 Dec 2026
-- Backup taken first: `/home2/germaine/autocom-backups/autocom-2026-12-18-before-v4.zip` (68.8 MB, includes the database and .env; outside the web root).
+- Backup taken first: `~/autocom-backups/autocom-2026-12-18-before-v4.zip` (68.8 MB, includes the database and .env; outside the web root).
 - Uploaded the 49 files changed since v3 (`git archive`, no .env), extracted, deleted the archive; then `views/pages/privacy.php`.
 - Setup was already locked (the owner has created the admin), so the database update ran in cPanel Terminal with
   PHP 8.2: `bin/migrate.php`, `bin/seed.php`, `bin/seed-catalogue.php` (idempotent; only seeded prices and the exact
@@ -118,7 +118,7 @@ location ~ \.php$ { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $docum
 
 ## 14. v5 deploy (storefront experience redesign) — 18 Dec 2026
 - Commits d623ce9 (redesign) and 07c988a (overflow fix). 19 changed files, no schema change, no seed run.
-- Backup first: `/home2/germaine/autocom-backups/autocom-2026-12-18-before-v5.zip` (72.9 MB).
+- Backup first: `~/autocom-backups/autocom-2026-12-18-before-v5.zip` (72.9 MB).
 - Upload via File Manager API, extract, zip removed. `.env`, database and uploads untouched.
 - Live checks: sitemap crawl 640/640 URLs return 200; every product page shows a KSh price and the
   delivery & returns panel; no estimate/quotation wording, no PHP errors, no sample reviews on live;
@@ -128,7 +128,7 @@ location ~ \.php$ { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $docum
 ## 15. v6 deploy (design language v6 + marketplace) — 19 Dec 2026
 - Commits 4d2782e (count labels removed) and f10acc7 (v6). 66 changed files; no schema change.
   `bin/seed-demo-deals.php` was deliberately NOT uploaded (preview-only; it also refuses to run in production).
-- Backup first: `/home2/germaine/autocom-backups/autocom-2026-12-19-before-v6.zip` (72.9 MB).
+- Backup first: `~/autocom-backups/autocom-2026-12-19-before-v6.zip` (72.9 MB).
 - Upload via File Manager API, extract, zip removed. `.env`, database and uploads untouched.
 - Server: `php bin/seed-catalogue.php` via cPanel Terminal, output logged to
   `~/autocom-backups/seed-v6.log`: 14 car products added, 14 photos set, 14 display prices, exit 0.
@@ -141,7 +141,7 @@ location ~ \.php$ { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $docum
 ## 16. v7 deploy (homepage refinement, Jumia-style hierarchy) — 19 Dec 2026
 - Commit d1da9d6. 9 changed files (homepage, header, listing, gaming, brands page, controller, router, v6.css);
   no schema or catalogue change, so no seed run.
-- Backup first: `/home2/germaine/autocom-backups/autocom-2026-12-19-before-v7.zip` (75.0 MB).
+- Backup first: `~/autocom-backups/autocom-2026-12-19-before-v7.zip` (75.0 MB).
   Git tag `pre-home-refinement` marks the previous homepage in the repository.
 - Upload via File Manager API (new cPanel session after re-login), extract, zip removed.
 - Live checks: sitemap crawl 659/659 URLs return 200, every product priced, no demo/estimate wording or PHP
