@@ -170,8 +170,15 @@
       prev.hidden = track.scrollLeft < 8;
       next.hidden = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
     };
-    prev.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth * 0.9, behavior: 'smooth' }));
-    next.addEventListener('click', () => track.scrollBy({ left: track.clientWidth * 0.9, behavior: 'smooth' }));
+    const how = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+    prev.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth * 0.9, behavior: how() }));
+    next.addEventListener('click', () => track.scrollBy({ left: track.clientWidth * 0.9, behavior: how() }));
+    // Keyboard: arrow keys scroll the focused row.
+    track.addEventListener('keydown', (e) => {
+      if (e.target !== track) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: track.clientWidth * 0.6, behavior: how() }); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -track.clientWidth * 0.6, behavior: how() }); }
+    });
     track.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update();

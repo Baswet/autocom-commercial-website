@@ -47,9 +47,42 @@ $treeBy = array_column($tree, null, 'slug');
   </aside>
   </div>
 
-  <?php if ($xmas): ?><?= \App\Core\View::partial('partials/xmas-duo', ['b' => $xmas]) ?><?php endif; ?>
+  <?= \App\Core\View::partial('partials/hp-advert', ['p' => $hpAd]) ?>
 
-  <?= \App\Core\View::partial('partials/dept-mosaic', ['tree' => $tree, 'catThumbs' => $catThumbs]) ?>
+  <?= \App\Core\View::partial('partials/essentials', ['b' => $essentials]) ?>
+
+  <section class="rail rail-recent" aria-labelledby="rf-h">
+    <header class="rail-head">
+      <div class="rail-title"><h2 id="rf-h"><?= icon('clock', 22) ?> Your Recent Finds</h2><p>Products you looked at recently.</p></div>
+      <a class="see-all" href="/recent">See All <?= icon('arrow-right', 18) ?></a>
+    </header>
+    <?php if ($recent): ?>
+    <div class="rail-body">
+      <button class="rail-btn rail-prev" type="button" aria-label="Scroll left" hidden><?= icon('chevron-left', 22) ?></button>
+      <div class="rail-track" tabindex="0" aria-label="Recently viewed products"><?php foreach ($recent as $p): ?><?= $card($p) ?><?php endforeach; ?></div>
+      <button class="rail-btn rail-next" type="button" aria-label="Scroll right" hidden><?= icon('chevron-right', 22) ?></button>
+    </div>
+    <?php else: ?>
+    <p class="rf-empty"><?= icon('eye', 20) ?> <span>Products you view will appear here, so you can find them again quickly.</span> <a href="/shop">Start browsing <?= icon('arrow-right', 14) ?></a></p>
+    <?php endif; ?>
+  </section>
+
+  <?php if ($hot): $fe = $flashPromo['ends_at'] ?? null; ?>
+  <section class="rail rail-hot" aria-labelledby="hd-h">
+    <header class="rail-head<?= $fe ? ' fx-edge' : '' ?>">
+      <div class="rail-title"><h2 id="hd-h"><?= icon('fire', 22) ?> Hot Deals</h2><p>Laptop prices first, plus a few more genuine Christmas offers.</p></div>
+      <?php if ($fe): ?><div class="flash-timer" data-ends="<?= e(date('c', strtotime($fe))) ?>" aria-label="Time left"><span><b data-d>--</b><small>days</small></span><span><b data-h>--</b><small>hrs</small></span><span><b data-m>--</b><small>min</small></span><span><b data-s>--</b><small>sec</small></span></div><?php endif; ?>
+      <a class="see-all" href="/deals">See All <?= icon('arrow-right', 18) ?></a>
+    </header>
+    <div class="rail-body">
+      <button class="rail-btn rail-prev" type="button" aria-label="Scroll left" hidden><?= icon('chevron-left', 22) ?></button>
+      <div class="rail-track" tabindex="0" aria-label="Hot deals"><?php foreach ($hot as $p): ?><?= $card($p) ?><?php endforeach; ?></div>
+      <button class="rail-btn rail-next" type="button" aria-label="Scroll right" hidden><?= icon('chevron-right', 22) ?></button>
+    </div>
+  </section>
+  <?php endif; ?>
+
+  <?= \App\Core\View::partial('partials/dept-circles', ['tree' => $tree]) ?>
 
   <?= \App\Core\View::partial('partials/promo-bento') ?>
 
@@ -68,48 +101,13 @@ $treeBy = array_column($tree, null, 'slug');
     </a>
   </section>
 
-  <?php if ($xmas): ?><?= \App\Core\View::partial('partials/xmas-mag', ['b' => $xmas]) ?><?php endif; ?>
-
-  <?php if ($deals): $fe = $flashPromo['ends_at'] ?? null; $fd = $dealsAreReal ? deal_info($deals[0]) : null; ?>
-  <section class="flash<?= $dealsAreReal ? '' : ' flash-featured' ?>" aria-labelledby="flash-h">
-    <header class="flash-head<?= $fe ? ' fx-edge' : '' ?>">
-      <div class="flash-title-wrap">
-        <span class="flash-bolt" aria-hidden="true"><?= icon($dealsAreReal ? 'bolt' : 'star', 22) ?></span>
-        <h2 id="flash-h" class="flash-title"><?= $dealsAreReal ? ($fe ? 'Flash Sales <span class="flash-live">| Live Now</span>' : 'Top Deals') : 'Featured Products' ?></h2>
-        <span class="flash-sub"><?= $dealsAreReal ? e($fd['title'] ?: 'Genuine price drops') : 'Hand-picked by the AutoCom team' ?><?php if ($fd && $fd['demo']): ?> <span class="tag tag-demo">Demo deal</span><?php endif; ?></span>
-      </div>
-      <?php if ($fe): ?><div class="flash-timer" data-ends="<?= e(date('c', strtotime($fe))) ?>" aria-label="Time left"><span><b data-d>--</b><small>days</small></span><span><b data-h>--</b><small>hrs</small></span><span><b data-m>--</b><small>min</small></span><span><b data-s>--</b><small>sec</small></span></div><?php endif; ?>
-      <a class="flash-all" href="<?= $dealsAreReal ? '/deals' : '/shop' ?>">See all <?= icon('arrow-right', 16) ?></a>
-    </header>
-    <div class="flash-track">
-      <?php foreach ($deals as $p): ?><?= $card($p) ?><?php endforeach; ?>
-    </div>
-  </section>
-  <?php endif; ?>
 
 
-  <?= \App\Core\View::partial('partials/dept-x', ['id' => 'computers', 'kicker' => 'Computing', 'title' => 'Laptops & Computers', 'desc' => 'Business, student and Apple laptops, desktops and mini PCs.', 'href' => '/category/computing', 'items' => $depts['computers'], 'layout' => 'split', 'theme' => 'blue', 'dept' => $treeBy['computing'] ?? null, 'wish' => $wish]) ?>
+  <?= \App\Core\View::partial('partials/dell-showcase', ['p' => $dellAd, 'items' => $depts['computers'], 'wish' => $wish]) ?>
 
-  <?= \App\Core\View::partial('partials/compare') ?>
+  <?= \App\Core\View::partial('partials/g15-poster', ['p' => $g15, 'items' => $gamingSet, 'wish' => $wish]) ?>
 
-  <?php if (count($gamingSet) >= 5): ?>
-  <section class="gz full-bleed sep-angle" aria-labelledby="gz-h">
-    <div class="wrap gz-in">
-      <header class="gz-head">
-        <span class="sec-kicker">Gaming Zone</span>
-        <h2 id="gz-h">Level up your setup</h2>
-        <p>Consoles, RTX laptops, controllers and headsets.</p>
-        <a class="btn btn-neon" href="/gaming">Enter the Gaming Zone <?= icon('arrow-right', 16) ?></a>
-      </header>
-      <div class="gz-grid">
-        <div class="gz-big fx-edge"><?= $tile($gamingSet[0], 'lg') ?></div>
-        <?php foreach (array_slice($gamingSet, 1) as $p): ?><?= $tile($p) ?><?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-  <?php endif; ?>
-
-  <?= \App\Core\View::partial('partials/dept-x', ['id' => 'phones', 'kicker' => 'Phones & Tablets', 'title' => 'Smartphones & Tablets', 'desc' => '', 'href' => '/category/phones-tablets', 'items' => $depts['phones'], 'layout' => 'spotlight', 'theme' => 'sun', 'dept' => $treeBy['phones-tablets'] ?? null, 'wish' => $wish]) ?>
+  <?= \App\Core\View::partial('partials/phones-show', ['items' => $phoneShow, 'cats' => $phoneCats, 'wish' => $wish]) ?>
 
   <?= \App\Core\View::partial('partials/stock-ad', ['shopPhoto' => $shopPhoto]) ?>
 
@@ -123,7 +121,7 @@ $treeBy = array_column($tree, null, 'slug');
 
   <?= \App\Core\View::partial('partials/reel-ad') ?>
   <?= \App\Core\View::partial('partials/dept-x', ['id' => 'acc', 'slug' => 'accessories-peripherals', 'kicker' => 'Accessories & Peripherals', 'title' => 'Finish Your Setup', 'href' => '/category/accessories-peripherals', 'items' => [], 'layout' => 'pop', 'theme' => 'mint', 'dept' => $treeBy['accessories-peripherals'] ?? null, 'wish' => $wish]) ?>
-  <?= \App\Core\View::partial('partials/dept-x', ['id' => 'cams', 'slug' => 'cameras-photography', 'kicker' => 'Cameras & Drones', 'title' => 'Capture Every Moment', 'href' => '/category/cameras-photography', 'items' => [], 'layout' => 'spotlight', 'theme' => 'photo', 'dept' => $treeBy['cameras-photography'] ?? null, 'wish' => $wish]) ?>
+  <?= \App\Core\View::partial('partials/cams-strip', ['tree' => $tree, 'wish' => $wish]) ?>
 
   <?php if ($tabs): ?>
   <section class="dept tone-teal explore" aria-labelledby="ex-h" data-tabs>
@@ -133,21 +131,18 @@ $treeBy = array_column($tree, null, 'slug');
     </div>
     <?php foreach ($tabs as $i => $x): ?>
       <div class="ex-panel" role="tabpanel" id="ex-p-<?= e($x['slug']) ?>" aria-labelledby="ex-t-<?= e($x['slug']) ?>"<?= $i ? ' hidden' : '' ?>>
-        <div class="dept-row"><?php foreach ($x['items'] as $p): ?><?= $card($p) ?><?php endforeach; ?></div>
+        <div class="rail-body ex-rail">
+          <button class="rail-btn rail-prev" type="button" aria-label="Scroll left" hidden><?= icon('chevron-left', 22) ?></button>
+          <div class="rail-track" tabindex="0" aria-label="<?= e($x['label']) ?> products"><?php foreach ($x['items'] as $p): ?><?= $card($p) ?><?php endforeach; ?></div>
+          <button class="rail-btn rail-next" type="button" aria-label="Scroll right" hidden><?= icon('chevron-right', 22) ?></button>
+        </div>
         <a class="dept-all ex-all" href="/category/<?= e($x['slug']) ?>">Shop all <?= e($x['label']) ?> <?= icon('arrow-right', 16) ?></a>
       </div>
     <?php endforeach; ?>
   </section>
   <?php endif; ?>
 
-  <?php if ($recent): ?><?= \App\Core\View::partial('partials/rail', ['title' => 'Pick Up Where You Left Off', 'items' => $recent, 'link' => null, 'theme' => 'warm', 'wish' => $wish]) ?><?php endif; ?>
-
-  <?php if ($brands): ?>
-  <section class="dept tone-paper brand-strip" aria-labelledby="brand-h">
-    <header class="dept-head"><div><h2 id="brand-h">Featured Brands</h2><p>Shop by the brands you trust.</p></div><a class="dept-all" href="/brands">All brands <?= icon('arrow-right', 16) ?></a></header>
-    <ul class="brand-tiles"><?php foreach ($brands as $b): ?><li><a href="/shop?brand[]=<?= e(rawurlencode($b['brand'])) ?>"><?= e($b['brand']) ?></a></li><?php endforeach; ?></ul>
-  </section>
-  <?php endif; ?>
+  <?= \App\Core\View::partial('partials/brand-logos', ['logos' => $brandLogos, 'total' => $brandTotal]) ?>
 
   <section class="store-band" aria-labelledby="store-h">
     <?php if ($shopPhoto): ?><img class="store-photo" src="/<?= e($shopPhoto['image_path']) ?>" alt="<?= e($shopPhoto['image_alt']) ?>" width="480" height="320" loading="lazy"><?php endif; ?>

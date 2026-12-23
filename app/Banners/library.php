@@ -28,12 +28,12 @@ return [
             'text' => 'Beautifully made devices for the desk, the sofa and everything in between.', 'label' => 'Shop accessories', 'url' => '/category/accessories-peripherals',
             'art' => [['cut/mx-master-3s.webp', 'a-main', 'Logitech MX Master 3S mouse'], ['cut/apple-tv-4k.webp', 'a-side', 'Apple TV 4K']],
             'chips' => ['logitech-mx-master-3s-wireless-mouse', 'apple-tv-4k-3rd-generation']],
-        ['key' => 'h-gaming', 'style' => 'gaming', 'eyebrow' => 'Gaming Zone', 'title' => 'Power Your Gaming Experience',
-            'text' => 'Consoles, pro controllers, RTX laptops and RGB gear for every kind of player.', 'label' => 'Enter Gaming Zone', 'url' => '/gaming',
-            'label2' => 'Consoles', 'url2' => '/category/consoles', 'bg' => 'bg/gaming-setup.webp',
-            // The original HP Collection artwork is the Gaming Zone's dominant visual (moved here from the former HP campaign block).
-            'art' => [['campaigns/hp-collection.webp', 'a-hpc', 'The HP laptop collection: three HP laptops floating above a gold stage']],
-            'chips' => []],
+        ['key' => 'h-gaming', 'style' => 'gaming', 'eyebrow' => 'GAMING ZONE', 'title' => 'POWER YOUR GAMING EXPERIENCE', 'em' => 'GAMING EXPERIENCE',
+            'text' => 'Consoles, pro controllers, RTX laptops and RGB gear for every kind of player.', 'label' => 'ENTER GAMING ZONE', 'url' => '/gaming',
+            'label2' => 'CONSOLES', 'url2' => '/category/consoles',
+            // The HP Collection artwork is the full-bleed background of the whole advert; all text sits over it.
+            'bg' => 'campaigns/hp-collection.webp', 'bgAlt' => 'The HP laptop collection: three HP laptops floating above a gold stage',
+            'art' => [], 'chips' => []],
         ['key' => 'h-smart', 'style' => 'bold', 'eyebrow' => 'Best value picks', 'title' => 'Smart Choices. Better Technology.',
             'text' => 'Hand-picked tech across every budget — see the price, add to cart, we call to arrange collection or delivery.', 'label' => 'See today’s picks', 'url' => '/deals',
             'products' => ['samsung-galaxy-a55-5g-256gb', 'logitech-mx-master-3s-wireless-mouse', 'nintendo-switch-oled-model', 'apple-airpods-pro-2nd-generation-usb-c']],

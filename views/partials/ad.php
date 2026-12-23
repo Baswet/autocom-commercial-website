@@ -18,17 +18,18 @@ $lazy = !empty($first) ? ' fetchpriority="high"' : ' loading="lazy"';
 ?>
 <?php if ($as === 'hero'): ?>
 <article class="slide hx hx-<?= e($b['style']) ?> ad-<?= e($b['key']) ?><?= !empty($b['tone']) ? ' tone-' . e($b['tone']) : '' ?>" aria-roledescription="slide" aria-label="<?= e($label ?? $b['title']) ?>">
-  <?php if (!empty($b['bg'])): ?><img class="hx-bg" src="<?= e($img($b['bg'])) ?>" alt=""<?= $wh($b['bg']) ?><?= $lazy ?>><?php endif; ?>
+  <?php if (!empty($b['bg'])): ?><img class="hx-bg" src="<?= e($img($b['bg'])) ?>" alt="<?= e($b['bgAlt'] ?? '') ?>"<?= $wh($b['bg']) ?><?= $lazy ?>><?php if (!empty($b['bgAlt'])): ?><img class="hx-bg-sharp" src="<?= e($img($b['bg'])) ?>" alt=""<?= $wh($b['bg']) ?><?= $lazy ?>><?php endif; ?><?php endif; ?>
   <span class="hx-deco" aria-hidden="true"></span>
   <div class="hx-copy">
     <p class="hx-eyebrow"><?= e($b['eyebrow']) ?></p>
-    <h2 class="hx-h"><?= e($b['title']) ?></h2>
+    <h2 class="hx-h"><?= !empty($b['em']) ? str_replace(e($b['em']), '<span class="hx-em">' . e($b['em']) . '</span>', e($b['title'])) : e($b['title']) ?></h2>
     <p class="hx-text"><?= e($b['text']) ?></p>
     <p class="hx-actions">
       <a class="btn hx-cta" href="<?= e($b['url']) ?>"><?= e($b['label']) ?> <?= icon('arrow-right', 18) ?></a>
       <?php if (!empty($b['url2'])): ?><a class="btn hx-cta2" href="<?= e($b['url2']) ?>"><?= e($b['label2']) ?></a><?php endif; ?>
     </p>
   </div>
+  <?php if (!empty($b['art']) || !empty($b['productItems']) || !empty($b['chipItems'])): ?>
   <div class="hx-art">
     <?php foreach ($b['art'] ?? [] as [$src, $cls, $alt]): ?><img class="<?= e($cls) ?>" src="<?= e($img($src)) ?>" alt="<?= e($alt) ?>"<?= $wh($src) ?><?= $lazy ?>><?php endforeach; ?>
     <?php if (!empty($b['productItems'])): ?>
@@ -40,6 +41,7 @@ $lazy = !empty($first) ? ' fetchpriority="high"' : ' loading="lazy"';
     <?php endif; ?>
     <?php if (!empty($b['chipItems'])): ?><div class="hx-chips"><?php foreach ($b['chipItems'] as $p): ?><?= $chip($p) ?><?php endforeach; ?></div><?php endif; ?>
   </div>
+  <?php endif; ?>
 </article>
 
 <?php elseif ($as === 'strip'): ?>

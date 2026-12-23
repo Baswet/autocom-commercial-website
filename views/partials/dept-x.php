@@ -37,13 +37,23 @@ if (in_array($layout, ['spotlight', 'mosaic'], true)) {
     }
     $items = array_values($items);
 }
-$max = ['flip' => 8, 'pop' => 6, 'split' => 8, 'spotlight' => 4, 'cinema' => 6, 'list' => 6, 'mosaic' => 6][$layout] ?? 6;
+$max = ['flip' => 10, 'pop' => 10, 'split' => 10, 'spotlight' => 8, 'cinema' => 10, 'list' => 10, 'mosaic' => 10][$layout] ?? 10;
 $items = array_slice($items, 0, $max);
 $chips = function () use ($subs, $href, $title): string {
     ob_start(); ?>
     <ul class="dx-subs" aria-label="<?= e($title) ?> categories">
       <?php foreach ($subs as $s): ?><li><a href="/category/<?= e($s['slug']) ?>"><?= e($s['name']) ?></a></li><?php endforeach; ?>
     </ul>
+    <?php return (string) ob_get_clean();
+};
+// Product rows scroll horizontally (Jumia-style): arrows on desktop, swipe on touch, the next card peeking in.
+$grid = function () use ($items, $card, $title): string {
+    ob_start(); ?>
+    <div class="rail-body dx-rail">
+      <button class="rail-btn rail-prev" type="button" aria-label="Scroll left" hidden><?= icon('chevron-left', 22) ?></button>
+      <div class="dx-grid rail-track" tabindex="0" aria-label="<?= e($title) ?> products"><?php foreach ($items as $p): ?><?= $card($p) ?><?php endforeach; ?></div>
+      <button class="rail-btn rail-next" type="button" aria-label="Scroll right" hidden><?= icon('chevron-right', 22) ?></button>
+    </div>
     <?php return (string) ob_get_clean();
 };
 $big = function (array $p, string $cls) {
@@ -72,7 +82,7 @@ $big = function (array $p, string $cls) {
     <a class="dx-cta" href="<?= e($href) ?>">Shop all <?= icon('arrow-right', 16) ?></a>
     <?php if (!empty($art)): ?><img class="dx-id-art" src="/assets/banners/<?= e($art) ?>" alt="" width="600" height="400" loading="lazy" decoding="async"><?php endif; ?>
   </div>
-  <div class="dx-grid"><?php foreach ($items as $p): ?><?= $card($p) ?><?php endforeach; ?></div>
+  <?= $grid() ?>
 <?php else: ?>
   <header class="dx-head">
     <div class="dx-titles">
@@ -85,15 +95,15 @@ $big = function (array $p, string $cls) {
   <?php if ($layout === 'spotlight'): ?>
     <div class="dx-body">
       <?= $lead ? $big($lead, 'dx-lead') : '' ?>
-      <div class="dx-grid"><?php foreach ($items as $p): ?><?= $card($p) ?><?php endforeach; ?></div>
+      <?= $grid() ?>
     </div>
   <?php elseif ($layout === 'mosaic'): ?>
     <div class="dx-body">
-      <div class="dx-grid"><?php foreach ($items as $p): ?><?= $card($p) ?><?php endforeach; ?></div>
+      <?= $grid() ?>
       <?= $lead ? $big($lead, 'dx-lead dx-lead-dark') : '' ?>
     </div>
   <?php else: ?>
-    <div class="dx-grid"><?php foreach ($items as $p): ?><?= $card($p) ?><?php endforeach; ?></div>
+    <?= $grid() ?>
   <?php endif; ?>
 <?php endif; ?>
 </section>

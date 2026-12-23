@@ -71,16 +71,40 @@ final class StoreController
             }
             return true;
         }));
-        $deals = $fresh($dealRows, 12);
+        $deals = array_slice($dealRows, 0, 12); // kept for the 'deals are real' flag; the homepage shows Hot Deals instead
         $dealsAreReal = (bool) $deals;
         if (!$deals) {
             $featured = array_values(array_filter(Products::rail(['flag' => 'featured', 'priced' => true], 40), fn ($p) => !in_array((int) $p['category_id'], $phoneIds, true)));
             $deals = $fresh($featured, 12, 2);
         }
 
-        $gamingSet = $fresh(Products::rail(['categories' => $ids('consoles', 'controllers-console-accessories', 'gaming-laptops', 'gaming-headsets', 'vr-headsets', 'gaming-monitors'), 'priced' => true], 40), 7, 2);
+        // Poster products (HP advert, Dell Precision showcase, Dell G15 poster) appear once, in their own posters.
+        $hpAd = Products::findPublic('hp-probook-450-g10-laptop');
+        $dellAd = Products::findPublic('dell-precision-7540-mobile-workstation');
+        $g15 = Products::findPublic('dell-g15-5530-gaming-laptop');
+        // The Considered Essentials band (MX Master 3S, Apple TV 4K) also counts as shown.
+        $essX = [Products::findPublic('logitech-mx-master-3s-wireless-mouse'), Products::findPublic('apple-tv-4k-3rd-generation')];
+        foreach ([$hpAd, $dellAd, $g15, ...$essX] as $x) {
+            if ($x) {
+                $shown[] = (int) $x['id'];
+            }
+        }
+
+        // Hot Deals: laptops lead. Genuine promotional prices first (biggest saving first), then laptops at their normal
+        // price (no deal label), then a few genuine deals from other departments.
+        $lapIds = $ids('laptops', 'business-laptops', 'macbooks', 'chromebooks', 'gaming-laptops');
+        $lapDeals = array_values(array_filter(Products::rail(['categories' => $lapIds, 'flag' => 'offers', 'priced' => true], 60), 'deal_info'));
+        usort($lapDeals, fn ($a, $b) => deal_info($b)['off'] <=> deal_info($a)['off']);
+        $hot = $fresh($lapDeals, 9, 3);
+        if (count($hot) < 9) {
+            $hot = array_merge($hot, $fresh(Products::rail(['categories' => $lapIds, 'priced' => true], 60), 9 - count($hot), 3));
+        }
+        $otherDeals = array_values(array_filter($dealRows, fn ($p) => !in_array((int) $p['category_id'], $lapIds, true) && !in_array((int) $p['category_id'], $phoneIds, true)));
+        $hot = array_merge($hot, $fresh($otherDeals, 3, 1));
+
+        $gamingSet = $fresh(Products::rail(['categories' => $ids('consoles', 'controllers-console-accessories', 'gaming-laptops', 'gaming-headsets', 'vr-headsets', 'gaming-monitors'), 'priced' => true], 40), 10, 2);
         $depts = [
-            'computers' => $fresh($pool(['laptops', 'business-laptops', 'macbooks', 'desktops-workstations', 'all-in-one-mini-pcs', 'chromebooks']), 10, 2),
+            'computers' => $fresh($pool(['laptops', 'business-laptops', 'macbooks', 'desktops-workstations', 'all-in-one-mini-pcs', 'chromebooks']), 12, 2),
             'phones' => $fresh($pool(['smartphones', 'iphones', 'tablets']), 6, 2),
             'tvs' => $fresh($pool(['televisions', 'tft-led-screens', 'portable-monitors', 'projectors']), 10, 3),
             'car' => $fresh($pool(['car-electronics']), 6, 2),
@@ -112,7 +136,48 @@ final class StoreController
             }
         }
         // Hero: drop the two phone-only campaigns so phones don't dominate the first screen.
+        // "Considered essentials" leaves the rotation and sits as its own band directly under the hero.
         $hero = array_values(array_filter(\App\Repositories\Banners::hero(), fn ($b) => !in_array($b['key'] ?? '', ['h-phone', 'h-latest'], true)));
+        $essentials = null;
+        foreach ($hero as $k => $b) {
+            if (($b['key'] ?? '') === 'h-lifestyle') {
+                $essentials = $b;
+                unset($hero[$k]);
+            }
+        }
+        $hero = array_values($hero);
+
+        // Phones & Tablets showcase: the named products, read from the catalogue so prices and photos stay live.
+        $phoneShow = [];
+        foreach (['samsung-galaxy-s24-ultra-256gb', 'samsung-galaxy-a55-5g-256gb', 'apple-iphone-16-128gb', 'modio-m129-8-inch-5g-wi-fi-android-tablet-with-keyboard'] as $slug) {
+            if (($p = Products::findPublic($slug)) && shown_price($p) !== null) {
+                $phoneShow[] = $p;
+            }
+        }
+        $phoneCats = [];
+        foreach ([['smartphones', 'Android Smartphones', 'samsung-galaxy-s24-ultra-256gb'], ['iphones', 'iPhones', 'apple-iphone-16-128gb'], ['feature-phones', 'Feature Phones', null], ['tablets', 'Tablets', 'modio-m129-8-inch-5g-wi-fi-android-tablet-with-keyboard'], ['smartwatches-wearables', 'Smartwatches & Wearables', null]] as [$slug, $label, $pick]) {
+            $c = Catalog::category($slug);
+            if (!$c) {
+                continue;
+            }
+            $img = null;
+            $pp = $pick ? Products::findPublic($pick) : null;
+            if ($pp && !empty($pp['thumb'])) {
+                $img = $pp['thumb'];
+            } else {
+                foreach (Products::rail(['categories' => Catalog::idsWithChildren((int) $c['id']), 'priced' => true], 12) as $r) {
+                    if (!empty($r['thumb']) && str_starts_with((string) $r['thumb'], 'uploads/')) {
+                        $img = $r['thumb'];
+                        break;
+                    }
+                }
+            }
+            $phoneCats[] = ['slug' => $slug, 'label' => $label, 'img' => $img ?: ($c['image_path'] ?? null)];
+        }
+        foreach ($phoneShow as $p) {
+            $shown[] = (int) $p['id'];
+        }
+
 
         View::render('pages/home', [
             'meta' => [
@@ -124,6 +189,15 @@ final class StoreController
             'catThumbs' => $catThumbs,
             'newThumb' => $newThumb ?? ($newest[0]['thumb'] ?? null),
             'heroAds' => $hero,
+            'essentials' => $essentials,
+            'hot' => $hot,
+            'phoneShow' => $phoneShow,
+            'phoneCats' => $phoneCats,
+            'brandLogos' => self::brandLogos(),
+            'brandTotal' => count(Products::brands()),
+            'hpAd' => $hpAd,
+            'dellAd' => $dellAd,
+            'g15' => $g15,
             'flashPromo' => $dealsAreReal ? $flashPromo : null,
             'deals' => $deals,
             'dealsAreReal' => $dealsAreReal,
@@ -133,6 +207,16 @@ final class StoreController
             'brands' => array_slice(Products::brands(), 0, 12),
             'recent' => Products::byIdsOrdered(array_slice($_SESSION['recent'] ?? [], 0, 12)),
             'shopPhoto' => DB::one("SELECT image_path, image_alt FROM hero_slides WHERE image_alt LIKE '%AutoCom shop%' AND image_path IS NOT NULL ORDER BY sort_order LIMIT 1"),
+        ]);
+    }
+
+    /** Recently viewed products (session), linked from "Your Recent Finds" on the homepage. */
+    public function recent(): void
+    {
+        View::render('pages/recent', [
+            'meta' => ['title' => 'Your Recent Finds | ' . brand_name(), 'noindex' => true, 'canonical' => '/recent'],
+            'items' => Products::byIdsOrdered(array_slice($_SESSION['recent'] ?? [], 0, 24)),
+            'breadcrumbs' => [['Home', '/'], ['Your Recent Finds', null]],
         ]);
     }
 
@@ -225,6 +309,35 @@ final class StoreController
     }
 
     /** Category shortcuts per department: its own categories plus closely related ones from other departments (only those that exist). */
+    /** Brand → logo file (public/assets/brands), for brands that have published products. Order: the original twelve, then by product count. */
+    public static function brandLogos(): array
+    {
+        $first = ['HP', 'Samsung', 'Apple', 'Lenovo', 'TP-Link', 'Dell', 'Logitech', 'Sony', 'ASUS', 'Hikvision', 'Canon', 'Xiaomi'];
+        $counts = [];
+        foreach (Products::brands() as $b) {
+            $counts[$b['brand']] = (int) ($b['n'] ?? $b['count'] ?? 1);
+        }
+        $out = [];
+        foreach ($counts as $brand => $n) {
+            $slug = trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower($brand)), '-');
+            foreach (['svg', 'png'] as $ext) {
+                if (is_file(BASE_PATH . '/public/assets/brands/' . $slug . '.' . $ext)) {
+                    $out[$brand] = ['brand' => $brand, 'logo' => 'brands/' . $slug . '.' . $ext, 'n' => $n];
+                    break;
+                }
+            }
+        }
+        uksort($out, function ($a, $b) use ($first, $out) {
+            $ia = array_search($a, $first, true);
+            $ib = array_search($b, $first, true);
+            if ($ia !== false || $ib !== false) {
+                return ($ia === false ? 99 : $ia) <=> ($ib === false ? 99 : $ib);
+            }
+            return $out[$b]['n'] <=> $out[$a]['n'];
+        });
+        return array_values($out);
+    }
+
     private const SHORTCUTS = [
         'phones-tablets' => ['smartphones', 'iphones', 'tablets', 'smartwatches-wearables', 'earbuds-audio', 'headphones', 'mobile-accessories', 'feature-phones'],
         'computing' => ['laptops', 'business-laptops', 'macbooks', 'chromebooks', 'desktops-workstations', 'all-in-one-mini-pcs', 'tft-led-screens', 'keyboards-mice', 'internal-ssds', 'external-storage', 'laptop-accessories', 'servers'],

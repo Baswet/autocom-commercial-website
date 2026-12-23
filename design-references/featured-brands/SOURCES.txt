@@ -1,0 +1,6 @@
+Featured Brands references (captured 2026-12-23)
+SELECTED BLUEPRINT: Nuvio "Trusted Partners Worldwide" - https://dribbble.com/shots/27554957-Nuvio-E-commerce-Landing-Page-Electronics-Shopify-Store
+   (dribbble-nuvio.png, crop nuvio-trusted-partners-crop.png): centred heading + one-line text, a row of slightly overlapping pale-grey circles,
+   each holding a full-colour logo, ending with an "12+ MORE BRANDS" bubble.
+Also studied: https://www.foldbyfold.co/sections/electronics (foldbyfold-electronics.png), https://dribbble.com/shots/26905713-Electronics-eCommerce-Website-UI-Design (dribbble-electron.png),
+https://webflow.com/templates/html/givolt-website-template (webflow-givolt.png), https://www.jumia.co.ke/ (official-store logo row).

@@ -1,0 +1,8 @@
+Phones & Tablets references (captured 2026-12-23 from Pinterest search 'smartphone ecommerce website design')
+
+MAIN: https://www.pinterest.com/pin/1135399756094126507/  (MobiStore 'Upgrade Your World')
+ - light stage, large phone left of centre with a floating name/price card, compact heading, Shop all on the right
+ - 'Shop by category' row of image tiles with labels
+ - featured products row of white cards with large images
+SECONDARY: https://www.pinterest.com/pin/1130192469035883448/  (MobileX)
+ - pale blue gradient stage, discount badge, category tiles with product photos

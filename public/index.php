@@ -51,6 +51,7 @@ $r = new Router();
 $r->get('/', [StoreController::class, 'home']);
 $r->get('/categories', [StoreController::class, 'allCategories']);
 $r->get('/brands', [StoreController::class, 'brands']);
+$r->get('/recent', [StoreController::class, 'recent']);
 $r->get('/shop', [StoreController::class, 'shop']);
 $r->get('/search', [StoreController::class, 'shop']);
 $r->get('/category/{slug}', [StoreController::class, 'category']);

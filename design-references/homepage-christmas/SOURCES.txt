@@ -1,0 +1,8 @@
+Homepage flow + Christmas department circles (captured 2026-12-23)
+- https://www.jumia.co.ke/  (jumia-home-full-1440.png, jumia-home-upper-1440.png, jumia-home-deals-1440.png, jumia-home-mobile-390.png, jumia-home-mobile-upper-390.png)
+   hero ~350px tall; product rail cards ~185px wide, 12px gap, coloured panel with "See All" pill; category circles ~185px with a thin red ring and a holly sprig at the lower right, green labels on a pale mint panel, 6 per row
+- https://www.jumia.co.ke/smartphones/  (jumia-smartphones-1440.png)
+- https://dribbble.com/shots/27926447-Umino-Christmas-Shopify-Store-Homepage  (dribbble-umino-christmas.png)
+- https://www.pinterest.com/pin/1149543873673643895/  alternating red/green circles with a soft snowflake pattern
+- https://www.pinterest.com/pin/4595360587223979584/  red badge, gold ring, holly sprig at the base
+- https://www.pinterest.com/pin/317714948734611747/  soft-ring sticker circles (double ring)

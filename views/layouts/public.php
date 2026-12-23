@@ -30,8 +30,10 @@ $noindex = !empty($meta['noindex']) || !is_prod() || \App\Core\Env::get('SITE_IN
 <link rel="stylesheet" href="<?= e(asset('css/experience.css')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/v6.css')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/campaigns.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset('css/home8.css')) ?>">
 <script src="<?= e(asset('js/store.js')) ?>" defer></script>
 <script src="<?= e(asset('js/campaigns.js')) ?>" defer></script>
+<script src="<?= e(asset('js/home8.js')) ?>" defer></script>
 <?= \App\Core\View::partial('partials/structured-data', get_defined_vars()) ?>
 </head>
 <body>
