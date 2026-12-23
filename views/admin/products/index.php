@@ -10,6 +10,8 @@
   <select id="ps" name="status"><option value="">All statuses</option><?php foreach (['published' => 'Published', 'draft' => 'Draft', 'archived' => 'Archived'] as $k => $l): ?><option value="<?= $k ?>"<?= $filters['status'] === $k ? ' selected' : '' ?>><?= $l ?></option><?php endforeach; ?></select>
   <label class="sr-only" for="pc">Category</label>
   <select id="pc" name="category"><option value="">All categories</option><?php foreach ($categories as $c): ?><option value="<?= (int) $c['id'] ?>"<?= (string) $filters['category'] === (string) $c['id'] ? ' selected' : '' ?>><?= e($c['name']) ?></option><?php endforeach; ?></select>
+  <label class="sr-only" for="pcond">Condition</label>
+  <select id="pcond" name="cond"><option value="">New &amp; refurbished</option><?php foreach (['New', 'Refurbished', 'Ex-UK / Used'] as $k): ?><option<?= ($filters['cond'] ?? '') === $k ? ' selected' : '' ?>><?= $k ?></option><?php endforeach; ?></select>
   <label class="check"><input type="checkbox" name="demo" value="1"<?= $filters['demo'] ? ' checked' : '' ?>> Demo only</label>
   <button class="btn btn-ghost" type="submit">Filter</button>
 </form>

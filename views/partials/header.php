@@ -94,6 +94,7 @@ $announcements = [
           </li>
         <?php endforeach; ?>
         <li class="catnav-item catnav-deal"><a href="/deals"><?= icon('bolt', 18) ?> Deals</a></li>
+        <li class="catnav-item catnav-refurb"><a href="/refurbished"><?= icon('recycle', 18) ?> Refurbished</a></li>
         <li class="catnav-item"><a href="/new-arrivals"><?= icon('sparkle', 18) ?> New Arrivals</a></li>
         <li class="catnav-item"><a href="/categories"><?= icon('grid', 18) ?> All categories</a></li>
       </ul>

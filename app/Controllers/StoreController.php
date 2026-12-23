@@ -49,13 +49,20 @@ final class StoreController
 
         // Deals: genuine promotions only (Admin → Promotions); otherwise the staff's featured picks.
         $flashPromo = null;
-        foreach (Catalog::activePromotions() as $pr) {
+        $active = Catalog::activePromotions();
+        foreach ($active as $pr) { // a promotion marked Flash Sale first, else any promotion with an end time
+            if (!empty($pr['is_flash']) && $pr['ends_at']) {
+                $flashPromo = $pr;
+                break;
+            }
+        }
+        foreach ($flashPromo ? [] : $active as $pr) {
             if ($pr['ends_at']) {
                 $flashPromo = $pr;
                 break;
             }
         }
-        $dealRows = array_values(array_filter(Products::rail(['flag' => 'offers', 'priced' => true], 60), 'deal_info'));
+        $dealRows = array_values(array_filter(!empty($flashPromo['is_flash']) ? Products::inPromotion((int) $flashPromo['id'], 60) : Products::rail(['flag' => 'offers', 'priced' => true], 60), 'deal_info'));
         usort($dealRows, fn ($a, $b) => deal_info($b)['off'] <=> deal_info($a)['off']);
         $phonesInDeals = 0;
         $dealRows = array_values(array_filter($dealRows, function ($p) use ($phoneIds, &$phonesInDeals) {
@@ -207,13 +214,107 @@ final class StoreController
             'rails' => $rails,
             'featured' => Products::rail(['categories' => Catalog::idsWithChildren($g['id']), 'flag' => 'featured'], 12),
             'gpus' => $gpu ? Products::rail(['categories' => [$gpu['id']]], 8) : [],
-            'brands' => array_slice(Products::brands(Catalog::idsWithChildren($g['id'])), 0, 16),
+            'brands' => array_slice(Products::brands(Catalog::idsWithChildren($g['id'])), 0, 14),
+            'topDeals' => Products::deals(Catalog::idsWithChildren($g['id']), 12),
+            'shortcuts' => array_merge(self::shortcuts($g), array_filter([Catalog::category('graphics-cards')])),
+            'refurb' => self::refurbBlock('gaming'),
+            'total' => (int) DB::value('SELECT COUNT(*) FROM products p WHERE ' . Products::visibleWhere() . ' AND p.category_id IN (' . implode(',', array_map('intval', Catalog::idsWithChildren($g['id']))) . ')'),
             'strips' => array_values(array_filter(Catalog::heroSlides('strip', 6), fn ($s) => ($s['theme'] ?? '') === 'gaming')),
             'breadcrumbs' => [['Home', '/'], ['Gaming', null]],
         ]);
     }
 
-    private function listing(?array $cat, string $title, string $intro, string $path, ?string $flag = null, array $promotions = []): void
+    /** Category shortcuts per department: its own categories plus closely related ones from other departments (only those that exist). */
+    private const SHORTCUTS = [
+        'phones-tablets' => ['smartphones', 'iphones', 'tablets', 'smartwatches-wearables', 'earbuds-audio', 'headphones', 'mobile-accessories', 'feature-phones'],
+        'computing' => ['laptops', 'business-laptops', 'macbooks', 'chromebooks', 'desktops-workstations', 'all-in-one-mini-pcs', 'tft-led-screens', 'keyboards-mice', 'internal-ssds', 'external-storage', 'laptop-accessories', 'servers'],
+        'audio-entertainment' => ['headphones', 'earbuds-audio', 'speakers-soundbars', 'microphones', 'webcams', 'streaming-devices', 'smart-speakers-displays'],
+        'monitors-displays' => ['tft-led-screens', 'televisions', 'portable-monitors', 'projectors', 'gaming-monitors', 'streaming-devices'],
+        'accessories-peripherals' => ['keyboards-mice', 'cables-adapters-hubs', 'mobile-accessories', 'laptop-accessories', 'external-storage', 'webcams'],
+    ];
+
+    /** Compact colourful category shortcuts for a department (current category marked). */
+    public static function shortcuts(array $dept): array
+    {
+        $out = [];
+        $slugs = self::SHORTCUTS[$dept['slug']] ?? array_column(Catalog::children($dept['id']), 'slug');
+        foreach ($slugs as $slug) {
+            $c = Catalog::category($slug);
+            if (!$c || !Products::rail(['categories' => Catalog::idsWithChildren($c['id'])], 1)) {
+                continue;
+            }
+            if (empty($c['image_path'])) {
+                $c['thumb'] = Products::rail(['categories' => [$c['id']], 'priced' => true], 1)[0]['thumb'] ?? null;
+            }
+            $out[] = $c;
+        }
+        return $out;
+    }
+
+    /** IDs of refurbished products that belong to a Refurbished Universe collection (or to any, for null). */
+    public static function refurbIds(?string $key = null): array
+    {
+        $rows = DB::all("SELECT p.id, p.category_id, p.refurb_dept FROM products p WHERE " . Products::visibleWhere() . " AND p.item_condition = 'Refurbished'");
+        return array_values(array_map(fn ($r) => (int) $r['id'], array_filter($rows, fn ($r) => $key === null ? refurb_collection_of($r) !== null : refurb_collection_of($r) === $key)));
+    }
+
+    /** Data for a Refurbished Universe department section (works with zero products: the view shows an empty state). */
+    public static function refurbBlock(string $key): array
+    {
+        $ids = self::refurbIds($key);
+        $items = $ids ? Products::byIdsOrdered(array_slice($ids, 0, 60)) : [];
+        usort($items, fn ($a, $b) => [(deal_info($b)['off'] ?? 0), (int) !empty($b['thumb'])] <=> [(deal_info($a)['off'] ?? 0), (int) !empty($a['thumb'])]);
+        $brands = [];
+        foreach ($items as $p) {
+            if (!empty($p['brand'])) {
+                $brands[$p['brand']] = ($brands[$p['brand']] ?? 0) + 1;
+            }
+        }
+        arsort($brands);
+        return ['key' => $key, 'c' => refurb_collections()[$key], 'items' => array_slice($items, 0, 12), 'total' => count($ids), 'brands' => array_slice(array_keys($brands), 0, 8)];
+    }
+
+    public function refurbished(): void
+    {
+        $blocks = [];
+        foreach (array_keys(refurb_collections()) as $k) {
+            $blocks[$k] = self::refurbBlock($k);
+        }
+        $all = self::refurbIds();
+        $items = $all ? Products::byIdsOrdered(array_slice($all, 0, 120)) : [];
+        $deals = array_values(array_filter($items, fn ($p) => (deal_info($p)['off'] ?? 0) > 0));
+        usort($deals, fn ($a, $b) => deal_info($b)['off'] <=> deal_info($a)['off']);
+        $brands = [];
+        foreach ($items as $p) {
+            if (!empty($p['brand'])) {
+                $brands[$p['brand']] = ($brands[$p['brand']] ?? 0) + 1;
+            }
+        }
+        arsort($brands);
+        View::render('pages/refurbished', [
+            'meta' => ['title' => 'Refurbished Universe — Refurbished Laptops, Phones & Gaming | ' . brand_name(),
+                'description' => 'Quality-checked refurbished laptops, smartphones and gaming devices at more accessible prices, with clearly described condition.', 'canonical' => '/refurbished'],
+            'blocks' => $blocks,
+            'featured' => array_slice($deals ?: $items, 0, 12),
+            'featuredAreDeals' => (bool) $deals,
+            'brands' => $brands,
+            'total' => count($all),
+            'breadcrumbs' => [['Home', '/'], ['Refurbished Universe', null]],
+        ]);
+    }
+
+    public function refurbishedCollection(string $key): void
+    {
+        $c = refurb_collection_info($key);
+        if (!$c) {
+            Router::notFound();
+        }
+        $facets = ['laptops' => ['Processor', 'Memory', 'Storage', 'Display', 'Operating system'], 'phones' => ['Storage', 'Memory', 'Display', 'Operating system'],
+            'gaming' => ['Platform', 'Processor', 'Graphics', 'Storage'], 'all' => ['Processor', 'Memory', 'Storage', 'Display']][$key];
+        $this->listing(null, $c['label'], $c['text'], '/refurbished/' . $key, 'refurb', [], ['ids' => self::refurbIds($key === 'all' ? null : $key), 'facets' => $facets, 'refurb' => $key]);
+    }
+
+    private function listing(?array $cat, string $title, string $intro, string $path, ?string $flag = null, array $promotions = [], array $opts = []): void
     {
         $q = mb_substr(trim((string) ($_GET['q'] ?? '')), 0, 80);
         $sort = in_array($_GET['sort'] ?? '', ['popular', 'newest', 'name', 'price_asc', 'price_desc', 'discount'], true) ? $_GET['sort'] : 'popular';
@@ -229,13 +330,46 @@ final class StoreController
         $min = isset($_GET['min']) && is_numeric($_GET['min']) ? (float) $_GET['min'] : null;
         $max = isset($_GET['max']) && is_numeric($_GET['max']) ? (float) $_GET['max'] : null;
         $inStock = ($_GET['in_stock'] ?? '') === '1';
+        $disc = in_array((int) ($_GET['disc'] ?? 0), [5, 10, 15, 20, 30, 50], true) ? (int) $_GET['disc'] : null;
+        $rating = in_array((int) ($_GET['rating'] ?? 0), [2, 3, 4], true) ? (int) $_GET['rating'] : null;
+        $grades = array_values(array_intersect(array_keys(refurb_grades()), (array) ($_GET['grade'] ?? [])));
+        $warranty = ($_GET['warranty'] ?? '') === '1';
 
         $catIds = $cat ? Catalog::idsWithChildren($cat['id']) : null;
         $dept = $cat ? (Catalog::parentOf($cat) ?: $cat) : null;
-        $facetKeys = $dept && $dept['filter_keys'] ? array_values(array_filter(array_map('trim', explode(',', $dept['filter_keys'])))) : [];
+        $facetKeys = $opts['facets'] ?? ($dept && $dept['filter_keys'] ? array_values(array_filter(array_map('trim', explode(',', $dept['filter_keys'])))) : []);
+        if (!in_array('Colour', $facetKeys, true)) {
+            $facetKeys[] = 'Colour'; // offered only where products state more than one colour
+        }
         $page = max(1, (int) ($_GET['page'] ?? 1));
-        $result = Products::listing(['q' => $q, 'categories' => $catIds, 'flag' => $flag, 'brands' => $brands, 'specs' => $specSel,
-            'min' => $min, 'max' => $max, 'in_stock' => $inStock, 'on_offer' => $onOffer, 'sort' => $sort], $page, Products::PER_PAGE, $facetKeys);
+        $lf = ['q' => $q, 'categories' => $catIds, 'flag' => $flag, 'brands' => $brands, 'specs' => $specSel,
+            'min' => $min, 'max' => $max, 'in_stock' => $inStock, 'on_offer' => $onOffer, 'sort' => $sort, 'disc' => $disc, 'rating' => $rating, 'grades' => $grades, 'warranty' => $warranty];
+        if (array_key_exists('ids', $opts)) {
+            $lf['only_ids'] = $opts['ids'];
+        }
+        $result = Products::listing($lf, $page, Products::PER_PAGE, $facetKeys);
+        $clean = $q === '' && $result['page'] === 1 && !$brands && !$specSel && $min === null && $max === null && !$inStock && !$onOffer && !$disc && !$rating && !$grades && !$warranty;
+
+        // Department shopping components (category pages, clean first page): Top Deals, shortcuts, brands, refurbished section.
+        $topDeals = $shortcuts = $brandStrip = [];
+        $refurb = null;
+        if ($cat && $clean) {
+            $topDeals = Products::deals($catIds, 12);
+            if (count($topDeals) < 4 || $result['total'] <= 8) {
+                $topDeals = [];
+            }
+            $shortcuts = self::shortcuts($dept);
+            $brandStrip = array_slice(array_values(array_filter(Products::brands($catIds), fn ($b) => (int) $b['n'] >= 1)), 0, 12);
+            if (count($brandStrip) < 3) {
+                $brandStrip = [];
+            }
+            $refurbCats = ['computing' => 'laptops', 'laptops' => 'laptops', 'business-laptops' => 'laptops', 'macbooks' => 'laptops', 'chromebooks' => 'laptops', 'desktops-workstations' => 'laptops',
+                'phones-tablets' => 'phones', 'smartphones' => 'phones', 'iphones' => 'phones', 'tablets' => 'phones',
+                'gaming' => 'gaming', 'consoles' => 'gaming', 'gaming-laptops' => 'gaming', 'controllers-console-accessories' => 'gaming', 'gaming-monitors' => 'gaming'];
+            if (isset($refurbCats[$cat['slug']])) {
+                $refurb = self::refurbBlock($refurbCats[$cat['slug']]);
+            }
+        }
 
         // Category suggestions for a search ("Related categories").
         $relatedCats = [];
@@ -265,7 +399,7 @@ final class StoreController
                 'title' => $metaTitle . ' | ' . brand_name(),
                 'description' => excerpt(($cat['seo_description'] ?? null) ?: ($intro ?: "Shop $title at " . brand_name() . '.'), 155),
                 'canonical' => $path . ($result['page'] > 1 ? '?page=' . $result['page'] : ''),
-                'noindex' => $q !== '' || $brands || $specSel || $min !== null || $max !== null || $inStock || $onOffer,
+                'noindex' => !$clean,
             ],
             'title' => $title,
             'intro' => $intro,
@@ -276,14 +410,20 @@ final class StoreController
             'siblings' => $cat && $cat['parent_id'] ? Catalog::children($cat['parent_id']) : [],
             'tree' => Catalog::tree(),
             'result' => $result,
-            'filters' => ['q' => $q, 'sort' => $sort, 'brand' => $brands, 'f' => $specSel, 'min' => $min, 'max' => $max, 'in_stock' => $inStock ? '1' : null, 'on_offer' => $onOffer ? '1' : null],
+            'filters' => ['q' => $q, 'sort' => $sort, 'brand' => $brands, 'f' => $specSel, 'min' => $min, 'max' => $max, 'in_stock' => $inStock ? '1' : null, 'on_offer' => $onOffer ? '1' : null,
+                'disc' => $disc, 'rating' => $rating, 'grade' => $grades, 'warranty' => $warranty ? '1' : null],
+            'topDeals' => $topDeals,
+            'shortcuts' => $shortcuts,
+            'brandStrip' => $brandStrip,
+            'refurb' => $refurb,
+            'refurbKey' => $opts['refurb'] ?? null,
+            'theme' => dept_theme($dept['slug'] ?? ($flag === 'offers' ? null : 'deals')),
             'hasPrices' => Products::hasPrices(),
             'promotions' => $promotions,
             'relatedCats' => array_slice($relatedCats, 0, 6),
             'breadcrumbs' => $crumbs,
             // Jumia-style "Top picks" rail above the grid on a clean first page of a category.
-            'topPicks' => ($cat && $q === '' && $result['page'] === 1 && !$brands && !$specSel && $min === null && $max === null && !$inStock && !$onOffer && $result['total'] > 12)
-                ? Products::rail(['categories' => $catIds, 'priced' => true], 12) : [],
+            'topPicks' => ($cat && $clean && !$topDeals && $result['total'] > 12) ? Products::rail(['categories' => $catIds, 'priced' => true], 12) : [],
             // Something to shop when a search or filter finds nothing.
             'fallback' => $result['total'] === 0 ? Products::rail(['priced' => true, 'flag' => 'featured'], 12) : [],
             'priceBands' => [[null, 20000, 'Under KSh 20,000'], [20000, 50000, 'KSh 20,000 – 50,000'], [50000, 100000, 'KSh 50,000 – 100,000'], [100000, null, 'Over KSh 100,000']],
@@ -401,7 +541,7 @@ final class StoreController
     public function sitemap(): void
     {
         header('Content-Type: application/xml; charset=utf-8');
-        $urls = [['/', null], ['/categories', null], ['/gaming', null], ['/deals', null], ['/new-arrivals', null], ['/shop', null], ['/about', null], ['/contact', null], ['/support', null], ['/privacy', null]];
+        $urls = [['/', null], ['/categories', null], ['/gaming', null], ['/deals', null], ['/refurbished', null], ['/refurbished/laptops', null], ['/refurbished/phones', null], ['/refurbished/gaming', null], ['/refurbished/all', null], ['/new-arrivals', null], ['/shop', null], ['/about', null], ['/contact', null], ['/support', null], ['/privacy', null]];
         foreach (Catalog::categories() as $c) {
             if ($c['product_count']) {
                 $urls[] = ['/category/' . $c['slug'], $c['updated_at']];

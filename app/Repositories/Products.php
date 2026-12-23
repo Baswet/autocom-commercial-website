@@ -32,13 +32,24 @@ final class Products
                    WHERE pp.product_id = p.id AND pr.is_approved = 1
                    AND (pr.starts_at IS NULL OR pr.starts_at <= :now5) AND (pr.ends_at IS NULL OR pr.ends_at >= :now6)
                    ORDER BY pr.id DESC LIMIT 1) AS promo,
+                (SELECT pp.promo_price FROM promotion_products pp JOIN promotions pr ON pr.id = pp.promotion_id
+                   WHERE pp.product_id = p.id AND pr.is_approved = 1 AND pp.promo_price IS NOT NULL
+                   AND (pr.starts_at IS NULL OR pr.starts_at <= :now7) AND (pr.ends_at IS NULL OR pr.ends_at >= :now8)
+                   ORDER BY pr.id DESC LIMIT 1) AS promo_price,
+                (SELECT pr.is_flash FROM promotion_products pp JOIN promotions pr ON pr.id = pp.promotion_id
+                   WHERE pp.product_id = p.id AND pr.is_approved = 1
+                   AND (pr.starts_at IS NULL OR pr.starts_at <= :now9) AND (pr.ends_at IS NULL OR pr.ends_at >= :now10)
+                   ORDER BY pr.id DESC LIMIT 1) AS promo_flash,
+                (SELECT ROUND(AVG(r.rating), 1) FROM reviews r WHERE r.product_id = p.id AND r.status = 'approved') AS rating_avg,
+                (SELECT COUNT(*) FROM reviews r WHERE r.product_id = p.id AND r.status = 'approved') AS rating_count,
                 (SELECT path_small FROM product_images i WHERE i.product_id = p.id ORDER BY sort_order, id LIMIT 1 OFFSET 1) AS thumb2
                 FROM products p LEFT JOIN categories c ON c.id = p.category_id";
     }
 
     private static function nowParams(): array
     {
-        return [':now1' => now(), ':now2' => now(), ':now5' => now(), ':now6' => now()];
+        $n = now();
+        return [':now1' => $n, ':now2' => $n, ':now5' => $n, ':now6' => $n, ':now7' => $n, ':now8' => $n, ':now9' => $n, ':now10' => $n];
     }
 
     /** Base SQL filter (search text, categories, flags) → [where, params]. */
@@ -81,6 +92,13 @@ final class Products
             $params[':now3'] = now();
             $params[':now4'] = now();
         }
+        if (array_key_exists('only_ids', $f)) {
+            $ids = array_values(array_map('intval', (array) $f['only_ids']));
+            $where[] = $ids ? 'p.id IN (' . implode(',', $ids) . ')' : '1 = 0';
+        }
+        if (($f['flag'] ?? '') === 'refurb' || !empty($f['refurb'])) {
+            $where[] = "p.item_condition = 'Refurbished'";
+        }
         if (!empty($f['exclude'])) {
             $where[] = 'p.id <> :ex';
             $params[':ex'] = (int) $f['exclude'];
@@ -106,11 +124,16 @@ final class Products
     {
         [$w, $params] = self::baseWhere($f);
         $rows = DB::all("SELECT p.id, p.name, p.brand, p.specs, p.price, p.market_price, p.availability, p.created_at, p.is_featured, p.category_id,
+            p.item_condition, p.refurb_grade, p.warranty, p.warranty_months, p.stock_qty,
+            (SELECT ROUND(AVG(r.rating), 1) FROM reviews r WHERE r.product_id = p.id AND r.status = 'approved') AS rating_avg,
             (SELECT COUNT(*) FROM product_images i WHERE i.product_id = p.id) AS nimg,
             (SELECT pp.previous_price FROM promotion_products pp JOIN promotions pr ON pr.id = pp.promotion_id
                WHERE pp.product_id = p.id AND pr.is_approved = 1 AND (pr.starts_at IS NULL OR pr.starts_at <= :lnow1) AND (pr.ends_at IS NULL OR pr.ends_at >= :lnow2)
-               ORDER BY pr.id DESC LIMIT 1) AS previous_price
-            FROM products p WHERE $w", $params + [':lnow1' => now(), ':lnow2' => now()]);
+               ORDER BY pr.id DESC LIMIT 1) AS previous_price,
+            (SELECT pp.promo_price FROM promotion_products pp JOIN promotions pr ON pr.id = pp.promotion_id
+               WHERE pp.product_id = p.id AND pr.is_approved = 1 AND pp.promo_price IS NOT NULL AND (pr.starts_at IS NULL OR pr.starts_at <= :lnow3) AND (pr.ends_at IS NULL OR pr.ends_at >= :lnow4)
+               ORDER BY pr.id DESC LIMIT 1) AS promo_price
+            FROM products p WHERE $w", $params + [':lnow1' => now(), ':lnow2' => now(), ':lnow3' => now(), ':lnow4' => now()]);
         foreach ($rows as &$row) {
             $row['eff'] = shown_price($row);
             $row['off'] = deal_info($row)['off'] ?? 0;
@@ -147,6 +170,18 @@ final class Products
             if (!empty($f['on_offer']) && $r['off'] <= 0) {
                 return false;
             }
+            if ($skip !== '__disc' && !empty($f['disc']) && $r['off'] < (int) $f['disc']) {
+                return false;
+            }
+            if ($skip !== '__rating' && !empty($f['rating']) && (float) ($r['rating_avg'] ?? 0) < (float) $f['rating']) {
+                return false;
+            }
+            if ($skip !== '__grade' && !empty($f['grades']) && !in_array((string) $r['refurb_grade'], (array) $f['grades'], true)) {
+                return false;
+            }
+            if ($skip !== '__warranty' && !empty($f['warranty']) && !self::hasWarranty($r)) {
+                return false;
+            }
             return true;
         };
 
@@ -167,6 +202,29 @@ final class Products
             }
         }
         ksort($facetBrands, SORT_NATURAL | SORT_FLAG_CASE);
+        // Extra facets, each offered only when the catalogue holds data for it.
+        $facetDisc = [];
+        foreach ([5, 10, 15, 20, 30, 50] as $d) {
+            $n = count(array_filter($rows, fn ($r) => $r['off'] >= $d && $passes($r, '__disc')));
+            if ($n) {
+                $facetDisc[$d] = $n;
+            }
+        }
+        $facetRating = [];
+        foreach ([4, 3, 2] as $st) {
+            $n = count(array_filter($rows, fn ($r) => (float) ($r['rating_avg'] ?? 0) >= $st && $passes($r, '__rating')));
+            if ($n) {
+                $facetRating[$st] = $n;
+            }
+        }
+        $facetGrades = [];
+        foreach (array_keys(refurb_grades()) as $g) {
+            $n = count(array_filter($rows, fn ($r) => $r['refurb_grade'] === $g && $passes($r, '__grade')));
+            if ($n) {
+                $facetGrades[$g] = $n;
+            }
+        }
+        $facetWarranty = count(array_filter($rows, fn ($r) => self::hasWarranty($r) && $passes($r, '__warranty')));
         foreach ($facetSpecs as $k => &$vals) {
             uksort($vals, [\App\Core\Facets::class, 'compare']);
         }
@@ -195,8 +253,29 @@ final class Products
         return [
             'items' => $items, 'total' => $total, 'page' => $page, 'pages' => $pages,
             'offers' => count(array_filter($rows, fn ($r) => $r['off'] > 0)),
-            'facets' => ['brands' => $facetBrands, 'specs' => $facetSpecs, 'price_min' => $prices ? (float) min($prices) : null, 'price_max' => $prices ? (float) max($prices) : null],
+            'facets' => ['brands' => $facetBrands, 'specs' => $facetSpecs, 'disc' => $facetDisc, 'rating' => $facetRating, 'grades' => $facetGrades, 'warranty' => $facetWarranty, 'price_min' => $prices ? (float) min($prices) : null, 'price_max' => $prices ? (float) max($prices) : null],
         ];
+    }
+
+    /** Verified warranty information exists (months entered, or a written warranty). */
+    public static function hasWarranty(array $r): bool
+    {
+        return (int) ($r['warranty_months'] ?? 0) > 0 || trim((string) ($r['warranty'] ?? '')) !== '';
+    }
+
+    /**
+     * Products in a live, approved promotion, biggest genuine discount first.
+     * @param int[]|null $categoryIds
+     */
+    public static function deals(?array $categoryIds = null, int $limit = 12, bool $refurb = false): array
+    {
+        $f = ['flag' => 'offers', 'priced' => true, 'refurb' => $refurb];
+        if ($categoryIds) {
+            $f['categories'] = $categoryIds;
+        }
+        $rows = array_values(array_filter(self::rail($f, 200), fn ($p) => (deal_info($p)['off'] ?? 0) > 0));
+        usort($rows, fn ($a, $b) => [deal_info($b)['off'], (int) !empty($b['thumb'])] <=> [deal_info($a)['off'], (int) !empty($a['thumb'])]);
+        return array_slice($rows, 0, $limit);
     }
 
     /** Simple query for rails and blocks. */
@@ -352,9 +431,15 @@ final class Products
             return [];
         }
         $in = implode(',', array_fill(0, count($ids), '?'));
-        $rows = DB::all("SELECT p.id, p.name, p.slug, p.brand, p.model, p.price, p.market_price, p.availability, p.listing_type, p.category_id,
-            COALESCE((SELECT path_small FROM product_images i WHERE i.product_id = p.id ORDER BY sort_order, id LIMIT 1), p.rep_image) AS thumb
-            FROM products p WHERE p.id IN ($in) AND " . self::visibleWhere(), $ids);
+        // Cart and checkout read prices here: the active promotional price must be included, exactly as on the cards.
+        $n = now();
+        $rows = DB::all("SELECT p.id, p.name, p.slug, p.brand, p.model, p.price, p.market_price, p.availability, p.stock_qty, p.listing_type, p.category_id,
+            COALESCE((SELECT path_small FROM product_images i WHERE i.product_id = p.id ORDER BY sort_order, id LIMIT 1), p.rep_image) AS thumb,
+            (SELECT pp.promo_price FROM promotion_products pp JOIN promotions pr ON pr.id = pp.promotion_id
+               WHERE pp.product_id = p.id AND pr.is_approved = 1 AND pp.promo_price IS NOT NULL
+               AND (pr.starts_at IS NULL OR pr.starts_at <= ?) AND (pr.ends_at IS NULL OR pr.ends_at >= ?)
+               ORDER BY pr.id DESC LIMIT 1) AS promo_price
+            FROM products p WHERE p.id IN ($in) AND " . self::visibleWhere(), array_merge([$n, $n], $ids));
         return array_column($rows, null, 'id');
     }
 
@@ -363,9 +448,10 @@ final class Products
         return DB::all('SELECT * FROM product_images WHERE product_id = ? ORDER BY sort_order, id', [$productId]);
     }
 
-    public static function brands(?array $categoryIds = null): array
+    public static function brands(?array $categoryIds = null, bool $refurb = false): array
     {
-        $sql = 'SELECT p.brand, COUNT(*) AS n FROM products p WHERE ' . self::visibleWhere() . " AND p.brand IS NOT NULL AND p.brand <> '' AND p.brand <> 'Generic'";
+        $sql = 'SELECT p.brand, COUNT(*) AS n FROM products p WHERE ' . self::visibleWhere() . " AND p.brand IS NOT NULL AND p.brand <> '' AND p.brand <> 'Generic'"
+            . ($refurb ? " AND p.item_condition = 'Refurbished'" : '');
         $params = [];
         if ($categoryIds) {
             $sql .= ' AND p.category_id IN (' . implode(',', array_fill(0, count($categoryIds), '?')) . ')';

@@ -77,6 +77,9 @@ final class Icons
         'lock' => '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
         'list' => '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
         'alert' => '<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17v.01"/>',
+        'recycle' => '<path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-2.7L5 13"/><path d="m8.5 8.5 2-3.5a1.8 1.8 0 0 1 3.1 0l1.9 3.3"/><path d="M14 19h5.2a1.8 1.8 0 0 0 1.6-2.7L19 13"/><path d="m9 16-2 3 2 3"/><path d="m16.5 5.5-1 3.5-3.5-1"/><path d="m21 10-2 3-3.5-1"/>',
+        'badge' => '<path d="m12 3 2.4 1.6 2.9-.1.9 2.7 2.3 1.8-.9 2.7.9 2.7-2.3 1.8-.9 2.7-2.9-.1L12 21l-2.4-1.6-2.9.1-.9-2.7-2.3-1.8.9-2.7-.9-2.7 2.3-1.8.9-2.7 2.9.1L12 3Z"/><path d="m9 12 2 2 4-4"/>',
+        'info' => '<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.5"/>',
     ];
 
     public static function svg(string $name, int $size = 20): string

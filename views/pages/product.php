@@ -2,12 +2,25 @@
 $wish = \App\Core\Customer::wishlistIds();
 $deal = deal_info($p);
 $off = $deal['off'] ?? 0;
-$canBuy = $p['availability'] !== 'out_of_stock';
+$stock = stock_info($p);
+$canBuy = $stock['state'] !== 'out_of_stock';
 $isCatalogue = ($p['listing_type'] ?? 'stock') === 'catalogue';
 $wa = whatsapp_link('Hello AutoCom, I am interested in: ' . $p['name'] . ' (' . base_url('/product/' . $p['slug']) . ')');
 $desc = trim((string) $p['description']);
+// Spec infographics (tools/infographics): appended after the product's own photos, never in place of them.
+$repGallery = false;
+$igMan = is_file($igm = BASE_PATH . '/public/assets/ig/' . $p['slug'] . '/manifest.json') ? (json_decode((string) file_get_contents($igm), true)['images'] ?? []) : [];
+if ($igMan && !$images && !empty($p['rep_image'])) {
+    $repGallery = true;
+    $images[] = ['path_large' => str_replace('-sm.jpg', '.jpg', $p['rep_image']), 'path_small' => $p['rep_image'], 'alt_text' => ($p['category_name'] ?? 'Product') . ' — similar model', 'width' => 800, 'height' => 800, 'credit' => null];
+}
+if ($images) {
+    foreach ($igMan as $ig) {
+        $images[] = ['path_large' => $ig['src'], 'path_small' => $ig['small'], 'alt_text' => $ig['alt'], 'width' => (int) $ig['w'], 'height' => (int) $ig['h'], 'credit' => null];
+    }
+}
 $credits = array_values(array_filter(array_column($images, 'credit')));
-if (!$images && !empty($p['rep_credit'])) {
+if ((!$images || $repGallery) && !empty($p['rep_credit'])) {
     $credits[] = $p['rep_credit'];
 }
 $warranty = $p['warranty'] ?: biz('warranty_policy');
@@ -26,11 +39,14 @@ foreach ($specs as [$k, $v]) {
 $highlights = array_slice(array_values(array_filter($specRows, fn ($s) => $s[0] !== '' && strlen($s[1]) <= 90)), 0, 5);
 $features = array_values(array_filter(array_map('trim', preg_split('/(?<=[.!])\s+/', (string) $p['short_description']))));
 
-$stockText = $p['availability'] === 'on_request' ? 'Available to order' : availability_label($p['availability']);
+$stockText = $stock['qty'] !== null ? $stock['label'] : ($p['availability'] === 'on_request' ? 'Available to order' : availability_label($p['availability']));
 $rails = $rails ?? [];
 $deptName = $dept['name'] ?? ($p['category_name'] ?? 'this department');
 $brandCount = $p['brand'] ? (int) \App\Core\DB::value("SELECT COUNT(*) FROM products WHERE status = 'published' AND LOWER(brand) = ?", [mb_strtolower($p['brand'])]) : 0;
-$showDemoReviews = !is_prod();
+$rv = \App\Repositories\Reviews::summary((int) $p['id']);
+$reviews = \App\Repositories\Reviews::approved((int) $p['id']);
+$me = \App\Core\Customer::user();
+$myReview = $me ? \App\Repositories\Reviews::mine((int) $p['id'], (int) $me['id']) : null;
 ?>
 <div class="wrap pdp-page">
   <?= \App\Core\View::partial('partials/breadcrumbs', ['breadcrumbs' => $breadcrumbs]) ?>
@@ -49,7 +65,7 @@ $showDemoReviews = !is_prod();
         <?php if ($off > 0): ?><span class="badge-off">-<?= $off ?>%</span><?php endif; ?>
         <?php if ($images || !empty($p['rep_image'])): ?><span class="zoom-hint" aria-hidden="true"><?= icon('search', 14) ?> Hover to zoom</span><?php endif; ?>
       </div>
-      <?php if (!$images && !empty($p['rep_image'])): ?><?php $isSoft = str_contains($p['rep_image'], '/operating-systems-') || str_contains($p['rep_image'], '/office-productivity-') || str_contains($p['rep_image'], '/security-software-'); ?><p class="rep-note"><?php if ($isSoft): ?>Digital licence: the photo shows the kind of device it runs on; you receive a licence for the <?= e(trim(($p['brand'] ?? '') . ' ' . ($p['model'] ?? ''))) ?> named on this page.<?php else: ?>Photo shows a similar model; you receive the <?= e(trim(($p['brand'] ?? '') . ' ' . ($p['model'] ?? ''))) ?> named on this page.<?php endif; ?></p><?php endif; ?>
+      <?php if ((!$images || $repGallery) && !empty($p['rep_image'])): ?><?php $isSoft = str_contains($p['rep_image'], '/operating-systems-') || str_contains($p['rep_image'], '/office-productivity-') || str_contains($p['rep_image'], '/security-software-'); ?><p class="rep-note"><?php if ($isSoft): ?>Digital licence: the photo shows the kind of device it runs on; you receive a licence for the <?= e(trim(($p['brand'] ?? '') . ' ' . ($p['model'] ?? ''))) ?> named on this page.<?php else: ?>Photo shows a similar model; you receive the <?= e(trim(($p['brand'] ?? '') . ' ' . ($p['model'] ?? ''))) ?> named on this page.<?php endif; ?></p><?php endif; ?>
       <?php if (count($images) > 1): ?>
         <ul class="gallery-thumbs" aria-label="Choose a photo">
           <?php foreach ($images as $i => $img): ?>
@@ -65,14 +81,14 @@ $showDemoReviews = !is_prod();
       <div class="pdp-tags">
         <?php if (!empty($p['is_demo']) && !is_prod()): ?><span class="tag tag-demo">Demo item</span><?php endif; ?>
         <?php if ($p['is_new']): ?><span class="tag tag-new">New arrival</span><?php endif; ?>
-        <?php if (!empty($p['item_condition']) && $p['item_condition'] !== 'New'): ?><span class="tag"><?= e($p['item_condition']) ?></span><?php endif; ?>
+        <?php if (is_refurb($p)): ?><span class="tag tag-refurb"><?= icon('recycle', 12) ?> Refurbished</span><?php if (!empty($p['refurb_grade'])): ?><span class="grade grade-<?= e(strtolower($p['refurb_grade'])) ?>"><?= e($p['refurb_grade']) ?></span><?php endif; ?><?php elseif (!empty($p['item_condition']) && $p['item_condition'] !== 'New'): ?><span class="tag"><?= e($p['item_condition']) ?></span><?php endif; ?>
         <?php if (!empty($p['category_name'])): ?><a class="tag tag-cat" href="/category/<?= e($p['category_slug']) ?>"><?= e($p['category_name']) ?></a><?php endif; ?>
       </div>
       <h1 class="pdp-title" id="pdp-title"><?= e($p['name']) ?></h1>
       <p class="pdp-meta">
         <?php if ($p['brand']): ?>Brand: <a href="/shop?brand[]=<?= e(rawurlencode($p['brand'])) ?>"><strong><?= e($p['brand']) ?></strong></a> <span class="sep">|</span> <a href="/shop?brand[]=<?= e(rawurlencode($p['brand'])) ?>">More from <?= e($p['brand']) ?></a><?php endif; ?>
       </p>
-      <a class="pdp-rating" href="#reviews"><span class="stars stars-0" aria-hidden="true">★★★★★</span> <span>No ratings yet</span></a>
+      <a class="pdp-rating" href="#reviews"><span class="stars-bar <?= \App\Repositories\Reviews::starClass($rv['avg']) ?>" aria-hidden="true"><i>★★★★★</i><span>★★★★★</span></span> <span><?= $rv['count'] ? e(number_format($rv['avg'], 1)) . '/5 (' . $rv['count'] . ' rating' . ($rv['count'] === 1 ? '' : 's') . ')' : 'No ratings yet' ?></span></a>
 
       <?php if ($highlights): ?>
         <div class="pdp-hl">
@@ -90,6 +106,7 @@ $showDemoReviews = !is_prod();
         <div><dt>Condition</dt><dd><?= e($p['item_condition'] ?: 'New') ?></dd></div>
         <?php if (!empty($p['category_name'])): ?><div><dt>Category</dt><dd><a href="/category/<?= e($p['category_slug']) ?>"><?= e($p['category_name']) ?></a></dd></div><?php endif; ?>
       </dl>
+      <?= \App\Core\View::partial('partials/refurb-panel', ['p' => $p]) ?>
     </section>
 
     <!-- Column 3: purchase panel -->
@@ -237,30 +254,7 @@ $showDemoReviews = !is_prod();
         </section>
       <?php endif; ?>
 
-      <section class="pdp-sec" id="reviews" aria-labelledby="rev-h">
-        <h2 id="rev-h">Customer reviews</h2>
-        <div class="rev-grid">
-          <div class="rev-score">
-            <strong>0.0</strong><span class="muted">out of 5</span>
-            <span class="stars stars-0" aria-hidden="true">★★★★★</span>
-            <small>0 verified ratings</small>
-          </div>
-          <ul class="rev-dist" aria-label="Rating distribution">
-            <?php for ($s = 5; $s >= 1; $s--): ?><li><span><?= $s ?> ★</span><span class="rev-bar"></span><span>0</span></li><?php endfor; ?>
-          </ul>
-          <div class="rev-empty">
-            <p><strong>This product has no reviews yet.</strong></p>
-            <p class="muted small">Only customers who bought this item from AutoCom will be able to rate it. Bought it already? <a href="/contact?type=product&amp;product=<?= e($p['slug']) ?>">Tell us how it went</a>.</p>
-          </div>
-        </div>
-        <?php if ($showDemoReviews): ?>
-          <div class="rev-demo">
-            <p class="rev-demo-tag">Preview build only — sample layout with invented text. Not real customer reviews; never shown on the live site.</p>
-            <article class="rev-item"><header><span class="stars" aria-label="5 out of 5">★★★★★</span> <strong>Sample review title</strong></header><p>Example of how a written review will look once customers start rating products.</p><footer class="muted small">Sample reviewer · 12 Dec 2026 · <span class="tag">Demo</span></footer></article>
-            <article class="rev-item"><header><span class="stars" aria-label="4 out of 5">★★★★<span class="star-off">★</span></span> <strong>Another sample</strong></header><p>Reviews will show the date, the star rating and a “Verified purchase” label for real orders.</p><footer class="muted small">Sample reviewer · 3 Dec 2026 · <span class="tag">Demo</span></footer></article>
-          </div>
-        <?php endif; ?>
-      </section>
+      <?= \App\Core\View::partial('partials/reviews', ['p' => $p, 'rv' => $rv, 'reviews' => $reviews, 'me' => $me, 'myReview' => $myReview]) ?>
 
       <section class="pdp-sec pdp-sec-split" id="more-info">
         <div>

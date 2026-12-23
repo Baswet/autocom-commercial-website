@@ -66,7 +66,7 @@ final class ShopController
             }
             redirect('/cart');
         }
-        if ($p['availability'] === 'out_of_stock') {
+        if (stock_info($p)['state'] === 'out_of_stock') {
             $msg = 'Sorry, “' . $p['name'] . '” is out of stock. Contact us and we’ll tell you when it’s back.';
             if ($this->wantsJson()) {
                 $this->json(['ok' => false, 'message' => $msg], 409);
@@ -214,6 +214,8 @@ final class ShopController
             foreach ($s['lines'] as $l) {
                 DB::insert('order_items', ['order_id' => $oid, 'product_id' => $l['p']['id'], 'product_name' => $l['p']['name'], 'product_slug' => $l['p']['slug'],
                     'unit_price' => $l['unit'], 'quantity' => $l['qty']]);
+                // Products with a maintained stock count lose the ordered units (never below zero).
+                DB::exec('UPDATE products SET stock_qty = CASE WHEN stock_qty > ? THEN stock_qty - ? ELSE 0 END WHERE id = ? AND stock_qty IS NOT NULL', [(int) $l['qty'], (int) $l['qty'], (int) $l['p']['id']]);
             }
         });
         if ($customerId) {

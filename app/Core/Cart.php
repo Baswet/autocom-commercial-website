@@ -73,6 +73,18 @@ final class Cart
         $estimate = 0.0;
         foreach ($_SESSION['cart'] as $id => $qty) {
             $p = $items[$id];
+            // A maintained stock count caps the quantity; nothing can be ordered at zero.
+            $st = stock_info($p);
+            if ($st['qty'] !== null) {
+                if ($st['qty'] <= 0) {
+                    unset($_SESSION['cart'][$id]);
+                    continue;
+                }
+                if ($qty > $st['qty']) {
+                    $qty = $st['qty'];
+                    $_SESSION['cart'][$id] = $qty;
+                }
+            }
             // The price on the card, product page and cart is the same: AutoCom's price, else the catalogue display price.
             $unit = shown_price($p);
             $line = $unit !== null ? $unit * $qty : null;

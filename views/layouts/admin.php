@@ -10,6 +10,7 @@ $nav = [
     ['/admin/categories', 'Categories', 'grid'],
     ['/admin/hero', 'Banners', 'image'],
     ['/admin/promotions', 'Promotions', 'tag'],
+    ['/admin/reviews', 'Reviews', 'star'],
     ['/admin/enquiries', 'Enquiries', 'chat'],
     ['/admin/settings', 'Business info', 'settings'],
     ['/admin/audit', 'Activity log', 'log'],

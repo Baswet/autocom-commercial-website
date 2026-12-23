@@ -12,7 +12,7 @@ final class Facets
     /** Spec keys that share a filter (e.g. "Chip" filters as "Processor"). */
     private const ALIASES = [
         'Chip' => 'Processor', 'Screen size' => 'Display', 'Screen' => 'Display', 'Capacity' => 'Storage',
-        'Connection' => 'Connectivity', 'Wi-Fi' => 'Wi-Fi standard', 'GPU' => 'Graphics', 'Video' => 'Resolution',
+        'Connection' => 'Connectivity', 'Wi-Fi' => 'Wi-Fi standard', 'GPU' => 'Graphics', 'Video' => 'Resolution', 'OS' => 'Operating system', 'Color' => 'Colour', 'Colours' => 'Colour', 'Colors' => 'Colour',
     ];
 
     /** @return array<string,string[]> */
@@ -47,6 +47,9 @@ final class Facets
     {
         $m = [];
         switch ($key) {
+            case 'Colour':
+                $parts = array_map(fn ($x) => ucfirst(trim(preg_replace('/\(.*?\)/', '', $x) ?? '')), preg_split('/,|\/| or | and |;/i', $v) ?: []);
+                return array_values(array_unique(array_filter($parts, fn ($x) => $x !== '' && mb_strlen($x) <= 24)));
             case 'Processor':
                 if (preg_match_all('/\bi([3579])\b/', $v, $m) && stripos($v, 'intel') !== false) {
                     return array_map(fn ($n) => 'Intel Core i' . $n, $m[1]);

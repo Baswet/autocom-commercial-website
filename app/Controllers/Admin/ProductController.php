@@ -33,6 +33,10 @@ final class ProductController
             $where[] = 'p.listing_type = ?';
             $params[] = $_GET['listing'];
         }
+        if (in_array($_GET['cond'] ?? '', ['New', 'Refurbished', 'Ex-UK / Used'], true)) {
+            $where[] = 'p.item_condition = ?';
+            $params[] = $_GET['cond'];
+        }
         if (($_GET['demo'] ?? '') === '1') {
             $where[] = 'p.is_demo = 1';
         }
@@ -54,7 +58,7 @@ final class ProductController
             'page' => $page,
             'pages' => max(1, (int) ceil($total / $per)),
             'categories' => self::categoryOptions(),
-            'filters' => ['q' => $q, 'status' => $status, 'demo' => $_GET['demo'] ?? '', 'category' => $_GET['category'] ?? ''],
+            'filters' => ['q' => $q, 'status' => $status, 'demo' => $_GET['demo'] ?? '', 'category' => $_GET['category'] ?? '', 'cond' => $_GET['cond'] ?? ''],
         ]);
     }
 
@@ -128,6 +132,7 @@ final class ProductController
             'market_price_url' => 'max:500',
             'market_price_date' => 'max:10',
             'availability' => 'required|in:' . implode(',', array_keys(availability_options())),
+            'stock_qty' => 'int',
             'warranty' => 'max:2000',
             'status' => 'required|in:draft,published,archived',
             'source_notes' => 'max:2000',
@@ -136,6 +141,14 @@ final class ProductController
             'slug' => 'max:220',
             'listing_type' => 'in:stock,catalogue',
             'item_condition' => 'max:30',
+            'refurb_grade' => 'max:20',
+            'refurb_dept' => 'max:20',
+            'inspection_status' => 'max:190',
+            'battery_health' => 'int',
+            'warranty_months' => 'int',
+            'included_accessories' => 'max:1000',
+            'cosmetic_notes' => 'max:1000',
+            'refurb_description' => 'max:2000',
         ]);
         if ($v->fails()) {
             $v->flashBack();
@@ -156,10 +169,18 @@ final class ProductController
             'market_price_source' => $c['market_price_source'], 'market_price_url' => $c['market_price_url'],
             'market_price_date' => $c['market_price_date'] ?: ($c['market_price'] !== null ? date('Y-m-d') : null),
             'market_price_seeded' => 0, // saved by staff: the research seed must not change it again
-            'availability' => $c['availability'], 'is_featured' => !empty($_POST['is_featured']) ? 1 : 0,
+            'availability' => $c['availability'], 'stock_qty' => ($c['stock_qty'] ?? '') !== '' && $c['stock_qty'] !== null ? max(0, (int) $c['stock_qty']) : null, 'is_featured' => !empty($_POST['is_featured']) ? 1 : 0,
             'is_new' => !empty($_POST['is_new']) ? 1 : 0, 'warranty' => $c['warranty'], 'status' => $c['status'],
             'source_notes' => $c['source_notes'], 'seo_title' => $c['seo_title'], 'seo_description' => $c['seo_description'],
             'listing_type' => $c['listing_type'] ?: 'stock', 'item_condition' => $c['item_condition'] ?: 'New',
+            'refurb_grade' => isset(refurb_grades()[$c['refurb_grade'] ?? '']) ? $c['refurb_grade'] : null,
+            'refurb_dept' => isset(refurb_collections()[$c['refurb_dept'] ?? '']) ? $c['refurb_dept'] : null,
+            'inspection_status' => ($c['inspection_status'] ?? '') !== '' ? $c['inspection_status'] : null,
+            'battery_health' => ($c['battery_health'] ?? '') !== '' && $c['battery_health'] !== null ? max(0, min(100, (int) $c['battery_health'])) : null,
+            'warranty_months' => ($c['warranty_months'] ?? '') !== '' && $c['warranty_months'] !== null ? max(0, min(120, (int) $c['warranty_months'])) : null,
+            'included_accessories' => ($c['included_accessories'] ?? '') !== '' ? $c['included_accessories'] : null,
+            'cosmetic_notes' => ($c['cosmetic_notes'] ?? '') !== '' ? $c['cosmetic_notes'] : null,
+            'refurb_description' => ($c['refurb_description'] ?? '') !== '' ? $c['refurb_description'] : null,
             'updated_at' => now(),
         ];
         // Demo records can be un-flagged only deliberately, and never re-flagged from the form.

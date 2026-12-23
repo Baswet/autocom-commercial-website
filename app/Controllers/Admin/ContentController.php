@@ -175,56 +175,167 @@ final class ContentController
     {
         Auth::requireRole();
         $edit = !empty($_GET['edit']) ? DB::one('SELECT * FROM promotions WHERE id = ?', [(int) $_GET['edit']]) : null;
-        $linked = $edit ? DB::all('SELECT pp.*, p.name, p.price FROM promotion_products pp JOIN products p ON p.id = pp.product_id WHERE pp.promotion_id = ?', [$edit['id']]) : [];
+        $linked = $edit ? DB::all('SELECT pp.*, p.name, p.slug, p.price, p.market_price, p.status FROM promotion_products pp JOIN products p ON p.id = pp.product_id WHERE pp.promotion_id = ? ORDER BY p.name', [$edit['id']]) : [];
+        $in = array_column($linked, 'product_id');
         View::render('admin/promotions', [
             'meta' => ['title' => 'Promotions'],
             'rows' => DB::all('SELECT pr.*, (SELECT COUNT(*) FROM promotion_products pp WHERE pp.promotion_id = pr.id) AS product_count FROM promotions pr ORDER BY id DESC'),
             'edit' => $edit,
             'linked' => $linked,
-            'products' => DB::all("SELECT id, name, price FROM products WHERE status <> 'archived' ORDER BY name"),
+            'products' => array_values(array_filter(DB::all("SELECT p.id, p.name, p.price, p.market_price, c.name AS category FROM products p LEFT JOIN categories c ON c.id = p.category_id WHERE p.status = 'published' ORDER BY c.name, p.name"), fn ($r) => !in_array($r['id'], $in))),
         ]);
+    }
+
+    /** Scheduled, live, ended or draft, from the approval flag and the dates. */
+    public static function promotionStatus(array $pr): string
+    {
+        $n = now();
+        if (empty($pr['is_approved'])) {
+            return 'Draft';
+        }
+        if (!empty($pr['ends_at']) && $pr['ends_at'] < $n) {
+            return 'Ended';
+        }
+        if (!empty($pr['starts_at']) && $pr['starts_at'] > $n) {
+            return 'Scheduled';
+        }
+        return 'Live';
+    }
+
+    /** Suggested promotional price for a percentage: rounded to KSh 50 from KSh 20,000, KSh 10 from KSh 1,000, else KSh 5; always below the normal price. */
+    public static function promoPriceFor(float $base, float $pct): float
+    {
+        $step = $base >= 20000 ? 50 : ($base >= 1000 ? 10 : 5);
+        $price = round($base * (1 - $pct / 100) / $step) * $step;
+        return $price >= $base ? $base - $step : $price;
+    }
+
+    /** Another approved promotion holding this product with overlapping dates, or null. */
+    private static function overlapping(int $promotionId, int $productId, ?string $starts, ?string $ends): ?string
+    {
+        $sql = 'SELECT pr.title FROM promotion_products pp JOIN promotions pr ON pr.id = pp.promotion_id WHERE pp.product_id = ? AND pr.id <> ? AND pr.is_approved = 1';
+        $params = [$productId, $promotionId];
+        if ($starts !== null) {
+            $sql .= ' AND (pr.ends_at IS NULL OR pr.ends_at >= ?)';
+            $params[] = $starts;
+        }
+        if ($ends !== null) {
+            $sql .= ' AND (pr.starts_at IS NULL OR pr.starts_at <= ?)';
+            $params[] = $ends;
+        }
+        $t = DB::value($sql . ' LIMIT 1', $params);
+        return $t !== null && $t !== false ? (string) $t : null;
     }
 
     public function savePromotion(string $id = ''): void
     {
         Auth::requireRole();
         $id = (int) $id;
+        $back = '/admin/promotions' . ($id ? "?edit=$id" : '');
         $v = new Validator($_POST, ['title' => 'required|max:160', 'description' => 'max:500', 'starts_at' => 'max:20', 'ends_at' => 'max:20']);
         $dates = [];
         foreach (['starts_at', 'ends_at'] as $f) {
-            $raw = $v->clean[$f] ?? null;
-            if ($raw && !($ts = strtotime($raw))) {
-                $v->errors[$f] = 'Enter a valid date.';
+            $raw = trim((string) ($v->clean[$f] ?? ''));
+            if ($raw !== '' && !strtotime($raw)) {
+                $v->errors[$f] = 'Enter a valid date and time.';
             }
-            $dates[$f] = $raw ? date('Y-m-d H:i:s', strtotime($raw) + ($f === 'ends_at' && strlen($raw) <= 10 ? 86399 : 0)) : null;
+            // A date without a time starts at 00:00 or ends at 23:59:59.
+            $dates[$f] = $raw !== '' && strtotime($raw) ? date('Y-m-d H:i:s', strtotime($raw) + ($f === 'ends_at' && strlen($raw) <= 10 ? 86399 : 0)) : null;
+        }
+        if ($dates['starts_at'] && $dates['ends_at'] && $dates['ends_at'] <= $dates['starts_at']) {
+            $v->errors['ends_at'] = 'The end must be after the start.';
+        }
+        if (!empty($_POST['is_flash']) && !$dates['ends_at']) {
+            $v->errors['ends_at'] = 'A Flash Sale needs an end date and time for its countdown.';
         }
         if ($v->fails()) {
             $v->flashBack();
-            redirect('/admin/promotions' . ($id ? "?edit=$id" : ''));
+            redirect($back);
         }
-        $data = ['title' => $v->clean['title'], 'description' => $v->clean['description'], 'starts_at' => $dates['starts_at'], 'ends_at' => $dates['ends_at'], 'is_approved' => !empty($_POST['is_approved']) ? 1 : 0, 'updated_at' => now()];
+        $approved = !empty($_POST['is_approved']) ? 1 : 0;
+        $data = ['title' => $v->clean['title'], 'description' => $v->clean['description'], 'starts_at' => $dates['starts_at'], 'ends_at' => $dates['ends_at'],
+            'is_approved' => $approved, 'is_flash' => !empty($_POST['is_flash']) ? 1 : 0, 'updated_at' => now()];
+        $problems = [];
+
+        // Approving: every product already in the promotion must be free of other live campaigns over the same dates.
+        if ($id && $approved) {
+            foreach (DB::all('SELECT pp.product_id, p.name FROM promotion_products pp JOIN products p ON p.id = pp.product_id WHERE pp.promotion_id = ?', [$id]) as $l) {
+                if ($t = self::overlapping($id, (int) $l['product_id'], $dates['starts_at'], $dates['ends_at'])) {
+                    $problems[] = "{$l['name']} is already in “{$t}” over these dates.";
+                }
+            }
+            if ($problems) {
+                $data['is_approved'] = 0;
+                $problems[] = 'The promotion was saved but not approved. Remove those products or change the dates.';
+            }
+        }
         if ($id) {
             DB::update('promotions', $data, 'id = ?', [$id]);
         } else {
             $id = DB::insert('promotions', $data + ['created_at' => now()]);
         }
-        // Linked products with a genuine previous price (must be higher than the current price).
-        if (isset($_POST['link_product']) && (int) $_POST['link_product'] > 0) {
-            $pid = (int) $_POST['link_product'];
-            $prev = is_numeric($_POST['previous_price'] ?? '') ? (float) $_POST['previous_price'] : null;
-            $cur = DB::value('SELECT price FROM products WHERE id = ?', [$pid]);
-            if ($prev !== null && ($cur === null || $prev <= (float) $cur)) {
-                flash('error', 'The previous price must be higher than the product’s current price, and the product must have a price.');
-            } else {
-                DB::exec('DELETE FROM promotion_products WHERE promotion_id = ? AND product_id = ?', [$id, $pid]);
-                DB::insert('promotion_products', ['promotion_id' => $id, 'product_id' => $pid, 'previous_price' => $prev]);
+
+        // Product prices: edit, remove.
+        foreach ((array) ($_POST['promo'] ?? []) as $ppId => $raw) {
+            $l = DB::one('SELECT pp.*, p.name, p.price, p.market_price FROM promotion_products pp JOIN products p ON p.id = pp.product_id WHERE pp.id = ? AND pp.promotion_id = ?', [(int) $ppId, $id]);
+            if (!$l) {
+                continue;
             }
+            if (!empty($_POST['remove'][$ppId])) {
+                DB::exec('DELETE FROM promotion_products WHERE id = ?', [(int) $ppId]);
+                continue;
+            }
+            $base = base_price($l);
+            $price = is_numeric(str_replace(',', '', (string) $raw)) ? round((float) str_replace(',', '', (string) $raw), 2) : null;
+            if ($price === null || $base === null || $price <= 0 || $price >= $base) {
+                $problems[] = "{$l['name']}: the promotional price must be above zero and below the normal price" . ($base !== null ? ' (' . format_kes($base) . ')' : '') . '.';
+                continue;
+            }
+            DB::update('promotion_products', ['promo_price' => $price], 'id = ?', [(int) $ppId]);
         }
-        if (!empty($_POST['unlink'])) {
-            DB::exec('DELETE FROM promotion_products WHERE promotion_id = ? AND id = ?', [$id, (int) $_POST['unlink']]);
+
+        // Add products: several at once, at a percentage off or one fixed price.
+        $add = array_unique(array_map('intval', (array) ($_POST['add_products'] ?? [])));
+        $pct = is_numeric($_POST['add_pct'] ?? '') ? (float) $_POST['add_pct'] : null;
+        $fixed = is_numeric(str_replace(',', '', (string) ($_POST['add_price'] ?? ''))) ? (float) str_replace(',', '', (string) $_POST['add_price']) : null;
+        if ($add && $pct === null && $fixed === null) {
+            $problems[] = 'Enter a percentage off (or a promotional price) for the products you selected.';
+            $add = [];
         }
-        Audit::log('promotion_saved', 'promotion', $id, $data['title'] . ($data['is_approved'] ? ' (approved)' : ' (not approved)'));
-        flash('success', 'Promotion saved.');
+        if ($pct !== null && ($pct < 1 || $pct > 90)) {
+            $problems[] = 'The percentage off must be between 1 and 90.';
+            $add = [];
+        }
+        $added = 0;
+        foreach ($add as $pid) {
+            $p = DB::one("SELECT id, name, price, market_price FROM products WHERE id = ? AND status = 'published'", [$pid]);
+            if (!$p) {
+                continue;
+            }
+            $base = base_price($p);
+            if ($base === null) {
+                $problems[] = "{$p['name']} has no price, so it cannot be discounted.";
+                continue;
+            }
+            $price = $fixed !== null ? round($fixed, 2) : self::promoPriceFor($base, $pct);
+            if ($price <= 0 || $price >= $base) {
+                $problems[] = "{$p['name']}: the promotional price must be below " . format_kes($base) . '.';
+                continue;
+            }
+            if ($data['is_approved'] && ($t = self::overlapping($id, $pid, $dates['starts_at'], $dates['ends_at']))) {
+                $problems[] = "{$p['name']} is already in “{$t}” over these dates, so it was not added.";
+                continue;
+            }
+            DB::exec('DELETE FROM promotion_products WHERE promotion_id = ? AND product_id = ?', [$id, $pid]);
+            DB::insert('promotion_products', ['promotion_id' => $id, 'product_id' => $pid, 'previous_price' => null, 'promo_price' => $price]);
+            $added++;
+        }
+
+        Audit::log('promotion_saved', 'promotion', $id, $data['title'] . ($data['is_approved'] ? ' (approved)' : ' (not approved)') . ($added ? ", $added product(s) added" : ''));
+        if ($problems) {
+            flash('error', implode(' ', array_slice($problems, 0, 8)) . (count($problems) > 8 ? ' …and ' . (count($problems) - 8) . ' more.' : ''));
+        }
+        flash('success', 'Promotion saved.' . ($added ? " $added product(s) added." : ''));
         redirect('/admin/promotions?edit=' . $id);
     }
 

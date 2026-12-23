@@ -68,6 +68,22 @@ $inv = fn (string $k) => isset($errors[$k]) ? ' aria-invalid="true"' : '';
         </fieldset>
         <div class="field"><label for="availability">Availability</label>
           <select id="availability" name="availability"><?php foreach (availability_options() as $k => $l): ?><option value="<?= $k ?>"<?= $v('availability') === $k ? ' selected' : '' ?>><?= $l ?></option><?php endforeach; ?></select></div>
+        <div class="field"><label for="stock_qty">Units in stock <span class="muted">(optional)</span></label><input id="stock_qty" name="stock_qty" inputmode="numeric" maxlength="6" value="<?= e($v('stock_qty')) ?>">
+          <small class="muted">Leave empty if you don’t count stock. When filled, the site shows “N items in stock”, limits the cart to it, marks the item out of stock at 0 and takes units off when an order is placed.</small></div>
+      </section>
+      <section class="card" id="refurb-details">
+        <h2 class="h3">Refurbished details</h2>
+        <p class="tiny muted">Used only when Condition is “Refurbished”. Such products appear automatically in the Refurbished Universe. Fill in only what has been checked — empty fields are not shown to customers.</p>
+        <div class="field"><label for="refurb_grade">Condition grade</label>
+          <select id="refurb_grade" name="refurb_grade"><option value="">— Not graded yet —</option><?php foreach (refurb_grades() as $g => $txt): ?><option value="<?= e($g) ?>"<?= $v('refurb_grade') === $g ? ' selected' : '' ?>><?= e($g) ?> — <?= e($txt) ?></option><?php endforeach; ?></select></div>
+        <div class="field"><label for="refurb_dept">Refurbished collection</label>
+          <select id="refurb_dept" name="refurb_dept"><option value="">Automatic (from the category)</option><?php foreach (refurb_collections() as $k => $c): ?><option value="<?= e($k) ?>"<?= $v('refurb_dept') === $k ? ' selected' : '' ?>><?= e($c['label']) ?></option><?php endforeach; ?></select></div>
+        <div class="field"><label for="inspection_status">Inspection / testing status</label><input id="inspection_status" name="inspection_status" maxlength="190" value="<?= e($v('inspection_status')) ?>" placeholder="e.g. Tested by AutoCom: screen, keyboard, ports, Wi-Fi"></div>
+        <div class="field"><label for="battery_health">Battery health (%)</label><input id="battery_health" name="battery_health" inputmode="numeric" maxlength="3" value="<?= e($v('battery_health')) ?>" placeholder="measured value only"></div>
+        <div class="field"><label for="warranty_months">Warranty (months)</label><input id="warranty_months" name="warranty_months" inputmode="numeric" maxlength="3" value="<?= e($v('warranty_months')) ?>" placeholder="only if provided"></div>
+        <div class="field"><label for="included_accessories">Included accessories</label><textarea id="included_accessories" name="included_accessories" rows="2" maxlength="1000" placeholder="e.g. Original 65W charger (original); USB-C cable (compatible)"><?= e($v('included_accessories')) ?></textarea></div>
+        <div class="field"><label for="cosmetic_notes">Cosmetic condition notes</label><textarea id="cosmetic_notes" name="cosmetic_notes" rows="2" maxlength="1000"><?= e($v('cosmetic_notes')) ?></textarea></div>
+        <div class="field"><label for="refurb_description">Refurbishment description</label><textarea id="refurb_description" name="refurb_description" rows="3" maxlength="2000"><?= e($v('refurb_description')) ?></textarea></div>
       </section>
       <section class="card">
         <h2 class="h3">Search &amp; SEO</h2>

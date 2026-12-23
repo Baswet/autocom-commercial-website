@@ -7,6 +7,16 @@ $tile = fn (array $p, string $size = 'sm') => \App\Core\View::partial('partials/
 $card = fn (array $p) => \App\Core\View::partial('partials/product-card', ['p' => $p, 'wish' => $wish]);
 $catAd = fn (string $slug) => ($b = \App\Repositories\Banners::categoryAd($slug)) ? $ad($b, 'category') : '';
 $dept = fn (array $o) => \App\Core\View::partial('partials/dept-block', $o + ['wish' => $wish]);
+// Christmas Gifting runs as its own magazine slideshow below, so it leaves the hero rotation.
+$xmas = null;
+foreach ($heroAds as $k => $h) {
+    if (($h['key'] ?? '') === 's-christmas') {
+        $xmas = $h;
+        unset($heroAds[$k]);
+    }
+}
+$heroAds = array_values($heroAds);
+$treeBy = array_column($tree, null, 'slug');
 ?>
 <div class="wrap home home-v7">
   <div class="hero-row">
@@ -37,18 +47,11 @@ $dept = fn (array $o) => \App\Core\View::partial('partials/dept-block', $o + ['w
   </aside>
   </div>
 
-  <section class="cat-zone" aria-labelledby="cat-h">
-    <header class="cat-zone-head"><h2 id="cat-h">Shop by Category</h2><a href="/categories">View all <?= icon('arrow-right', 16) ?></a></header>
-    <ul class="ctile-grid">
-      <?php foreach ($tree as $i => $d): $img = $d['image_path'] ?: ($catThumbs[$d['slug']] ?? null); ?>
-        <li><a class="ctile ct-<?= $i % 5 ?>" href="<?= e($deptUrl($d)) ?>">
-          <span class="ctile-img"><?php if ($img): ?><img src="/<?= e($img) ?>" alt="" width="56" height="56" loading="lazy" decoding="async"><?php else: ?><?= icon($d['icon'] ?: 'grid', 26) ?><?php endif; ?></span>
-          <span class="ctile-name"><?= e($d['name']) ?></span>
-          <span class="ctile-go" aria-hidden="true"><?= icon('arrow-right', 14) ?></span>
-        </a></li>
-      <?php endforeach; ?>
-    </ul>
-  </section>
+  <?php if ($xmas): ?><?= \App\Core\View::partial('partials/xmas-duo', ['b' => $xmas]) ?><?php endif; ?>
+
+  <?= \App\Core\View::partial('partials/dept-mosaic', ['tree' => $tree, 'catThumbs' => $catThumbs]) ?>
+
+  <?= \App\Core\View::partial('partials/promo-bento') ?>
 
   <section class="shortcuts" aria-label="Shopping shortcuts">
     <a class="sc sc-car" href="/category/car-electronics">
@@ -65,12 +68,14 @@ $dept = fn (array $o) => \App\Core\View::partial('partials/dept-block', $o + ['w
     </a>
   </section>
 
+  <?php if ($xmas): ?><?= \App\Core\View::partial('partials/xmas-mag', ['b' => $xmas]) ?><?php endif; ?>
+
   <?php if ($deals): $fe = $flashPromo['ends_at'] ?? null; $fd = $dealsAreReal ? deal_info($deals[0]) : null; ?>
   <section class="flash<?= $dealsAreReal ? '' : ' flash-featured' ?>" aria-labelledby="flash-h">
     <header class="flash-head<?= $fe ? ' fx-edge' : '' ?>">
       <div class="flash-title-wrap">
         <span class="flash-bolt" aria-hidden="true"><?= icon($dealsAreReal ? 'bolt' : 'star', 22) ?></span>
-        <h2 id="flash-h" class="flash-title"><?= $dealsAreReal ? ($fe ? 'Flash Sales' : 'Top Deals') : 'Featured Products' ?></h2>
+        <h2 id="flash-h" class="flash-title"><?= $dealsAreReal ? ($fe ? 'Flash Sales <span class="flash-live">| Live Now</span>' : 'Top Deals') : 'Featured Products' ?></h2>
         <span class="flash-sub"><?= $dealsAreReal ? e($fd['title'] ?: 'Genuine price drops') : 'Hand-picked by the AutoCom team' ?><?php if ($fd && $fd['demo']): ?> <span class="tag tag-demo">Demo deal</span><?php endif; ?></span>
       </div>
       <?php if ($fe): ?><div class="flash-timer" data-ends="<?= e(date('c', strtotime($fe))) ?>" aria-label="Time left"><span><b data-d>--</b><small>days</small></span><span><b data-h>--</b><small>hrs</small></span><span><b data-m>--</b><small>min</small></span><span><b data-s>--</b><small>sec</small></span></div><?php endif; ?>
@@ -82,7 +87,10 @@ $dept = fn (array $o) => \App\Core\View::partial('partials/dept-block', $o + ['w
   </section>
   <?php endif; ?>
 
-  <?= $dept(['id' => 'computers', 'title' => 'Laptops & Computers', 'desc' => 'Business, student and Apple laptops, desktops and mini PCs.', 'href' => '/category/computing', 'items' => $depts['computers'], 'tone' => 'tone-blue']) ?>
+
+  <?= \App\Core\View::partial('partials/dept-x', ['id' => 'computers', 'kicker' => 'Computing', 'title' => 'Laptops & Computers', 'desc' => 'Business, student and Apple laptops, desktops and mini PCs.', 'href' => '/category/computing', 'items' => $depts['computers'], 'layout' => 'split', 'theme' => 'blue', 'dept' => $treeBy['computing'] ?? null, 'wish' => $wish]) ?>
+
+  <?= \App\Core\View::partial('partials/compare') ?>
 
   <?php if (count($gamingSet) >= 5): ?>
   <section class="gz full-bleed sep-angle" aria-labelledby="gz-h">
@@ -101,13 +109,21 @@ $dept = fn (array $o) => \App\Core\View::partial('partials/dept-block', $o + ['w
   </section>
   <?php endif; ?>
 
-  <?= $dept(['id' => 'phones', 'title' => 'Smartphones & Tablets', 'desc' => 'iPhone, Samsung Galaxy, Tecno, Infinix and iPad.', 'href' => '/category/phones-tablets', 'items' => $depts['phones'], 'tone' => 'tone-paper']) ?>
+  <?= \App\Core\View::partial('partials/dept-x', ['id' => 'phones', 'kicker' => 'Phones & Tablets', 'title' => 'Smartphones & Tablets', 'desc' => '', 'href' => '/category/phones-tablets', 'items' => $depts['phones'], 'layout' => 'spotlight', 'theme' => 'sun', 'dept' => $treeBy['phones-tablets'] ?? null, 'wish' => $wish]) ?>
 
-  <?= $dept(['id' => 'tvs', 'title' => 'TVs & Monitors', 'desc' => 'Smart TVs, office and gaming monitors, projectors.', 'href' => '/category/monitors-displays', 'items' => $depts['tvs'], 'side' => $catAd('monitors-displays'), 'tone' => 'tone-slate']) ?>
+  <?= \App\Core\View::partial('partials/stock-ad', ['shopPhoto' => $shopPhoto]) ?>
 
-  <?= $dept(['id' => 'car', 'title' => 'Car Electronics', 'desc' => 'Dash cams, chargers, mounts, stereos and jump starters.', 'href' => '/category/car-electronics', 'items' => $depts['car'], 'tone' => 'tone-warm']) ?>
+  <?= \App\Core\View::partial('partials/dept-x', ['id' => 'tvs', 'kicker' => 'Monitors & TVs', 'title' => 'TVs & Monitors', 'desc' => '', 'href' => '/category/monitors-displays', 'items' => $depts['tvs'], 'layout' => 'cinema', 'theme' => 'slate', 'dept' => $treeBy['monitors-displays'] ?? null, 'wish' => $wish]) ?>
 
-  <?= $dept(['id' => 'audio', 'title' => 'Audio & Accessories', 'desc' => 'Headphones, speakers, smartwatches, keyboards, mice and cables.', 'href' => '/category/audio-entertainment', 'items' => $depts['audio'], 'tone' => 'tone-rose']) ?>
+  <?= \App\Core\View::partial('partials/dept-x', ['id' => 'parts', 'slug' => 'components-storage', 'kicker' => 'Components & Storage', 'title' => 'Build & Upgrade', 'desc' => 'Processors, graphics cards, memory, SSDs and cases for your next build.', 'href' => '/category/components-storage', 'items' => [], 'layout' => 'flip', 'theme' => 'cyan', 'dept' => $treeBy['components-storage'] ?? null, 'wish' => $wish]) ?>
+
+  <?= \App\Core\View::partial('partials/dept-x', ['id' => 'car', 'kicker' => 'On the road', 'title' => 'Car Electronics', 'desc' => '', 'href' => '/category/car-electronics', 'items' => $depts['car'], 'layout' => 'list', 'theme' => 'gold', 'dept' => $treeBy['car-electronics'] ?? null, 'wish' => $wish]) ?>
+
+  <?= \App\Core\View::partial('partials/dept-x', ['id' => 'audio', 'kicker' => 'Audio & Video', 'title' => 'Audio & Accessories', 'desc' => '', 'href' => '/category/audio-entertainment', 'items' => $depts['audio'], 'layout' => 'mosaic', 'theme' => 'violet', 'dept' => $treeBy['audio-entertainment'] ?? null, 'wish' => $wish]) ?>
+
+  <?= \App\Core\View::partial('partials/reel-ad') ?>
+  <?= \App\Core\View::partial('partials/dept-x', ['id' => 'acc', 'slug' => 'accessories-peripherals', 'kicker' => 'Accessories & Peripherals', 'title' => 'Finish Your Setup', 'href' => '/category/accessories-peripherals', 'items' => [], 'layout' => 'pop', 'theme' => 'mint', 'dept' => $treeBy['accessories-peripherals'] ?? null, 'wish' => $wish]) ?>
+  <?= \App\Core\View::partial('partials/dept-x', ['id' => 'cams', 'slug' => 'cameras-photography', 'kicker' => 'Cameras & Drones', 'title' => 'Capture Every Moment', 'href' => '/category/cameras-photography', 'items' => [], 'layout' => 'spotlight', 'theme' => 'photo', 'dept' => $treeBy['cameras-photography'] ?? null, 'wish' => $wish]) ?>
 
   <?php if ($tabs): ?>
   <section class="dept tone-teal explore" aria-labelledby="ex-h" data-tabs>

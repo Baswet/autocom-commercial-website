@@ -31,8 +31,9 @@ return [
         ['key' => 'h-gaming', 'style' => 'gaming', 'eyebrow' => 'Gaming Zone', 'title' => 'Power Your Gaming Experience',
             'text' => 'Consoles, pro controllers, RTX laptops and RGB gear for every kind of player.', 'label' => 'Enter Gaming Zone', 'url' => '/gaming',
             'label2' => 'Consoles', 'url2' => '/category/consoles', 'bg' => 'bg/gaming-setup.webp',
-            'art' => [['cut/switch-2.webp', 'a-main', 'Nintendo Switch 2 in its dock'], ['cut/dualsense-edge.webp', 'a-side', 'Sony DualSense Edge controller']],
-            'chips' => ['nintendo-switch-2-console', 'sony-dualsense-edge-wireless-controller']],
+            // The original HP Collection artwork is the Gaming Zone's dominant visual (moved here from the former HP campaign block).
+            'art' => [['campaigns/hp-collection.webp', 'a-hpc', 'The HP laptop collection: three HP laptops floating above a gold stage']],
+            'chips' => []],
         ['key' => 'h-smart', 'style' => 'bold', 'eyebrow' => 'Best value picks', 'title' => 'Smart Choices. Better Technology.',
             'text' => 'Hand-picked tech across every budget — see the price, add to cart, we call to arrange collection or delivery.', 'label' => 'See today’s picks', 'url' => '/deals',
             'products' => ['samsung-galaxy-a55-5g-256gb', 'logitech-mx-master-3s-wireless-mouse', 'nintendo-switch-oled-model', 'apple-airpods-pro-2nd-generation-usb-c']],

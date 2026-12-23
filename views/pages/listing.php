@@ -4,7 +4,8 @@ $items = $result['items'];
 $facets = $result['facets'];
 $f = $filters;
 $query = array_filter(['q' => $f['q'] ?: null, 'sort' => $f['sort'] !== 'popular' ? $f['sort'] : null, 'brand' => $f['brand'] ?: null, 'f' => $f['f'] ?: null,
-    'min' => $f['min'], 'max' => $f['max'], 'in_stock' => $f['in_stock'], 'on_offer' => $f['on_offer'] ?? null], fn ($v) => $v !== null);
+    'min' => $f['min'], 'max' => $f['max'], 'in_stock' => $f['in_stock'], 'on_offer' => $f['on_offer'] ?? null,
+    'disc' => $f['disc'] ?? null, 'rating' => $f['rating'] ?? null, 'grade' => ($f['grade'] ?? []) ?: null, 'warranty' => $f['warranty'] ?? null], fn ($v) => $v !== null);
 $without = function (string $key, ?string $sub = null, ?string $val = null) use ($query): string {
     $q = $query;
     if ($sub !== null) {
@@ -26,6 +27,11 @@ if ($f['min'] !== null) $active[] = ['From ' . format_kes($f['min']), $without('
 if ($f['max'] !== null) $active[] = ['Up to ' . format_kes($f['max']), $without('max')];
 if ($f['in_stock']) $active[] = ['In stock only', $without('in_stock')];
 if (!empty($f['on_offer'])) $active[] = ['On offer', $without('on_offer')];
+if (!empty($f['disc'])) $active[] = [$f['disc'] . '% off or more', $without('disc')];
+if (!empty($f['rating'])) $active[] = [$f['rating'] . '★ & up', $without('rating')];
+foreach ($f['grade'] ?? [] as $g) $active[] = ['Condition: ' . $g, $without('grade', null, $g)];
+if (!empty($f['warranty'])) $active[] = ['With warranty', $without('warranty')];
+$theme = $theme ?? 'deals';
 $sorts = ['popular' => 'Recommended', 'newest' => 'Newest arrivals', 'name' => 'Name (A–Z)'] + ($hasPrices ? ['price_asc' => 'Price: low to high', 'price_desc' => 'Price: high to low'] : []) + (($result['offers'] ?? 0) > 0 || $f['sort'] === 'discount' ? ['discount' => 'Biggest discount'] : []);
 $deptLink = fn ($c) => $c['slug'] === 'gaming' ? '/gaming' : '/category/' . $c['slug'];
 // v6 advertising placements: a department campaign above the results, a sticky skyscraper under the
@@ -44,30 +50,25 @@ $cardStyle = 'std'; // one card design site-wide
 <div class="wrap">
   <?= \App\Core\View::partial('partials/breadcrumbs', ['breadcrumbs' => $breadcrumbs]) ?>
 
-  <?php if ($category && $f['q'] === '' && $result['page'] === 1):
-      $bannerImg = $category['image_path'] ?? null;
-      if (!$bannerImg && $dept) { $bannerImg = $dept['image_path'] ?? null; }
-      $deptSlug = $dept['slug'] ?? $category['slug']; ?>
-    <section class="cat-banner cb-<?= e($deptSlug) ?>" aria-label="<?= e($title) ?>">
-      <div class="cat-banner-copy">
-        <?php if ($dept && $dept['id'] !== $category['id']): ?><p class="cat-banner-eyebrow"><?= e($dept['name']) ?></p><?php endif; ?>
-        <p class="cat-banner-title"><?= e($title) ?></p>
-        <?php if ($intro): ?><p class="cat-banner-intro"><?= e($intro) ?></p><?php endif; ?>
-        <p class="cat-banner-meta">Order online, pay on collection or delivery</p>
-      </div>
-      <?php if ($bannerImg): ?><img class="cat-banner-img" src="/<?= e($bannerImg) ?>" alt="" width="400" height="400"><?php endif; ?>
-    </section>
-  <?php endif; ?>
+  <header class="lt-head">
+    <h1 id="res-h"><?= $f['q'] !== '' ? 'Results for “' . e($f['q']) . '”' : e($title) ?></h1>
+    <span class="lt-count"><?= number_format($result['total']) ?> product<?= $result['total'] === 1 ? '' : 's' ?></span>
+  </header>
 
-  <?php if ($subcats): ?>
-    <section class="subcat-strip" aria-label="<?= e($title) ?> categories">
-      <ul>
-        <?php foreach ($subcats as $c): ?><li><a href="/category/<?= e($c['slug']) ?>"><span class="cat-ic"><?php if (!empty($c['image_path'])): ?><img src="/<?= e($c['image_path']) ?>" alt="" width="96" height="96" loading="lazy"><?php else: ?><?= icon($c['icon'] ?: ($category['icon'] ?? 'grid'), 30) ?><?php endif; ?></span><span><?= e($c['name']) ?></span></a></li><?php endforeach; ?>
-      </ul>
+  <?php if (!empty($refurbKey)): $rc = refurb_collection_info($refurbKey); ?>
+    <section class="ru-hero ru-<?= e($refurbKey) ?>" aria-label="Refurbished Universe">
+      <div><p class="ru-kicker"><?= icon('recycle', 16) ?> Refurbished Universe</p><p class="ru-text"><?= e($rc['text']) ?> Every listing states its condition grade.</p></div>
+      <nav class="ru-switch" aria-label="Refurbished collections"><a href="/refurbished/all"<?= $refurbKey === 'all' ? ' aria-current="page"' : '' ?>>All refurbished</a><?php foreach (refurb_collections() as $k => $x): ?><a href="/refurbished/<?= e($k) ?>"<?= $k === $refurbKey ? ' aria-current="page"' : '' ?>><?= e($x['short']) ?></a><?php endforeach; ?></nav>
     </section>
+    <?= \App\Core\View::partial('partials/grade-help') ?>
   <?php endif; ?>
 
   <?php if ($campaignKey): ?><?= \App\Core\View::partial('partials/campaign', ['c' => \App\Repositories\Campaigns::get($campaignKey)]) ?><?php endif; ?>
+
+  <?php if (!empty($topDeals)): ?><?= \App\Core\View::partial('partials/dept-deals', ['items' => $topDeals, 'title' => 'Top Deals | ' . $title, 'link' => $path . '?on_offer=1&sort=discount', 'theme' => $theme, 'wish' => $wish]) ?><?php endif; ?>
+  <?php if (!empty($shortcuts)): ?><?= \App\Core\View::partial('partials/shortcuts', ['items' => $shortcuts, 'current' => $category['id'] ?? null, 'theme' => $theme, 'label' => ($dept['name'] ?? $title) . ' categories']) ?><?php endif; ?>
+  <?php if (!empty($brandStrip)): ?><?= \App\Core\View::partial('partials/brand-strip', ['brands' => $brandStrip, 'path' => $path, 'theme' => $theme]) ?><?php endif; ?>
+  <?php if (!empty($refurb)): ?><?= \App\Core\View::partial('partials/refurb-section', ['b' => $refurb, 'wish' => $wish]) ?><?php endif; ?>
 
   <?php if (!empty($topPicks)): ?>
     <?= \App\Core\View::partial('partials/rail', ['title' => 'Top picks | ' . $title, 'sub' => 'Popular choices in this category', 'items' => $topPicks, 'link' => null, 'theme' => 'deal', 'wish' => $wish]) ?>
@@ -88,6 +89,10 @@ $cardStyle = 'std'; // one card design site-wide
               <?php foreach ($siblings as $c): ?><li><a href="/category/<?= e($c['slug']) ?>"<?= $c['id'] === $category['id'] ? ' aria-current="page"' : '' ?>><?= e($c['name']) ?></a></li><?php endforeach; ?>
             <?php elseif ($category): ?>
               <?php foreach ($subcats as $c): ?><li><a href="/category/<?= e($c['slug']) ?>"><?= e($c['name']) ?></a></li><?php endforeach; ?>
+            <?php elseif (!empty($refurbKey)): ?>
+              <li><a href="/refurbished"><?= icon('chevron-left', 14) ?> Refurbished Universe</a></li>
+              <li><a href="/refurbished/all"<?= $refurbKey === 'all' ? ' aria-current="page"' : '' ?>>All refurbished</a></li>
+              <?php foreach (refurb_collections() as $k => $x): ?><li><a href="/refurbished/<?= e($k) ?>"<?= $k === $refurbKey ? ' aria-current="page"' : '' ?>><?= e($x['label']) ?></a></li><?php endforeach; ?>
             <?php else: ?>
               <?php foreach ($tree as $d): ?><li><a href="<?= e($deptLink($d)) ?>"><?= e($d['name']) ?></a></li><?php endforeach; ?>
             <?php endif; ?>
@@ -97,7 +102,8 @@ $cardStyle = 'std'; // one card design site-wide
         <?php if ($facets['brands']): ?>
         <fieldset class="fbox" data-collapse>
           <legend>Brand</legend>
-          <div class="fopts">
+          <?php if (count($facets['brands']) > 6): ?><input class="fsearch" type="search" placeholder="Search brands" aria-label="Search brands" data-brand-search><?php endif; ?>
+          <div class="fopts" data-brand-list>
             <?php foreach ($facets['brands'] as $b => $n): ?>
               <label class="check"><input type="checkbox" name="brand[]" value="<?= e($b) ?>"<?= in_array($b, $f['brand'], true) ? ' checked' : '' ?>> <?= e($b) ?></label>
             <?php endforeach; ?>
@@ -133,6 +139,46 @@ $cardStyle = 'std'; // one card design site-wide
         </fieldset>
         <?php endif; ?>
 
+        <?php if (!empty($refurbKey) || !empty($facets['grades'])): ?>
+        <fieldset class="fbox" data-collapse>
+          <legend>Condition grade</legend>
+          <div class="fopts">
+            <?php foreach (refurb_grades() as $g => $txt): $n = $facets['grades'][$g] ?? 0; ?>
+              <label class="check" title="<?= e($txt) ?>"><input type="checkbox" name="grade[]" value="<?= e($g) ?>"<?= in_array($g, $f['grade'] ?? [], true) ? ' checked' : '' ?><?= $n || in_array($g, $f['grade'] ?? [], true) ? '' : ' disabled' ?>> <span class="grade grade-<?= e(strtolower($g)) ?>"><?= e($g) ?></span> <small class="muted">(<?= $n ?>)</small></label>
+            <?php endforeach; ?>
+          </div>
+        </fieldset>
+        <?php endif; ?>
+
+        <?php if (!empty($facets['disc']) || !empty($f['disc'])): ?>
+        <fieldset class="fbox" data-collapse>
+          <legend>Discount</legend>
+          <div class="fopts">
+            <?php foreach ($facets['disc'] as $d => $n): ?>
+              <label class="check"><input type="radio" name="disc" value="<?= (int) $d ?>"<?= (int) ($f['disc'] ?? 0) === (int) $d ? ' checked' : '' ?>> <?= (int) $d ?>% or more <small class="muted">(<?= (int) $n ?>)</small></label>
+            <?php endforeach; ?>
+          </div>
+        </fieldset>
+        <?php endif; ?>
+
+        <?php if (!empty($facets['rating']) || !empty($f['rating'])): ?>
+        <fieldset class="fbox" data-collapse>
+          <legend>Customer rating</legend>
+          <div class="fopts">
+            <?php foreach ($facets['rating'] as $st => $n): ?>
+              <label class="check"><input type="radio" name="rating" value="<?= (int) $st ?>"<?= (int) ($f['rating'] ?? 0) === (int) $st ? ' checked' : '' ?>> <span class="stars-txt" aria-hidden="true"><?= str_repeat('★', (int) $st) . str_repeat('☆', 5 - (int) $st) ?></span> & up <small class="muted">(<?= (int) $n ?>)</small></label>
+            <?php endforeach; ?>
+          </div>
+        </fieldset>
+        <?php endif; ?>
+
+        <?php if (!empty($facets['warranty']) || !empty($f['warranty'])): ?>
+        <fieldset class="fbox">
+          <legend>Warranty</legend>
+          <label class="check"><input type="checkbox" name="warranty" value="1"<?= !empty($f['warranty']) ? ' checked' : '' ?>> With stated warranty <small class="muted">(<?= (int) $facets['warranty'] ?>)</small></label>
+        </fieldset>
+        <?php endif; ?>
+
         <fieldset class="fbox">
           <legend>Availability &amp; offers</legend>
           <label class="check"><input type="checkbox" name="in_stock" value="1"<?= $f['in_stock'] ? ' checked' : '' ?>> In stock at the shop</label>
@@ -156,10 +202,7 @@ $cardStyle = 'std'; // one card design site-wide
 
     <section class="results" aria-labelledby="res-h">
       <header class="results-head">
-        <div>
-          <h1 id="res-h"><?= $f['q'] !== '' ? 'Results for “' . e($f['q']) . '”' : e($title) ?></h1>
-          <p class="muted">(<?= number_format($result['total']) ?> product<?= $result['total'] === 1 ? '' : 's' ?> found)</p>
-        </div>
+        <p class="res-count"><b><?= number_format($result['total']) ?></b> product<?= $result['total'] === 1 ? '' : 's' ?> found</p>
         <form class="sort" method="get" action="<?= e($path) ?>" data-autosubmit>
           <?php foreach ($query as $k => $v): if ($k === 'sort') continue; ?>
             <?php if (is_array($v)): foreach ($v as $kk => $vv): if (is_array($vv)): foreach ($vv as $x): ?>
@@ -177,7 +220,7 @@ $cardStyle = 'std'; // one card design site-wide
         <button class="btn btn-ghost btn-sm filters-open" type="button" aria-controls="filters"><?= icon('filter', 16) ?> Filters<?= $active ? ' (' . count($active) . ')' : '' ?></button>
       </header>
 
-      <?php if ($intro && $result['page'] === 1 && $f['q'] === '' && !$category): ?><p class="results-intro"><?= e($intro) ?></p><?php endif; ?>
+      <?php if ($intro && $result['page'] === 1 && $f['q'] === '' && !$category && empty($refurbKey)): ?><p class="results-intro"><?= e($intro) ?></p><?php endif; ?>
       <?php if ($relatedCats): ?>
         <p class="related-cats">Related categories: <?php foreach ($relatedCats as $c): ?><a href="<?= e($deptLink($c)) ?>"><?= e($c['name']) ?></a><?php endforeach; ?></p>
       <?php endif; ?>
@@ -202,6 +245,13 @@ $cardStyle = 'std'; // one card design site-wide
           <?php endforeach; ?>
         </div>
         <?= \App\Core\View::partial('partials/pagination', ['page' => $result['page'], 'pages' => $result['pages'], 'base' => $path, 'query' => $query]) ?>
+      <?php elseif (!empty($refurbKey) && !$active): ?>
+        <div class="empty ru-empty-page">
+          <?= icon('recycle', 40) ?>
+          <h2>Nothing listed in <?= e(refurb_collection_info($refurbKey)["label"]) ?> yet</h2>
+          <p class="muted">Refurbished items appear here automatically as soon as our team lists them, each with its condition grade and the checks done on it.</p>
+          <p><a class="btn btn-primary" href="/contact?type=availability">Ask for a refurbished unit</a> <a class="btn btn-ghost" href="/refurbished">Refurbished Universe</a></p>
+        </div>
       <?php else: ?>
         <div class="empty">
           <?= icon('search', 40) ?>

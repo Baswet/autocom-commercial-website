@@ -381,3 +381,17 @@
     if (localStorage.getItem('ac-view') === 'list') { const lb = $('[data-view="list"]'); if (lb) lb.click(); }
   } catch (e) { /* ignore */ }
 })();
+
+/* Brand search inside the filter panel: hides brands that don't match what is typed. */
+(function () {
+  document.querySelectorAll('[data-brand-search]').forEach(function (input) {
+    var list = input.parentElement.querySelector('[data-brand-list]');
+    if (!list) return;
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase();
+      list.querySelectorAll('label').forEach(function (l) {
+        l.hidden = q !== '' && l.textContent.toLowerCase().indexOf(q) === -1;
+      });
+    });
+  });
+})();
