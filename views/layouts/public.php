@@ -33,6 +33,7 @@ $noindex = !empty($meta['noindex']) || !is_prod() || \App\Core\Env::get('SITE_IN
 <link rel="stylesheet" href="<?= e(asset('css/campaigns.css')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/home8.css')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/identity.css')) ?>">
+<link rel="stylesheet" href="<?= e(asset('css/footer.css')) ?>">
 <script src="<?= e(asset('js/store.js')) ?>" defer></script>
 <script src="<?= e(asset('js/campaigns.js')) ?>" defer></script>
 <script src="<?= e(asset('js/home8.js')) ?>" defer></script>

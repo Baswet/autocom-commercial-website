@@ -406,3 +406,9 @@
     });
   });
 })();
+
+/* Footer: on phones the four link groups start collapsed (they stay open on larger screens and without JS). */
+(function () {
+  if (!window.matchMedia || !window.matchMedia('(max-width: 600px)').matches) return;
+  document.querySelectorAll('.afx-col[open]').forEach(function (d) { d.removeAttribute('open'); });
+})();
