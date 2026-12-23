@@ -129,11 +129,15 @@
     if (slides.length < 2) return;
     let i = 0; let timer;
     const sliding = car.classList.contains('hero-x');
+    const fading = car.classList.contains('hero-fade'); // crossfade instead of sliding
+    const delay = parseInt(car.dataset.interval || '6000', 10);
     const track = $('.carousel-track', car);
     const bar = $('.car-progress', car);
     const show = (n) => {
       i = (n + slides.length) % slides.length;
-      if (sliding) {
+      if (fading) {
+        slides.forEach((s, k) => { s.hidden = false; s.classList.toggle('is-on', k === i); s.inert = k !== i; s.setAttribute('aria-hidden', String(k !== i)); });
+      } else if (sliding) {
         track.style.transform = `translateX(${-100 * i}%)`;
         slides.forEach((s, k) => { s.hidden = false; s.inert = k !== i; s.setAttribute('aria-hidden', String(k !== i)); });
       } else {
@@ -141,9 +145,9 @@
       }
       dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
     };
-    const runBar = () => { if (bar) { bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); } };
+    const runBar = () => { if (bar) { bar.style.transitionDuration = delay + 'ms'; bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); } };
     const stopBar = () => { if (bar) bar.classList.remove('run'); };
-    const play = () => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { clearInterval(timer); runBar(); timer = setInterval(() => { show(i + 1); runBar(); }, 6000); } };
+    const play = () => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { clearInterval(timer); runBar(); timer = setInterval(() => { show(i + 1); runBar(); }, delay); } };
     if (sliding) {
       show(0);
       let x0 = null;

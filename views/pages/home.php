@@ -20,22 +20,37 @@ $treeBy = array_column($tree, null, 'slug');
 ?>
 <div class="wrap home home-v7">
   <div class="hero-row hero-solo">
-  <section class="carousel hero-x" data-carousel aria-roledescription="carousel" aria-label="Featured campaigns" tabindex="0">
+  <?php
+  // The HP ProBook 450 G10 advert is the last hero slide (its only appearance on the homepage).
+  $hpSlide = \App\Core\View::partial('partials/hp-advert', ['p' => $hpAd]);
+  $slideTitles = array_column($heroAds, 'title');
+  if (trim($hpSlide) !== '') { $slideTitles[] = $hpAd['name']; }
+  // The Dell G15 5530 gaming poster follows as the next slide (its Gaming Zone product rail stays further down).
+  $nG15 = count($slideTitles) + 1;
+  $g15Probe = \App\Core\View::partial('partials/g15-poster', ['p' => $g15, 'items' => [], 'wish' => $wish, 'mode' => 'slide', 'label' => '']);
+  if (trim($g15Probe) !== '') { $slideTitles[] = $g15['name']; }
+  $nSlides = count($slideTitles);
+  $g15Slide = trim($g15Probe) !== '' ? \App\Core\View::partial('partials/g15-poster', ['p' => $g15, 'items' => [], 'wish' => $wish, 'mode' => 'slide', 'label' => $nG15 . ' of ' . $nSlides . ': ' . $g15['name']]) : '';
+  ?>
+  <section class="carousel hero-x hero-fade" data-carousel data-interval="3500" aria-roledescription="carousel" aria-label="Featured campaigns" tabindex="0">
     <div class="carousel-track">
       <?php foreach ($heroAds as $i => $h): ?>
-        <?= \App\Core\View::partial('partials/ad', ['b' => $h, 'as' => 'hero', 'first' => $i === 0, 'label' => ($i + 1) . ' of ' . count($heroAds) . ': ' . $h['title']]) ?>
+        <?= \App\Core\View::partial('partials/ad', ['b' => $h, 'as' => 'hero', 'first' => $i === 0, 'label' => ($i + 1) . ' of ' . $nSlides . ': ' . $h['title']]) ?>
       <?php endforeach; ?>
+      <?php if (trim($hpSlide) !== ''): ?>
+        <article class="slide hx-hp" aria-roledescription="slide" aria-label="<?= count($heroAds) + 1 ?> of <?= $nSlides ?>: <?= e($hpAd['name']) ?>"><?= $hpSlide ?></article>
+      <?php endif; ?>
+      <?= $g15Slide ?>
     </div>
-    <?php if (count($heroAds) > 1): ?>
+    <?php if ($nSlides > 1): ?>
       <button class="car-btn car-prev" type="button" aria-label="Previous slide"><?= icon('chevron-left', 22) ?></button>
       <button class="car-btn car-next" type="button" aria-label="Next slide"><?= icon('chevron-right', 22) ?></button>
-      <div class="car-dots" role="group" aria-label="Choose slide"><?php foreach ($heroAds as $i => $h): ?><button type="button" aria-label="Slide <?= $i + 1 ?>: <?= e($h['title']) ?>"<?= $i ? '' : ' aria-current="true"' ?>></button><?php endforeach; ?></div>
+      <div class="car-dots" role="group" aria-label="Choose slide"><?php foreach ($slideTitles as $i => $t): ?><button type="button" aria-label="Slide <?= $i + 1 ?>: <?= e($t) ?>"<?= $i ? '' : ' aria-current="true"' ?>></button><?php endforeach; ?></div>
       <span class="car-progress" aria-hidden="true"></span>
     <?php endif; ?>
   </section>
   </div>
 
-  <?= \App\Core\View::partial('partials/hp-advert', ['p' => $hpAd]) ?>
   <nav class="svc" aria-label="Quick help">
     <a class="svc-i svc-wa" href="<?= e($wa ?: '/contact') ?>"<?= $wa ? ' target="_blank" rel="noopener"' : '' ?>>
       <span class="svc-ic"><?= icon('whatsapp', 22) ?></span>
@@ -105,7 +120,7 @@ $treeBy = array_column($tree, null, 'slug');
 
   <?= \App\Core\View::partial('partials/dell-showcase', ['p' => $dellAd, 'items' => $depts['computers'], 'wish' => $wish]) ?>
 
-  <?= \App\Core\View::partial('partials/g15-poster', ['p' => $g15, 'items' => $gamingSet, 'wish' => $wish]) ?>
+  <?= \App\Core\View::partial('partials/g15-poster', ['p' => $g15, 'items' => $gamingSet, 'wish' => $wish, 'mode' => 'rail']) ?>
 
   <?= \App\Core\View::partial('partials/phones-show', ['items' => $phoneShow, 'cats' => $phoneCats, 'wish' => $wish]) ?>
 

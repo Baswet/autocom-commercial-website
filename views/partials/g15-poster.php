@@ -4,9 +4,12 @@
  * orange/gold light swirls, orange model line, huge outlined "GAMING LAPTOP", laptop in the centre, a price callout on the left
  * with a vertical line and dot, and a row of five orange spec icons with gold dividers. Product, price and specs come from the
  * catalogue record (dell-g15-5530-gaming-laptop). A rail of Gaming Zone products follows.
- * @var ?array $p @var array $items @var array $wish
+ * $mode: 'slide' renders only the poster as a homepage hero slide; 'rail' renders only the Gaming Zone product rail;
+ * anything else renders both (the original section).
+ * @var ?array $p @var array $items @var array $wish @var ?string $mode @var ?string $label
  */
-if (empty($p) || ($now = shown_price($p)) === null) {
+$mode = $mode ?? 'all';
+if ($mode !== 'rail' && (empty($p) || ($now = shown_price($p)) === null)) {
     return;
 }
 $d = deal_info($p);
@@ -21,8 +24,15 @@ $ic = [
 // From the product record's specs (Processor, Graphics, Storage, Memory, Display).
 $specs = [['cpu', 'CPU', '13th Gen Intel Core i5 / i7'], ['gpu', 'GPU', 'NVIDIA RTX 3050 / 4050 / 4060'], ['ssd', 'SSD', '512GB / 1TB SSD'], ['ram', 'RAM', '8GB / 16GB DDR5'], ['screen', 'Display', '15.6" FHD, 120Hz / 165Hz']];
 ?>
+<?php if ($mode === 'slide'): ?>
+<article class="slide hx-g15" aria-roledescription="slide" aria-label="<?= e($label ?? $p['name']) ?>">
+<?php elseif ($mode === 'rail'): ?>
+<?php if ($items): ?><section class="g15 g15-railonly" aria-labelledby="g15-rh"><?php endif; ?>
+<?php else: ?>
 <section class="g15" aria-labelledby="g15-h">
-  <div class="g15-poster">
+<?php endif; ?>
+  <?php if ($mode !== 'rail'): ?>
+  <div class="g15-poster<?= $mode === 'slide' ? ' g15-slide' : '' ?>">
     <a class="g15-cover" href="/product/<?= e($p['slug']) ?>" aria-label="<?= e($p['name']) ?>, view product"></a>
     <span class="g15-swirl" aria-hidden="true"></span>
     <svg class="g15-lines" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
@@ -43,12 +53,17 @@ $specs = [['cpu', 'CPU', '13th Gen Intel Core i5 / i7'], ['gpu', 'GPU', 'NVIDIA 
       <?php foreach ($specs as [$k, $l, $t]): ?><li><span class="g15-ic"><?= $ic[$k] ?></span><b><?= e($l) ?></b><span><?= e($t) ?></span></li><?php endforeach; ?>
     </ul>
   </div>
-  <?php if ($items): ?>
-  <header class="g15-rail-head"><h3>Gaming Zone</h3><a href="/gaming">Enter the Gaming Zone <?= icon('arrow-right', 14) ?></a></header>
+  <?php endif; ?>
+  <?php if ($mode !== 'slide' && $items): ?>
+  <header class="g15-rail-head"><h3 id="g15-rh">Gaming Zone</h3><a href="/gaming">Enter the Gaming Zone <?= icon('arrow-right', 14) ?></a></header>
   <div class="rail-body g15-rail">
     <button class="rail-btn rail-prev" type="button" aria-label="Scroll left" hidden><?= icon('chevron-left', 22) ?></button>
     <div class="rail-track" tabindex="0" aria-label="Gaming products"><?php foreach ($items as $x): ?><?= $card($x) ?><?php endforeach; ?></div>
     <button class="rail-btn rail-next" type="button" aria-label="Scroll right" hidden><?= icon('chevron-right', 22) ?></button>
   </div>
   <?php endif; ?>
+<?php if ($mode === 'slide'): ?>
+</article>
+<?php elseif ($mode !== 'rail' || $items): ?>
 </section>
+<?php endif; ?>
