@@ -407,3 +407,48 @@
   .g15-title { font-size: 2.35rem; }
   .dps-actions a { flex: 1; justify-content: center; }
 }
+
+/* ---------- Highway Towers: the section is the complete supplied video (object-fit: contain, never cropped, its own
+   394:540 proportions), with small text floating directly on the footage, top-left, on a fully transparent background ---------- */
+.home-v7 > .sk.sk-full, .sk.sk-full { display: block; width: min(100%, 410px); max-width: none; height: auto; min-height: 0; aspect-ratio: 394 / 540; margin-inline: auto; padding: 0; border-radius: 0; background: #e9e2d4; }
+.sk-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 50%; display: block; }
+.sk-veil { display: none; }
+.sk-full .sk-copy { position: absolute; z-index: 1; left: 16px; top: 14px; right: 30%; width: auto; max-width: none; padding: 0; background: transparent; pointer-events: none; color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .75), 0 0 10px rgba(0, 0, 0, .45); }
+.sk-full .sk-kick { padding: 0; background: transparent; border-radius: 0; font-size: .58rem; gap: 4px; letter-spacing: .12em; color: #fff; }
+.sk-full .sk-kick svg { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .7)); }
+.sk-full h2 { margin: 6px 0 0; line-height: 1.05; color: #fff; }
+.sk-full .sk-l1 { display: block; font-size: .8rem; font-weight: 700; letter-spacing: 0; color: #fff; }
+.sk-full .sk-l2 { display: block; margin-top: 2px; font-size: 1.35rem; font-weight: 900; letter-spacing: -.01em; color: #fff; }
+.sk-hit { position: absolute; inset: 0; z-index: 2; }
+.sk-hit:focus-visible { outline: 3px solid #fbbf24; outline-offset: -3px; }
+@media (max-width: 600px) {
+  .sk-full .sk-copy { left: 12px; top: 12px; }
+  .sk-full .sk-l2 { font-size: 1.2rem; }
+}
+
+/* ---------- Audio & Video: products only, one horizontal row ---------- */
+.home-v7 .rail.rail-audio { background: linear-gradient(180deg, #f4efff 0%, #fff 70%); border: 1px solid #ebe4fb; }
+.rail-audio .rail-track { padding-top: 14px; padding-bottom: 14px; }
+
+/* ---------- Hero without the side cards; WhatsApp + Repairs strip directly under the HP advert ---------- */
+.hero-row.hero-solo { grid-template-columns: minmax(0, 1fr); }
+.home-v7 > .svc { margin-top: -10px; }
+.svc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid var(--line, #e5e7eb); box-shadow: 0 6px 18px rgba(15, 23, 42, .05); }
+.svc-i { display: flex; align-items: center; gap: 12px; padding: 10px 16px; color: var(--ink, #0f172a) !important; text-decoration: none !important; transition: background .2s; }
+.svc-i + .svc-i { border-left: 1px solid var(--line, #e5e7eb); }
+.svc-wa { background: linear-gradient(90deg, #ecfdf3, #fff 70%); }
+.svc-fix { background: linear-gradient(90deg, #eef4ff, #fff 70%); }
+.svc-wa:hover { background: #dcfce7; } .svc-fix:hover { background: #dbeafe; }
+.svc-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: #fff; }
+.svc-wa .svc-ic { background: #16a34a; } .svc-fix .svc-ic { background: #0b4ea2; }
+.svc-t { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.svc-t strong { font-size: .92rem; font-weight: 800; }
+.svc-t small { font-size: .78rem; color: var(--muted, #64748b); }
+.svc-go { margin-left: auto; color: var(--muted, #64748b); display: inline-flex; }
+.svc-i:focus-visible { outline: 3px solid #fbbf24; outline-offset: -3px; }
+@media (max-width: 600px) {
+  .svc { grid-template-columns: minmax(0, 1fr); }
+  .svc-i + .svc-i { border-left: 0; border-top: 1px solid var(--line, #e5e7eb); }
+  .svc-i { padding: 9px 14px; }
+}

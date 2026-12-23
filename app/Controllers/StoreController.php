@@ -135,9 +135,10 @@ final class StoreController
                 break;
             }
         }
-        // Hero: drop the two phone-only campaigns so phones don't dominate the first screen.
+        // Hero: drop the two phone-only campaigns so phones don't dominate the first screen, and the Computing slide
+        // (its place under the hero is taken by the HP ProBook 450 G10 advert).
         // "Considered essentials" leaves the rotation and sits as its own band directly under the hero.
-        $hero = array_values(array_filter(\App\Repositories\Banners::hero(), fn ($b) => !in_array($b['key'] ?? '', ['h-phone', 'h-latest'], true)));
+        $hero = array_values(array_filter(\App\Repositories\Banners::hero(), fn ($b) => !in_array($b['key'] ?? '', ['h-phone', 'h-latest', 'h-computing'], true)));
         $essentials = null;
         foreach ($hero as $k => $b) {
             if (($b['key'] ?? '') === 'h-lifestyle') {

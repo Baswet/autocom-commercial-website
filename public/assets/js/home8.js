@@ -1,4 +1,4 @@
-/* Homepage v12: Highway Towers crossfade and the Cameras & Drones film strip.
+/* Homepage v12: Cameras & Drones film strip, Highway Towers video (and the photo crossfade if [data-fade] is used).
    Both pause on hover/focus and when the tab is hidden; neither auto-advances under prefers-reduced-motion. */
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -48,5 +48,34 @@
 
   document.querySelectorAll('[data-film]').forEach((root) => {
     rotator(root, [...root.querySelectorAll('.cms-frame')], [...root.querySelectorAll('.cms-thumbs button')], parseInt(root.dataset.film, 10) || 4000);
+  });
+
+  // Highway Towers video: fetched only when the band nears the screen, muted and looping, paused off-screen and in hidden
+  // tabs. Under prefers-reduced-motion it stays on its poster frame.
+  document.querySelectorAll('video[data-lazy-video]').forEach((v) => {
+    v.muted = true;
+    let loaded = false;
+    const load = () => {
+      if (loaded) return;
+      loaded = true;
+      v.querySelectorAll('source[data-src]').forEach((s) => { s.src = s.dataset.src; });
+      v.load();
+    };
+    const play = () => {
+      if (reduce.matches || document.hidden) return;
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {}); // autoplay refused: the poster frame stays in place
+    };
+    const calm = () => { if (reduce.matches) { v.pause(); v.removeAttribute('autoplay'); } };
+    calm();
+    if (reduce.addEventListener) reduce.addEventListener('change', () => { calm(); if (!reduce.matches) play(); });
+    document.addEventListener('visibilitychange', () => (document.hidden ? v.pause() : play()));
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { load(); play(); } else if (loaded) { v.pause(); }
+      }), { rootMargin: '300px' }).observe(v);
+    } else {
+      load(); play();
+    }
   });
 })();

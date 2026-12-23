@@ -19,7 +19,7 @@ $heroAds = array_values($heroAds);
 $treeBy = array_column($tree, null, 'slug');
 ?>
 <div class="wrap home home-v7">
-  <div class="hero-row">
+  <div class="hero-row hero-solo">
   <section class="carousel hero-x" data-carousel aria-roledescription="carousel" aria-label="Featured campaigns" tabindex="0">
     <div class="carousel-track">
       <?php foreach ($heroAds as $i => $h): ?>
@@ -33,21 +33,21 @@ $treeBy = array_column($tree, null, 'slug');
       <span class="car-progress" aria-hidden="true"></span>
     <?php endif; ?>
   </section>
-  <aside class="hero-side" aria-label="Quick help">
-    <a class="hs-card hs-wa fx-sweep" href="<?= e($wa ?: '/contact') ?>"<?= $wa ? ' target="_blank" rel="noopener"' : '' ?>>
-      <span class="hs-ic"><?= icon('whatsapp', 26) ?></span>
-      <strong>Order on WhatsApp</strong>
-      <small><?= e(biz('whatsapp_number') ?: 'Chat with our team') ?></small>
-    </a>
-    <a class="hs-card hs-fix" href="/warranty">
-      <span class="hs-ic"><?= icon('tool', 26) ?></span>
-      <strong>Repairs &amp; warranty</strong>
-      <small>Laptops, desktops &amp; printers</small>
-    </a>
-  </aside>
   </div>
 
   <?= \App\Core\View::partial('partials/hp-advert', ['p' => $hpAd]) ?>
+  <nav class="svc" aria-label="Quick help">
+    <a class="svc-i svc-wa" href="<?= e($wa ?: '/contact') ?>"<?= $wa ? ' target="_blank" rel="noopener"' : '' ?>>
+      <span class="svc-ic"><?= icon('whatsapp', 22) ?></span>
+      <span class="svc-t"><strong>Order on WhatsApp</strong><small><?= e(biz('whatsapp_number') ?: 'Chat with our team') ?></small></span>
+      <span class="svc-go" aria-hidden="true"><?= icon('arrow-right', 16) ?></span>
+    </a>
+    <a class="svc-i svc-fix" href="/warranty">
+      <span class="svc-ic"><?= icon('tool', 22) ?></span>
+      <span class="svc-t"><strong>Repairs &amp; warranty</strong><small>Laptops, desktops &amp; printers</small></span>
+      <span class="svc-go" aria-hidden="true"><?= icon('arrow-right', 16) ?></span>
+    </a>
+  </nav>
 
   <?= \App\Core\View::partial('partials/essentials', ['b' => $essentials]) ?>
 
@@ -117,9 +117,16 @@ $treeBy = array_column($tree, null, 'slug');
 
   <?= \App\Core\View::partial('partials/dept-x', ['id' => 'car', 'kicker' => 'On the road', 'title' => 'Car Electronics', 'desc' => '', 'href' => '/category/car-electronics', 'items' => $depts['car'], 'layout' => 'list', 'theme' => 'gold', 'dept' => $treeBy['car-electronics'] ?? null, 'wish' => $wish]) ?>
 
-  <?= \App\Core\View::partial('partials/dept-x', ['id' => 'audio', 'kicker' => 'Audio & Video', 'title' => 'Audio & Accessories', 'desc' => '', 'href' => '/category/audio-entertainment', 'items' => $depts['audio'], 'layout' => 'mosaic', 'theme' => 'violet', 'dept' => $treeBy['audio-entertainment'] ?? null, 'wish' => $wish]) ?>
+  <?php $audio = array_slice($depts['audio'], 0, 11); if ($audio): ?>
+  <section class="rail rail-audio" aria-label="Audio and video products">
+    <div class="rail-body">
+      <button class="rail-btn rail-prev" type="button" aria-label="Scroll left" hidden><?= icon('chevron-left', 22) ?></button>
+      <div class="rail-track" tabindex="0" aria-label="Audio and video products"><?php foreach ($audio as $p): ?><?= $card($p) ?><?php endforeach; ?></div>
+      <button class="rail-btn rail-next" type="button" aria-label="Scroll right" hidden><?= icon('chevron-right', 22) ?></button>
+    </div>
+  </section>
+  <?php endif; ?>
 
-  <?= \App\Core\View::partial('partials/reel-ad') ?>
   <?= \App\Core\View::partial('partials/dept-x', ['id' => 'acc', 'slug' => 'accessories-peripherals', 'kicker' => 'Accessories & Peripherals', 'title' => 'Finish Your Setup', 'href' => '/category/accessories-peripherals', 'items' => [], 'layout' => 'pop', 'theme' => 'mint', 'dept' => $treeBy['accessories-peripherals'] ?? null, 'wish' => $wish]) ?>
   <?= \App\Core\View::partial('partials/cams-strip', ['tree' => $tree, 'wish' => $wish]) ?>
 

@@ -1,30 +1,21 @@
 <?php
 /**
- * Highway Towers band: same copy and buttons, over a three-photo crossfade (bulk laptops, mixed electronics, wholesale stock).
- * Licensed photos, see public/assets/banners/shop/PHOTO_SOURCES.md. Slides change every 3.5 s (paused on hover/focus and under
- * prefers-reduced-motion); one photo is always fully visible, so there is never a blank frame.
- * The "In our shop" tag was removed because these are stock photographs, not pictures of the AutoCom shop.
+ * Highway Towers band: the owner-supplied Dell laptop showcase video fills the whole frame (object-fit: cover), with a
+ * small text overlay on the left. Muted, looping, inline; fetched only when the band nears the screen (home8.js); the
+ * poster frame shows while loading, if autoplay is refused, and under prefers-reduced-motion. The whole frame links to
+ * business laptops.
  */
-$slides = [
-    ['shop/shop-laptops.webp', 'Rows of laptops on display tables in an electronics store'],
-    ['shop/shop-electronics.webp', 'A shopper browsing shelves of mixed electronics'],
-    ['shop/shop-wholesale.webp', 'Warehouse aisle stacked with boxed wholesale stock'],
-];
+$vid = '/assets/videos/highway-towers/highway-towers-laptop-showcase';
 ?>
-<section class="sk sk-show" aria-labelledby="sk-h" aria-roledescription="carousel" data-fade="3500">
-  <div class="sk-slides">
-    <?php foreach ($slides as $i => [$src, $alt]): ?><img class="sk-photo<?= $i ? '' : ' is-on' ?>" src="/assets/banners/<?= e($src) ?>" alt="<?= e($alt) ?>" width="1600" height="1067" loading="lazy" decoding="async"<?= $i ? ' aria-hidden="true"' : '' ?>><?php endforeach; ?>
-  </div>
-  <span class="sk-shade" aria-hidden="true"></span>
+<section class="sk sk-full" aria-labelledby="sk-h">
+  <video class="sk-bg" data-lazy-video muted loop playsinline autoplay preload="none" width="394" height="540"
+    poster="<?= e($vid) ?>-poster.webp" aria-hidden="true" tabindex="-1">
+    <source data-src="<?= e($vid) ?>.mp4" type="video/mp4">
+  </video>
+  <span class="sk-veil" aria-hidden="true"></span>
   <div class="sk-copy">
-    <p class="sk-kick"><?= icon('pin', 14) ?> Highway Towers, Nakuru</p>
-    <h2 id="sk-h">Laptops on the shelf.<br><span>Ready when you are.</span></h2>
-    <p class="sk-links">
-      <a class="sk-cta" href="/category/business-laptops">Shop business laptops <?= icon('arrow-right', 15) ?></a>
-      <a class="sk-ghost" href="/category/laptops">All laptops</a>
-    </p>
+    <p class="sk-kick"><?= icon('pin', 12) ?> Highway Towers, Nakuru</p>
+    <h2 id="sk-h"><span class="sk-l1">Laptops on the shelf.</span> <span class="sk-l2">Ready when you are.</span></h2>
   </div>
-  <div class="sk-dots" role="group" aria-label="Choose photo">
-    <?php foreach ($slides as $i => $s): ?><button type="button" aria-label="Photo <?= $i + 1 ?> of <?= count($slides) ?>"<?= $i ? '' : ' aria-current="true"' ?>></button><?php endforeach; ?>
-  </div>
+  <a class="sk-hit" href="/category/business-laptops" aria-label="Laptops on the shelf at Highway Towers, Nakuru. Shop business laptops"></a>
 </section>
